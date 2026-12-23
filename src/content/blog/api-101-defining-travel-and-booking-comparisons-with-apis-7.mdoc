@@ -1,0 +1,210 @@
+---
+title: "API 101: Defining Travel and Booking Comparisons with APIs (7)"
+description: "This module will focus on travel booking sites, OpenSky API, and Skyscanner parameters to create travel applications."
+publishedAt: "2022-12-15"
+updatedAt: "2026-12-22"
+tags:
+  - "data and apis"
+  - "no-code"
+coverImage: "/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/api-101-defining-travel-and-booking-comparisons-with-apis-7-cover.webp"
+coverAlt: "API 101: Defining Travel and Booking Comparisons with APIs (7)"
+draft: false
+featured: false
+---
+
+
+> This module will focus on travel booking sites, OpenSky API, and Skyscanner parameters to create travel applications.
+
+There are a number of travel\-related APIs on the market. Depending on your use case, there are public transportation, hotel, car rental, rail booking, flight booking, restaurant reservation, tours and attractions, and airport transfer APIs. 
+
+When you want to book a flight, you search for flights on the airline’s website and choose a departure city, return city, dates, cabin class, and other variables available. Based on this request, you are presented with a host of options to choose from.
+
+This process takes the same turn with travel booking sites, except that they are able to aggregate thousands of flights and destinations from the airline’s website and showcase a number of options available on the market so that a user can compare them and make an informed choice.
+
+Travel APIs provide application users with access to the latest information about availability from hotels and airlines. Unlike our other API examples, there are almost no 'free' APIs in the travel industry.
+
+## **Get real\-time flight and aircraft info with OpenSky API**
+
+**[OpenSky API](https://opensky-network.org/apidoc/rest.html)** is an open API that lets you retrieve live airspace information for research and non\-commercial purposes. The API comes with Java and Python and can be used with any language that supports JSON\-based REST APIs.
+
+All tracking information for an aircraft is retrieved as [state vectors](https://opensky-network.org/apidoc/index.html#state-vectors) in the form of a JSON object. The flight state information is derived from Automatic Dependent Surveillance\-Broadcast \([ADS–B](https://www.faa.gov/nextgen/programs/adsb/)\) and Mode S messages. In ADS\-B, each transponder is identified with a unique ICAO 24\-bit address, displayed in its 6\-character hex representation.
+
+OpenSky provides specific documentation for its [REST API](https://opensky-network.org/apidoc/rest.html). It also provides access to an [aircraft database](https://opensky-network.org/aircraft-database).
+
+OpenSky API allows accessing its API without using credentials subject to certain limitations. Anonymous users can only get the most recent state vectors and can only retrieve data with a time resolution of 10 seconds.
+
+The root URL of the REST API is:`https://opensky-network.org/api`
+
+To get information for all aeroplanes or times:
+
+https://opensky\-network.org/api/states/all
+
+The response is a really long list:
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-01.webp)
+
+A better way is to request state vectors for particular airplanes or times using the following request parameters:
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-02.webp)
+
+Example query with time and aircraft British Airways:
+
+https://opensky\-network.org/api/statesall?time=1638645518&icao24=4079f6
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-03.webp)
+
+To query a certain area, we'll define a bounding box of World Geodetic System \(WGS84\) coordinates for London \(51.2224, \-0.7663, 51.7908, 0.5109\).
+
+`https://opensky-network.org/api/states/all?lamin=51.2224&lomin=-0.7663&lamax= 51.7908&lomax=0.5109`
+
+A [bounding box](https://wiki.openstreetmap.org/wiki/Bounding_Box) is an area defined by two longitudes and two latitudes, where Latitude is a decimal number between \-90.0 and 90.0 and Longitude is a decimal number between \-180.0 and 180.0.
+
+The standard format of a bounding box is:
+
+The response is a JSON object with time which the state vectors are associated with and state properties.
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-04.webp)
+
+Each row on the *states* property represents a [state vector](https://opensky-network.org/apidoc/index.html#state-vectors) and contains the following fields:
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-05.webp)
+
+OpenSky API call also retrieves flights in time interval. The begin, endtime interval retrieve flights as [Unix time](https://www.unixtimestamp.com/).
+
+`GET /flights/all`
+
+The given time interval must be within two hours. If no flights are found for the given time period, HTTP status 404 \- Not found is returned with an empty response body.
+
+For example, send a request to get flights from 12 pm to 2 pm on Dec 03, 2021:
+
+`https://opensky-network.org/api/flights/all?begin=1638532800&end=1638540000`
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-06.webp)
+
+The response is a JSON array of flights where each flight is an object with the following properties:
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-07.webp)
+
+You can proceed to make further API calls for:
+
+* [flights by aircraft](https://opensky-network.org/apidoc/rest.html#flights-by-aircraft) — retrieve flights for a particular aircraft within a certain time interval
+* [Arrivals by Airport](https://opensky-network.org/apidoc/rest.html#arrivals-by-airport) — retrieve flights for a certain airport which arrived within a given time interval
+* [Departures by Airport](https://opensky-network.org/apidoc/rest.html#departures-by-airport) — retrieve flights for a certain airport which departed within a given time interval, or
+* [Track by Aircraft](https://opensky-network.org/apidoc/rest.html#track-by-aircraft)**— r**etrieve the trajectory for a certain aircraft at a given time.
+
+## **Using Skyscanner Flight Search APIs**
+
+Skyscanner is a metasearch engine \(or search aggregator\) that lets travelers look for flights and hotels at the best rates from its database of prices from a large number of suppliers.
+
+A metasearch engine is an online information retrieval tool that sends search queries to many different sources and uses the data to produce its own results.
+
+Airline websites hold data pertinent to them. Here's how Skyscanner works \- Skyscanner uses APIs to collect flight and hotel prices from hotels and airlines. It interacts with the suppliers' websites to access their database to see availability, cost, flight time, route popularity, etc.
+
+Via the API, It requests data from each one of these sites and aggregates flight details to provide the response. If you make a booking, Skyscanner will use APIs to confirm with the provider it was sourced from.
+
+### **How to find flight routes and best prices via the [Skyscanner API](https://re.tc/t5s62mu0)**
+
+To get started with the API integration, check their [documentation](https://skyscanner.github.io/slate/#api-documentation) here.
+
+API endpoint: `https://partners.api.skyscanner.net/apiservices/`
+
+Skyscanner APIs require an access token to authenticate the account with the provider when making a request.
+
+Compared to other APIs previously reviewed, Skyscanner APIs are exposed to the strategic business partners through a commercial agreement only, and not available publicly.
+
+To access Skyscanner's APIs, you need to contact them to request an API key [via the contact form](https://www.partners.skyscanner.net/contact/affiliates). Partners are selected on a case\-by\-case basis.
+
+The API keys have fixed\-rate limits of:
+
+* Flights Live Pricing: 100 per minute
+* Flights Browse: 500 per minute
+* Car Hire: 100 per minute
+
+Skyscanner provides its partners with RESTful API that supports both XML and JSON formats. It requests that you are accessing the APIs through HTTPS\*\*.\*\*
+
+In order to get the response in XML or JSON, the HTTP Request “Accept” header field can be used to specify the content received. Using: application/json, application/xml will result in the content being returned in the preferred format.
+
+The primary use of the Skyscanner API is to search flights. Searching flights via Skyscanner API is broken down into separate endpoints:
+
+* [Flights Browse Prices](https://skyscanner.github.io/slate/#flights-browse-prices)
+* Live Prices \- [Flights Live Prices](https://skyscanner.github.io/slate/#flights-live-prices) for live prices from all suppliers for the requested flight itinerary \(in the selected market\), and [Hotels Live Prices](https://skyscanner.github.io/slate/#hotels-live-prices) for live prices from all our suppliers for hotel deals \(in the selected market\).
+* [Localization](https://skyscanner.github.io/slate/#localisation) \- Skyscanner services by market, language, and currency, so these three parameters must be added to every request.
+* [Places](https://skyscanner.github.io/slate/#places) \- by country, city, airport
+
+### **Choosing between Live Flight Search or Browse Flight Prices Endpoint**
+
+Given the large number of suppliers queried for quotes, the [Live Pricing](https://skyscanner.github.io/slate/#flights-live-prices) may take up to a minute to return all the results. Thus, Skyscanner recommends starting with the cache prices API \([Browse Flight Prices](https://skyscanner.github.io/slate/#flights-browse-prices)\) unless you require exact prices.
+
+From the cache prices, you can retrieve the cheapest quotes, cheapest routes, cheapest dates and initiate Browse Requests. This is great for searching and comparing different dates and different destinations.
+
+First, let's browse for some flights from the cached prices.
+
+### **Retrieve cheapest quotes from Skyscanner cached prices**
+
+Skyscanner API allows the application to get access to travel companies’ database systems to check for slots’ availability based on the requested information.
+
+You have to pass all needed parameters for search in the request, such as country, currency, origin and destination places, dates, etc.
+
+Browse Flight Prices ***API*** endpoints which return information about the cheapest quotes, routes, or dates from the Skyscanner cache.
+
+GET /browsequotes/v1.0/{country}/{currency}/{locale}/{originPlace}/{destinationPlace}/{outboundPartialDate}/{inboundPartialDate}
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-08.webp)
+
+Let's use the [Browse Quotes](https://skyscanner.github.io/slate/#browse-quotes) endpoint to send a request for London to Paris anytime from 16th November to 22nd December.
+
+To make an API call, pick an endpoint and fill in the parameters, including your apiKey
+
+Let's get into the details of this request and specify the required parameters.
+
+To retrieve the market countries that Skyscanner supports:
+
+Example response
+
+To retrieve the currencies supported
+
+Example response
+
+To retrieve the locales that supported to translate your content:
+
+Example response
+
+To specify the OriginPlace and DestinationPlace, the Place ID used in Browse Requests should be a combination of Place and Type.
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-09.webp)
+
+We'll use the Skyscanner Code for London city LOND\-sky, and Paris PARI\-sky for the outbound/inbound dates specified in the format YYYY\-MM\-DD.
+
+You must include the API key in all API requests to the server, either as a parameter in the query or the request header.
+
+### **Flights Live Prices**
+
+To get the most out of Skyscanner, use the Live Flight Search to provide an up\-to\-date price comparison as it has more accurate pricing information for a given route on specific dates.
+
+The request contains details of the locations, dates, passengers, cabin class, and user details. These parameters define the session, and cannot be changed within the session \(except for passenger numbers\).
+
+![](/images/blog/api-101-defining-travel-and-booking-comparisons-with-apis-7/image-10.webp)
+
+You can try it by using the [Run in Postman](https://skyscanner.github.io/slate/#flights-live-prices) button on Skyscanner to create a session, poll results, get or poll booking details.
+
+## **Accommodation API**
+
+To get data on hotels and accommodations, apply for **[Booking.com API](https://developers.booking.com/api/commercial/index.html?version=2.2&page_url=getting-started)** affiliate program and receive your API access. You become their affiliate partner and [receive part of the booking fee](https://affiliates-support.booking.com/hc/en-us/articles/115011981748-How-is-your-affiliate-commission-percentage-calculated-).
+
+Alternatively, the [Agoda Affiliate Program](https://partners.agoda.com/) belongs to Booking Holdings and also provides access to accommodation data.
+
+You can also apply for the **[Expedia Rapid APIs](https://developer.expediapartnersolutions.com/about/)** affiliate program and receive your API access. The process is similar to [Booking.com](http://booking.com/) as you get an affiliate fee for accommodation booking. [Expedia](https://expediapartnersolutions.com/products) has both SOAP and RESTful APIs for its partners. SOAP is a protocol, unlike REST, and only allows XML as the data exchange format.
+
+Use [Sabre API](http://developer.sabre.com/) targeted at hospitality, travel agencies and airline to create a customized travel experience. To take an idea from start the finish, these third\-party APIs form the basis for quick development.
+
+In this module, we successfully covered travel and booking APIs and parameters for Skyscanner and OpenSky. In the next module, we will go over Facebook APIs and its application in real\-world scenarios.
+
+## API 101 series
+
+- [Part 1: Understanding APIs as a novice](/blog/understanding-apis-as-a-novice/)
+- [Part 2: Introduction to APIs](/blog/api-101-introduction-to-apis/)
+- [Part 3: Understanding the mechanics of API interactions](/blog/api-101-understanding-the-mechanics-of-api-interactions-3/)
+- [Part 4: Making API calls and RESTful APIs](/blog/api-101-make-api-calls-introduction-to-restful-apis-4/)
+- [Part 5: Using weather APIs in Postman](/blog/api-101-using-weather-apis-in-postman-5/)
+- [Part 6: Getting started with Google Maps API](/blog/api-101-get-started-with-google-maps-api-6/)
+- **Part 7: Defining travel and booking comparisons with APIs** (this note)

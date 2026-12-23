@@ -1,0 +1,82 @@
+---
+title: "Quick Guide: How to Generate Random Numbers on Airtable"
+description: "It’s typical when working with Airtable to require unique numbers for each field. These could act as serial numbers for products or simply a way to personalise a field."
+publishedAt: "2022-05-01"
+updatedAt: "2026-12-22"
+tags:
+  - "automation"
+  - "no-code"
+  - "tutorial"
+coverImage: "/images/blog/quick-guide-how-to-generate-random-numbers-on-airtable/quick-guide-how-to-generate-random-numbers-on-airtable-cover.webp"
+coverAlt: "Quick Guide: How to Generate Random Numbers on Airtable"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+These could act as serial numbers for products or simply a way to personalise a field.
+
+You can use the unique identifiers in API integration, when setting up [automation](https://support.airtable.com/hc/en-us/articles/360050974153) or within the [Scripting App.](https://support.airtable.com/hc/en-us/articles/360043041074-Scripting-block-overview)
+
+### 1. Autonumber Field Type
+
+The first obvious way is to use the Airtable autonumber field type. Automatically incremented unique counter for each record. An autonumber column automatically generates a unique, automatically incremented number for each record.
+
+> 💡 The autonumber field is NOT designed to count the number of records in a table. When a record is deleted, the remaining records are not re\-numbered.
+
+Autonumbers can be helpful when you need a unique identifier for each record, or when using a formula in the primary field.
+
+![](/images/blog/quick-guide-how-to-generate-random-numbers-on-airtable/image-01.webp)
+
+Generate random numbers by setting up the key column in Airtable with the formula. To start, add a formula field to your table and input the functions as shown below:
+
+### 2. Return the ID of the current record
+
+Airtable allows you to find and use record ids to help you to better leverage your information organized in Airtable. 
+
+Record IDs are unique identifiers attached to each Airtable record.
+
+You can obtain a record ID by using a formula field and the `RECORD_ID()` function. This function can be used to produce each unique record id in a table.
+
+```
+VALUE(RECORD_ID()) 
+```
+
+Save the formula, and you'll then see the unique record ID for every record in your table. 
+
+![](/images/blog/quick-guide-how-to-generate-random-numbers-on-airtable/image-02.webp)
+
+### 3. Format the datetime into a string
+
+The `DATETIME_FORMAT` formats the datetime into a string. Choose a MIN and MAX range for your random numbers then use the following formula:
+
+`(VALUE(DATETIME_FORMAT(CREATED_TIME(), ‘0.smh’))*(MAX-MIN))+MIN`
+
+For this tutorial, choose a MIN and MAX range of 9999 and 0000:
+
+```
+(VALUE(DATETIME_FORMAT(CREATED_TIME(), '0.smh'))*(9999-0000))+0000
+```
+
+`CREATED_TIME()` returns the creation time of the current record. `DATETIME_FORMAT`\(Datetime, format string\) formats the datetime into a string.
+
+However, note that this will not work for you if most of your items are essentially created at the same time.
+
+![](/images/blog/quick-guide-how-to-generate-random-numbers-on-airtable/image-03.webp)
+
+### 4. Format the datetime into a time\-only string
+
+Another way is to find and replace using the ***Substitute formula***. *Substitute* replaces occurrences of old\_text with new\_text. You can optionally specify an index number \(starting from 1\) to replace just a specific occurrence of old\_text. If no index number is specified, then all occurrences of old\_text will be replaced.
+
+`TIMESTR(Datetime)` formats the datetime into a time\-only string HH:mm:ss.
+
+![](/images/blog/quick-guide-how-to-generate-random-numbers-on-airtable/image-04.webp)
+
+There you have it\!
+
+## Related notes
+
+- [Baserow vs. Airtable: Why Baserow Might Be Your New Favorite No-Code Database Tool](/blog/baserow-vs-airtable-why-baserow-might-be-your-new-favorite-no-code-database-tool/)
+- [Formatter by Zapier: line items and split text](/blog/formatter-by-zapier-line-items-and-split-text/)
+- [How to control the timing of your Zap with Delay by Zapier](/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/)

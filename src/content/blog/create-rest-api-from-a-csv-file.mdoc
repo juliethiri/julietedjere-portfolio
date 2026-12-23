@@ -1,0 +1,187 @@
+---
+title: "How to create a REST API from a CSV file"
+description: "Learn to create a REST API from a CSV file with Baserow's easy guide. Turn data into a functional API quickly without coding skills."
+publishedAt: "2022-12-08"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+coverImage: "/images/blog/create-rest-api-from-a-csv-file/create-rest-api-from-a-csv-file-cover.webp"
+coverAlt: "How to create a REST API from a CSV file"
+canonicalUrl: "https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file"
+draft: false
+featured: false
+---
+
+REST APIs are important as a communication channel for passing information between services. This is due to the fact that it uses a consistent interface to share messages between two different systems.
+
+[Baserow](https://baserow.io/) is API\-first, meaning you can use our API docs and webhooks to connect with any other software and automate your workflows virtually. Data can then be analyzed and stored in a database. With Baserow API, you can integrate your data with thousands of services. The API can be used to send or retrieve information for other apps with configurable token permissions and webhooks.
+
+When adding a large number of rows to a database, Baserow provides the option to upload a CSV \(comma\-separated values\) file instead of adding each row individually.
+
+## **What we will do**
+
+In this tutorial, we will generate a secure RESTful API from a Comma Separated Values \(CSV\) file in a few minutes. We will use the API docs.
+
+* [Set up a workspace and database](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#1-set-up-a-workspace-and-database)
+* [Get CSV data](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#2-get-csv-data)
+* [Import CSV data into Baserow](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#3-import-csv-data-into-baserow)
+    * [Option 1: Import a new table](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#option-1-create-a-new-table-from-the-file-import)
+    * [Option 2: Import as rows in an existing table](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#option-2-import-file-into-an-existing-table)
+* [Create a Baserow database token](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#4-create-a-database-token)
+* [Test endpoint in Postman](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#5-test-endpoint-in-postman)
+
+Let’s get started.
+
+## **1. Set up a workspace and database**
+
+Create an account or log in to your existing Baserow account.
+
+Baserow is organised into workspaces. A workspace is where you can store multiple databases and invite collaborators. Each workspace has users invited to become [members](https://baserow.io/user-docs/manage-workspace-permissions).
+
+Create a new workspace.
+
+On the [Dashboard](https://baserow.io/dashboard) page, click the **\+ Create workspace** button. This button will also be visible on the sidebar.
+
+![](/images/blog/create-rest-api-from-a-csv-file/image-01.webp)
+
+For detailed instructions on working with Baserow workspaces, [visit this documentation](https://baserow.io/user-docs/setting-up-a-workspace).
+
+Next, create a database within the workspace. A database is a collection of [tables](https://baserow.io/user-docs/intro-to-tables), each containing rows, and columns. A Baserow database can include multiple tables containing information for different projects.
+
+To create a database, click \*\*\+ Create new and select **Database** from the dropdown option.
+
+![](/images/blog/create-rest-api-from-a-csv-file/image-02.webp)
+
+For more detailed instructions, view this article on [how to create a database](https://baserow.io/user-docs/create-a-database).
+
+Now let’s get data into a Baserow database from a CSV file.
+
+## **2. Get CSV data**
+
+In this tutorial, we will export a CSV file with pre\-populated data \- privately\-owned public open spaces in the City of San Francisco.
+
+To use this sample dataset, [visit this link](https://catalog.data.gov/dataset/privately-owned-public-open-spaces) to download the CSV File. The spreadsheet has a header row and details of each department.
+
+## **3. Import CSV data into Baserow**
+
+Next, we need to upload and import the CSV file into your database using Baserow import features.
+
+To import the CSV file, you can either:
+
+* [create a new table from the file import](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#option-1-create-a-new-table-from-the-file-import), or
+* [import file into an existing table](https://baserow.io/blog/how-to-easily-create-rest-api-from-a-csv-file#option-2-import-file-into-an-existing-table).
+
+### **Option 1: Create a new table from the file import**
+
+Click **\+ Create table** within the database, select **Import a CSV file** then input a name for the table.
+
+Click the **Choose CSV file** button to browse and upload a file from your computer.
+
+Finally, click the **Add table** button to import. Your data will be immediately visible in your database. Learn more about [how to add a new table via import](https://baserow.io/user-docs/create-a-table#adding-a-new-table-via-import-to-database) to a database.
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-03.webp)
+
+### **Option 2: Import file into an existing table**
+
+Alternatively, you can add additional data to an existing table if a table within the database is already configured with the corresponding [fields](https://baserow.io/user-docs/baserow-field-overview).
+
+> 💡 This step is only an alternative and can be skipped.
+
+Click the ellipsis `•••` beside the view at the top of the table. From the menu, click **Import file**:
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-04.webp)
+
+Select **Import a CSV file** then click the **Choose CSV file** button to browse and upload a file from your computer.
+
+The columns of the Baserow fields will be automatically mapped to the correct fields in your table. [View this article](https://baserow.io/user-docs/view-customization#import-additional-data-into-existing-tables) to learn more about how to map fields.
+
+After the import process, you can view and edit your data, click into cells, modify fields, add new fields, and other customization options.
+
+> Data can also be imported in various file formats, such as XML, JSON, or CSV. [View this article about importing files into Baserow](https://baserow.io/blog/how-to-transform-any-spreadsheet-into-a-database).
+
+## **4. Create a Database token**
+
+An API call is a way to communicate database updates. Now let’s generate a REST API endpoint on top of your CSV data which we can query via HTTP.
+
+Baserow uses a simple token\-based authentication. The Database token is used to make API calls on behalf of the user or application. You need to generate at least one Database token in your account settings to use the endpoints. You can use the Database token to authenticate with the REST API endpoints where you can create, read, update and delete rows.
+
+> The REST endpoint connects two or more services and enables data exchange between the server, database, and app.
+
+### **Get Database token**
+
+Click on the dropdown icon beside your account name in the top\-right of the home screen to access your account page. Next, click **Settings** from the dropdown menu.
+
+Within your **Settings** page, select the **Database token** tab, then click on the **Create token \+** button to create a new Database token for the selected workspace. Input the name and select the workspace created.
+
+Click on the **Create token** button:
+
+![](/images/blog/create-rest-api-from-a-csv-file/image-05.webp)
+
+From the Database token page, select the ellipsis ••• beside the workspace to copy the token:
+
+![](/images/blog/create-rest-api-from-a-csv-file/image-06.webp)
+
+### **Set Database token permissions**
+
+Next, let’s continue to set permissions on the table level. You can toggle the permissions to indicate per operation the permissions of the Database token to create, read, update or delete data within the workspace.
+
+For this tutorial, we will check all tables in the workspace. The token then creates permissions for all the tables in the database selected.
+
+> When sharing publicly, you must be cautious about setting the appropriate permissions. If you expose your token publicly, anyone with that token can create, read, update, and delete your data.  If you accidentally expose your Database token to the public, visit the Database token page as soon as possible to generate a new token.
+
+### **Create an API with the API docs**
+
+The database API documentation is generated automatically based on the tables and fields in your database.
+
+> Tip 💡 If you make changes to your database, table, or fields, it could change the API interface. Therefore, make sure that you update your API implementation accordingly.
+
+To view the [API documentation](https://baserow.io/api-docs), click on the vertical ellipsis ⋮ beside the selected workspace then select ‘**View API Docs’** from the workspace menu:
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-07.webp)
+
+We’ll get an API endpoint with GET, POST, PUT, PATCH, and DELETE methods with the Base URL: `https://api.baserow.io`.
+
+Now, let us list the rows in the CSV file. You can alternatively replace the **List rows** endpoint with an endpoint with:
+
+* List fields
+* Get row
+* Create row
+* Update row
+* Move row
+* Delete row
+
+For this tutorial, we want to get data from the imported database. To list rows in the created table, we will make a `GET` request to the table endpoint. For example in this tutorial, we want to display rows in the *Privately Owned Public Open Spaces* table:
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-08.webp)
+
+Copy the URL to your clipboard.
+
+Now that we have uploaded the CSV file and generated the API docs, let’s send a `GET` request to fetch the CSV data via Postman.
+
+## **5. Test endpoint in Postman**
+
+We will paste the `GET` URL into Postman to list the rows in the imported CSV file.
+
+In Postman, create an API request
+
+1. Select `GET` then input the Request URL retrieved earlier: `https://api.baserow.io/api/database/rows/table/115797/?user_field_names=true`
+    ![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-09.webp)
+2. Next, use the header to add the authorization and authentication data
+    Click on the **Authorization** tab then select API Key as the Authorization type. Input the following values:
+    * Key = Authorization
+    * Value = `Token YOUR_API_KEY`. Replace *YOUR\_API\_KEY* with the Database token retrieved in the earlier step.
+    * Add to = Header
+    ![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-10.webp)
+
+Your Postman header UI should look like this:
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-11.webp)
+
+Click **Send**. A 200 \- OK Response should appear in the lower pane:
+
+![enter image description here](/images/blog/create-rest-api-from-a-csv-file/image-12.webp)
+
+Save the Request and add it to your Postman collection. Now, you can import the Postman collections to pull in similar requests.
+
+> This article was originally published on the Baserow’s blog.

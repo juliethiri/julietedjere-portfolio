@@ -1,0 +1,510 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm exec --yes --package=node@24.23.0 --package=npm@11.21.3 -- sh -c 'node -v && npm -v && npm ci --no-audit'",
+  "buildCommand": "npm exec --yes --package=node@24.23.0 --package=npm@11.21.3 -- npm run build:admin",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/((?!keystatic(?:/|$)|api/keystatic(?:/|$)|resources/[^/]+/?$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/resources/([^/]+/?)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/api/resource-download",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/keystatic",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/keystatic/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/api/keystatic",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/api/keystatic/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://*.githubusercontent.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; worker-src 'self' blob:; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/posts/preview/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/feed.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.julietedjere.com"
+        }
+      ],
+      "destination": "https://julietedjere.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/search",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/search/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page/:page",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page/:page/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-send-data-from-javascript-to-bubble-using-the-toolbox-plugin",
+      "destination": "/blog/how-to-send-data-from-javascript-to-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-send-data-from-javascript-to-bubble-using-the-toolbox-plugin/",
+      "destination": "/blog/how-to-send-data-from-javascript-to-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/send-data-and-trigger-workflows-from-javascript-into-bubble",
+      "destination": "/blog/how-to-send-data-from-javascript-to-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/send-data-and-trigger-workflows-from-javascript-into-bubble/",
+      "destination": "/blog/how-to-send-data-from-javascript-to-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-show-a-mobile-menu-icon-on-small-screens-in-bubble-responsive-design",
+      "destination": "/blog/how-to-build-a-mobile-menu-in-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-show-a-mobile-menu-icon-on-small-screens-in-bubble-responsive-design/",
+      "destination": "/blog/how-to-build-a-mobile-menu-in-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/show-hide-mobile-menu-in-bubble-with-visiblity-and-custom-states",
+      "destination": "/blog/how-to-build-a-mobile-menu-in-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/show-hide-mobile-menu-in-bubble-with-visiblity-and-custom-states/",
+      "destination": "/blog/how-to-build-a-mobile-menu-in-bubble/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-implement-a-dynamic-search-function-in-your-bubble-app",
+      "destination": "/blog/how-to-search-and-filter-in-bubble-io-without-complex-plugins/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-implement-a-dynamic-search-function-in-your-bubble-app/",
+      "destination": "/blog/how-to-search-and-filter-in-bubble-io-without-complex-plugins/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-control-group-visibility-based-on-loading-states-in-bubble",
+      "destination": "/blog/how-to-create-dynamic-loading-texts-in-bubble-no-spinner/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-control-group-visibility-based-on-loading-states-in-bubble/",
+      "destination": "/blog/how-to-create-dynamic-loading-texts-in-bubble-no-spinner/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/understanding-line-items-with-formatter-by-zapier",
+      "destination": "/blog/formatter-by-zapier-line-items-and-split-text/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/understanding-line-items-with-formatter-by-zapier/",
+      "destination": "/blog/formatter-by-zapier-line-items-and-split-text/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/understanding-split-text-with-formatter-by-zapier",
+      "destination": "/blog/formatter-by-zapier-line-items-and-split-text/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/understanding-split-text-with-formatter-by-zapier/",
+      "destination": "/blog/formatter-by-zapier-line-items-and-split-text/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-create-a-business-model-canvas-on-notion",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-create-a-business-model-canvas-on-notion/",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-coordinate-your-team-with-okrs-free-notion-template",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-coordinate-your-team-with-okrs-free-notion-template/",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-conduct-effective-user-research-free-notion-template",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-conduct-effective-user-research-free-notion-template/",
+      "destination": "/blog/notion-templates-for-planning-and-research/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/turn-anything-into-an-nft-with-nftport-and-opensea",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/turn-anything-into-an-nft-with-nftport-and-opensea/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/legal-ops",
+      "destination": "/blog/tag/legal-operations/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/legal-ops/",
+      "destination": "/blog/tag/legal-operations/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/operations",
+      "destination": "/blog/tag/legal-operations/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/operations/",
+      "destination": "/blog/tag/legal-operations/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/product-management",
+      "destination": "/blog/tag/product/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/product-management/",
+      "destination": "/blog/tag/product/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/product-development",
+      "destination": "/blog/tag/product/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/product-development/",
+      "destination": "/blog/tag/product/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/low-code",
+      "destination": "/blog/tag/no-code/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/low-code/",
+      "destination": "/blog/tag/no-code/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/self-improvement",
+      "destination": "/blog/tag/career/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/self-improvement/",
+      "destination": "/blog/tag/career/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/community-building",
+      "destination": "/blog/tag/community/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/community-building/",
+      "destination": "/blog/tag/community/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/template",
+      "destination": "/blog/tag/tutorial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/template/",
+      "destination": "/blog/tag/tutorial/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/api",
+      "destination": "/blog/tag/data-and-apis/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/api/",
+      "destination": "/blog/tag/data-and-apis/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/bubble",
+      "destination": "/blog/?q=bubble",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/bubble/",
+      "destination": "/blog/?q=bubble",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/zapier",
+      "destination": "/blog/?q=zapier",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/zapier/",
+      "destination": "/blog/?q=zapier",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/airtable",
+      "destination": "/blog/?q=airtable",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/airtable/",
+      "destination": "/blog/?q=airtable",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/n8n",
+      "destination": "/blog/?q=n8n",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/n8n/",
+      "destination": "/blog/?q=n8n",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/notion",
+      "destination": "/blog/?q=notion",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/notion/",
+      "destination": "/blog/?q=notion",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/bannerbear",
+      "destination": "/blog/?q=bannerbear",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tag/bannerbear/",
+      "destination": "/blog/?q=bannerbear",
+      "permanent": true
+    },
+    {
+      "source": "/posts/preview/:path*",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/posts/:slug",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/blog/rss.xml",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!.*\\/$)(?!keystatic(?:/|$)|api(?:/|$)|.*\\.[a-z0-9]+$).*[^/])",
+      "destination": "/:path/",
+      "permanent": true
+    }
+  ]
+}

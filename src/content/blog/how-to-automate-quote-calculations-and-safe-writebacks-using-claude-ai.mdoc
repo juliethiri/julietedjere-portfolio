@@ -1,0 +1,119 @@
+---
+title: "How to automate quote calculations and safe writebacks using Claude AI"
+description: "Use Claude with a Baserow MCP connection to calculate quote markups and write updated line items back, with a review step before changes are saved."
+publishedAt: "2026-06-05"
+updatedAt: "2026-12-22"
+tags:
+  - "ai"
+  - "no-code"
+  - "data and apis"
+coverImage: "/images/blog/how-to-automate-quote-calculations-and-safe-writebacks-using-claude-ai/how-to-automate-quote-calculations-and-safe-writebacks-using-claude-ai-cover.webp"
+coverAlt: "How to automate quote calculations and safe writebacks using Claude AI"
+draft: false
+featured: false
+---
+
+You can ask Claude to recalculate quote markups and write updated line items back to a Baserow database by connecting the two through Baserow's Model Context Protocol (MCP) server. The safe pattern is to let Claude calculate and propose the changes, show you the affected rows, and only then approve the writeback.
+
+Claude can read table schemas, search rows and create, update or delete rows through Baserow MCP tools, depending on the permissions you grant. It does not create tables or change field definitions. Keep a human review step for pricing: check the calculation, the rows affected and the resulting totals before saving.
+
+## How Claude works with quote data
+
+1. **Inspect the schema.** Claude reads the table fields and types through the MCP tools so it can identify `Base Cost`, `Markup %` and `Final Price` columns.
+2. **Read the rows.** Ask it to retrieve the line items for a specific quote or client.
+3. **Calculate and summarise.** Claude calculates the proposed values and returns a table of current price, proposed price and totals.
+4. **Write back after approval.** Only after you confirm should Claude use the update tool on the affected rows.
+
+Baserow's [Claude MCP documentation](https://baserow.io/user-docs/claude-mcp) lists the available tools and permissions. There is a direct Baserow connector in Claude's Connectors Directory, and a custom MCP configuration option for Claude Desktop.
+
+## Step 1: Structure your quoting tables
+
+A clear structure reduces mistakes. For example:
+
+- **Quotes Master table:** `Quote ID` (text or autonumber), `Client Name` (text), `Global Discount %` (number) and `Grand Total` (currency).
+- **Line Items table:** `Item ID`, `Quote ID` (link to the master table), `Product Name`, `Base Cost` (currency), `Markup %` (number) and `Final Price` (currency).
+
+Keep a copy or snapshot before bulk pricing changes, or test on a small set of rows first.
+
+## Step 2: Connect Baserow to Claude
+
+### Option A: The direct connector
+
+1. In Claude, open **Customize > Connectors** and search for **Baserow**.
+2. Select the Baserow connector published by Baserow and choose **Connect**.
+3. Sign in to Baserow and select the workspace Claude should access.
+4. Review permissions. Read tools are selected by default; enable update or delete tools only if you need them.
+5. Approve the connection.
+
+### Option B: Custom Claude Desktop configuration
+
+1. In Baserow, open **My Settings > MCP Server** and click **Create Endpoint**.
+2. Name the endpoint, for example `Sales_Quoting_Engine`, and choose the workspace containing your quoting tables.
+3. Copy the MCP URL. Treat it as a password: anyone with the URL can use the permissions attached to it.
+4. In Claude Desktop, open **Settings > Developer > Edit Config** and add the server to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "Sales Quoting Engine": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "YOUR_MCP_URL_HERE"
+      ]
+    }
+  }
+}
+```
+
+5. Save the file and restart Claude Desktop.
+
+Each direct connection is tied to one workspace. If you want to keep sensitive tables out of reach, create a workspace that contains only the tables you are willing to expose and grant read-only tools first.
+
+## Step 3: Ask for a calculation and review the writeback
+
+Start with a prompt that asks for a summary and an explicit approval step:
+
+> Look at the Line Items table for Quote ID Q-104. Apply a 20% markup to the Base Cost column for every row, calculate the Final Price for each item, and show me a table of the current and proposed values before changing anything.
+
+Check the arithmetic and the rows it selected. If the summary looks right, reply with an instruction to apply those changes. Then open the Baserow table and verify that only the intended rows changed.
+
+## Prompt examples
+
+| Goal | Prompt |
+| --- | --- |
+| Apply regional markups | Find pending line items for EMEA clients. Change their markup to 15%, show me the affected rows and proposed final prices, then wait for approval before updating. |
+| Calculate grand totals | Review the final prices for Quote ID Q-205, sum them, apply the 5% discount from the Quotes Master table, and show me the calculation before writing the Grand Total. |
+| Audit low margins | Find line items where the final price gives a margin below 10%. Summarise them and wait for my approval before updating their status. |
+
+## Protecting the data
+
+- Start with read-only permissions and enable writes only when needed.
+- Ask for a summary before any bulk update or delete.
+- Review critical changes in Baserow afterwards. Deleted rows go to the trash and can be restored for a limited period, but MCP has no undo tool.
+- Keep the custom MCP URL and configuration file private.
+- Do not rely on the model to guarantee accuracy. The review step is what protects the pricing data.
+
+## Frequently asked questions
+
+### Can Claude update Baserow rows without breaking other fields?
+
+Updates through Baserow's MCP tools change the rows and fields you approve. Changes to unrelated fields are not intended, but you should still check the affected rows after a writeback, especially for bulk updates.
+
+### How do I reduce the risk of a wrong calculation?
+
+Ask for the calculation and affected rows first, check them against a sample, then approve the update. Use a snapshot or duplicate table for large repricing exercises.
+
+### Can Claude work across currencies or separate tables?
+
+Yes, if the tables are in the connected workspace and share identifiers or lookup fields. Check the conversion logic carefully and confirm the result with a manual calculation for a few rows.
+
+### How do I control which tables Claude can access?
+
+Use a dedicated workspace containing only the tables you want to expose, and grant only the permissions the task needs. Review the connection permissions before approving it.
+
+## Related notes
+
+- [How to Build an 'Agentic Workflow' That Actually Runs Your Operations](/blog/how-to-build-an-agentic-workflow-that-actually-runs-your-operations/)
+- [3-Step Framework for Finding Automation Gaps in Your Workflow](/blog/3-step-framework-for-finding-automation-gaps-in-your-workflow/)
+- [Vibe coding: From prompt to prototype with Gemini Canvas and Netlify (free)](/blog/vibe-coding-how-to-host-websites-from-gemini-canvas-on-netlify-for-free/)

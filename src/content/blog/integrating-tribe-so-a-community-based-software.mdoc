@@ -1,0 +1,141 @@
+---
+title: "Integrating Tribe.so, a community-based software"
+description: "How I added a Tribe.so community to Senskill, set up a custom subdomain and what the build revealed about community features."
+publishedAt: "2021-06-01"
+updatedAt: "2026-12-22"
+tags:
+  - "community"
+  - "no-code"
+  - "product"
+coverImage: "/images/blog/integrating-tribe-so-a-community-based-software/integrating-tribe-so-a-community-based-software-cover.webp"
+coverAlt: "Integrating Tribe.so, a community-based software"
+draft: false
+featured: false
+---
+
+*A 2021 build note on adding a Tribe.so community to Senskill. Features and interfaces reflect that date.*
+
+![](/images/blog/integrating-tribe-so-a-community-based-software/image-01.webp)A product manager spends a significant working time communicating why customers need a product in their lives \- akin to the '[job\-to\-be\-done](https://senskill.com/glossary) theory. The process and learnings from building [Senskill](https://senskill.com) \) has always been documented as it goes from zero to a platform to better prepare individuals for the tech industry. Read about the Idea Generation and the preliminary steps [HERE](/blog/from-zero-to-launch-with-softr-io/).
+
+We learnt that people who want to learn also want to stay informed with credible information, connecting, sharing ideas and practicing while they learn. We decided to incorporate a community learning platform.
+
+> The future of winning startups are:
+> 
+> 
+> 
+> 
+> \- Privacy\-first
+> 
+> 
+> \- Community\-first
+> 
+> 
+> \- Sustainability\-first
+> 
+> 
+> \- Creator\-first
+> 
+> 
+> \- Digital\-first
+> 
+> 
+> 
+> 
+> If you bet against these trends, you'll probably lose
+> 
+> — GREG ISENBERG \(@gregisenberg\) [January 17, 2021](https://twitter.com/gregisenberg/status/1350918738326003712?ref_src=twsrc%5Etfw)
+
+ 
+
+### Here’s how it works
+
+Finding your ground in an unfamiliar industry is never easy. [Senskill](https://senskill.com) is an aggregator that features a growing collection of learning resources. Our goal is to make upskilling work for everyone and help you better understand which tech role might fit your interest. Especially now that information is so easily accessible and available, navigating through information can be overwhelming. People need guidance. Leveraging a community of digital enthusiasts willing to share resources and experiences as they navigate the future of work, career ‘transitioners’ can evaluate where their interests could lead them and maximize their potential to have a high chance of success.
+
+One of the top problems with MOOCs is accountability and lack of community. Our goal is to nurture a social platform and professional community
+
+* Where individuals can direct career\-related questions to industry professionals,
+* Mentorship pipeline with tech insiders/experts who can give actionable steps, strategies and tactics, access personalised tips, coaching on career development and personal branding
+* Support needed to find a great job and kick\-off a meaningful career regardless of institution attended, course of study, and who you know. We are aware that there are a number of challenges toward building a community\-driven system \- from making it resistant to manipulation attempts to ensuring it isn’t dominated by a majority or biased.
+
+### The Battle of Community Platforms
+
+Choosing a platform for Senskill was fairly easy with only one consideration to get past: the Pricing. While considering the validation of the Senskill idea [HERE](/blog/from-zero-to-launch-with-softr-io/), lean startup methodology, no\-code and low cost MVP while delivering premium value were the key strategies. The platform battle was between [Circle](https://circle.so) and [Tribe](https://tribe.so).
+
+[Circle](https://circle.so) starts at $39/mo with a free 14\-day trial. [Tribe](https://tribe.so) is a fully customizable cloud\-based community platform powered by modern social features, API and webhooks, widgets, and native app store. Tribe has a free plan for individuals and small communities capped at 500 members. The downside compared to Circle was the more expensive Plus and Premium plan at $85 and $249/mo respectively. Here's all you need to know about [Tribe](https://tribeplatform.wistia.com/medias/0832gt3uct).
+
+The pick? [Tribe](https://tribe.so)
+
+Onboarding with [Tribe](https://tribe.so) was a painless process. A Tribe.so [community subdomain](https://community.senskill.com) is assigned and automatically redirected upon completion. The activity stream is prepopulated with community content, some helpful sample content and a short overview of Tribe.
+
+![](/images/blog/integrating-tribe-so-a-community-based-software/image-02.webp)
+
+### What I loved about [Tribe](https://tribe.so):
+
+* Gamification
+* Moving your community to your own domain \(this wasn't entirely intuitive so it fell into what I did and didn't like about Tribe\)
+* Notification tools across various platforms
+* Customize your brand elements
+* Track metrics
+* Direct third\-party integrations with marketing automation apps \- The apps that can be integrated on the free plan are limited but sufficient depending on intended use. On the free plan, you can install:
+    * Welcome Email \- Send an automatic customized welcome email to new users.
+    * Social Login \- Allow members to login with popular social accounts like Google, LinkedIn, Facebook, Slack, and Twitter.
+    * Groups \- Create public, private, or secret groups in your community.
+    * Google Analytics \- Track community users via Google Analytics. Record community activities as Google Analytics events.
+    * Virtual Currency \- Reward members, increase engagement, and influence user behavior by defining a virtual currency.
+    * Moderation \- Moderate content inside the community
+    * reCAPTCHA \- Protect your community from malicious sign ups with a form captcha.
+    * Messages \- Messages introduces private text messaging between your community members.
+    * Reputation \- Boost engagement by scoring members based on community participation
+    * Signup Wall \- Ask users to signup with your community before accessing full content
+    * Translation \- Translate content posted in other languages to the primary language of the community
+    * Telegram \- Receive notifications, keep users engaged, and manage your community with two\-way integration
+
+![](/images/blog/integrating-tribe-so-a-community-based-software/image-03.webp)
+
+Tribe's Userfriendly Admin Panel
+
+### What I didn't like: The documentation for moving a custom community subdomain
+
+The process of adding or updating DNS with A or CNAME records for a domain host was unclear. Previous interactions with other platforms had step by step direction for integration, at least for GoDaddy. If you are facing this problem, here is a way out:
+
+> A Canonical Name \(CNAME\) Record is used in the Domain Name System \(DNS\) to create an alias from one domain name to another domain name.
+
+Tribe recommends some ideas for the subdomain name:community.yourdomain.comdiscuss.yourdomain.comtalk.yourdomain.comask.yourdomain.comI settled with “community” as the [subdomain](https://community.senskill.com) for the domain as it encompasses discussing, talking, asking and the sense of identity.
+
+**How to correctly add or update DNS with A or CNAME records using the subdomain**
+
+If you are using the subdomain as your community address \(e.g. [community.senskill.com](https://community.senskill.com)\), you only need to set a CNAME record from community.senskill.com that points to domains.tribe.so.
+
+* Log in to your domain host. Senskill is hosted on [Namecheap](https://ap.www.namecheap.com/).
+* Locate the host's domain settings, CNAME settings, or DNS management.
+* Navigate to where you are able you to add CNAME records or aliases.
+* Enter your subdomain \(subdomain.yourdomain.com\) as the host or alias.
+* Enter domains.tribe.so as the value destination or points to link.
+
+**Host/Alias**:         community.senskill.com **Value Destination/Points To**:     domains.tribe.so
+
+For GoDaddy and Namecheap users, the CNAME record Host/Alias should be the subdomain only \(e.g. community.
+
+**How to correctly add or update DNS with A or CNAME records using the main domain**
+
+If you are using the main domain as your community address \(e.g. [www.senskill.com](http://www.senskill.com)\), replace steps 4 and 5 above with the following steps:
+
+A CNAME from www to domains.tribe.so**Host/Alias**:         www **Value Destination/Points To**:     domains.tribe.so
+
+An A Record from @ \(root\) to 159.203.158.141**Host/Alias**:         @ **Value Destination/Points To**:     159.203.158.141
+
+After the setup, the process may take up to 2 business days to complete.
+
+![](/images/blog/integrating-tribe-so-a-community-based-software/image-04.webp)
+
+Moving a custom community subdomain
+
+### What's Next
+
+We will be focused on growing a helpful community of career 'transitioners' and focus on moderating the community throughout the growth based on its distribution of contributors.
+
+## Related notes
+
+- [From Zero to Launch with Softr.io](/blog/from-zero-to-launch-with-softr-io/)
+- [Choosing the right No-Code Platform for your Community](/blog/choosing-the-right-platform-for-your-community/)
+- [Can I get into Product Management?](/blog/can-i-get-into-product-management/)

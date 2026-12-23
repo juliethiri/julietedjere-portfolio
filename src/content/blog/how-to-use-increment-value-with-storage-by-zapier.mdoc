@@ -1,0 +1,46 @@
+---
+title: "How to Increment Value with Storage by Zapier"
+description: "Storage by Zapier allows you to quickly store and retrieve small values of data."
+publishedAt: "2021-12-01"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+coverImage: "/images/blog/how-to-use-increment-value-with-storage-by-zapier/how-to-use-increment-value-with-storage-by-zapier-cover.webp"
+coverAlt: "How to Increment Value with Storage by Zapier"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+First, Create a Zap and add a Trigger. In this scenario, I used GitHub.
+
+Next, In the Zap editor, click the ***plus \+ icon*** to add an action step. Select \*\*Storage by Zapier \*\*as the app and \*\*Increment Value \*\*as the action event:
+
+![](/images/blog/how-to-use-increment-value-with-storage-by-zapier/image-01.webp)
+
+Click **Continue**.
+
+Next set a storage secret. There are no user accounts for Storage. All data stored in Storage is identified and grouped by a Secret Key which use UUID4 format. We recommend using this **[Online UUID Generator Tool](https://www.uuidgenerator.net/version4)** to generate your secret.
+
+The action event will store a number in a value, and increment the *Actor Login* each time by 1, when an event is recorded:
+
+![](/images/blog/how-to-use-increment-value-with-storage-by-zapier/image-02.webp)
+
+Click continue and proceed to test. An incremented value will be sent to Storage by Zapier.
+
+![](/images/blog/how-to-use-increment-value-with-storage-by-zapier/image-03.webp)
+
+In your Zap history, you will be able to view the incremented value sent to storage:
+
+![](/images/blog/how-to-use-increment-value-with-storage-by-zapier/image-04.webp)
+
+Voila\! That’s it done.
+
+## Related notes
+
+- [How to control the timing of your Zap with Delay by Zapier](/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/)
+- [Formatter by Zapier: line items and split text](/blog/formatter-by-zapier-line-items-and-split-text/)
+- [Automatically Track Webform Signups with Zapier and Notion API Integration](/blog/automatically-track-webform-signups-with-zapier-and-notion-api-integration/)

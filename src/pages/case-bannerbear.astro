@@ -1,0 +1,132 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Bannerbear: tutorials and API guides · Juliet Edjere A."
+  description="Technical tutorials and content strategy for Bannerbear, written for people who do not write code."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>Bannerbear</h1>
+      <p>An automation API, explained one finished job at a time.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-bannerbear"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">From a design template to an image in the reader's own workflow.</h2>
+        <p>Bannerbear turns design templates into images and videos through an API or a no-code tool. My work was to explain how to connect it to a practical task: which tools to use, what to configure and where the finished image would appear.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Content Marketing Lead</dd></div>
+          <div><dt>Period</dt><dd>2021 to 2022</dd></div>
+          <div><dt>Scope</dt><dd>Content strategy, tutorials, technical advisory</dd></div>
+          <div><dt>Team</dt><dd>Marketing and customer support</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I worked as the contract content lead, writing tutorials and guides, setting the content plan, proposing tools and templates to cover, and advising support on no-code and API questions. The remit included maintaining existing articles as well as producing new ones.</p>
+          <p>The subjects ranged from generating review images with Airtable to adding Open Graph images in HubSpot and creating newsletters from an RSS feed. Each needed a different explanation of the same product. I chose a task-led structure, showing the output before asking the reader to configure accounts, templates and connections.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="built">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="built">One example: generating an image from an Airtable button</h2>
+        </div>
+        <div class="prose">
+          <p>Bannerbear already had a native Airtable integration. The button tutorial addressed a more manual option: choosing a record and generating its image on demand. I made that distinction at the start, so readers could decide whether they needed the script or the existing integration.</p>
+          <p>I used a destinations table with a location, a state and a photo, then connected those fields to the layers of a Simple Open Graph template. Clicking the button ran an Airtable script using that record. The script sent the template identifier and layer changes to Bannerbear, then saved the returned image in an attachment field on the same record.</p>
+          <p>The example used Bannerbear's synchronous endpoint, which waits for the image to finish before returning it. That let the script request the image and write it back in sequence, without a separate webhook step. The guide explained the difference from an asynchronous request rather than leaving the reader to work it out from the code.</p>
+          <p>I documented the field setup, button action and script variables, including which table names, fields and template layers readers needed to change. The running-script section showed the returned images and the completed Airtable result. The handover was the full example, with the setup and output visible alongside the code.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="/images/bannerbear-article.webp" width="1920" height="1500" alt="A Bannerbear tutorial headed How to Send an API Request to Bannerbear using an Airtable Button, by Juliet Edjere, August 2021" loading="lazy">
+          <figcaption>The August 2021 tutorial. It follows one Airtable record through the API request to the generated image, with the script and configuration steps included.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="maintenance">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="maintenance">Maintaining the published guides</h2>
+        </div>
+        <div class="prose">
+          <p>The content plan also covered the existing library, including articles by other writers. I reviewed more than 40 published pages, checking images, alt text, template links and the live page against the version in Ghost, the publishing system.</p>
+          <p>The review log recorded broken images replaced, alt text added and missing template links, as well as changes in Ghost that had not appeared on the published page. I kept those issues distinct: an edit in the publishing system was not enough if the reader still saw the old version. The log also marked articles that needed a replacement template, so they could be followed up separately from text and image fixes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="published">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="published">Published work</h2>
+        </div>
+        <div class="prose">
+          <p>Six selected articles from the 35 that are still live on the Bannerbear blog, published between 2021 and 2022. Each also has an archived copy that keeps the byline and date.</p>
+        </div>
+        <ul class="published">
+          <li>
+            <a href="https://www.bannerbear.com/blog/add-a-custom-button-in-airtable-that-would-allow-you-to-send-an-api-request-to-bannerbear/">How to Send an API Request to Bannerbear using an Airtable Button</a>
+            <span>Tutorial · August 2021 · <a href="https://web.archive.org/web/20260808094813/https://www.bannerbear.com/blog/add-a-custom-button-in-airtable-that-would-allow-you-to-send-an-api-request-to-bannerbear/" aria-label="Archived: How to Send an API Request to Bannerbear using an Airtable Button">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.bannerbear.com/blog/generate-images-from-airbnb-reviews-with-airtable-and-data-miner/">Generate Images from Airbnb reviews with Airtable and Data Miner</a>
+            <span>Tutorial · November 2021 · <a href="https://web.archive.org/web/20250419013741/https://www.bannerbear.com/blog/generate-images-from-airbnb-reviews-with-airtable-and-data-miner/" aria-label="Archived: Generate Images from Airbnb reviews with Airtable and Data Miner">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.bannerbear.com/blog/6-common-mistakes-made-by-airtable-users/">6 Common Mistakes Made by Airtable Users</a>
+            <span>Guide · December 2021 · <a href="https://web.archive.org/web/20260721012849/https://www.bannerbear.com/blog/6-common-mistakes-made-by-airtable-users/" aria-label="Archived: 6 Common Mistakes Made by Airtable Users">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.bannerbear.com/blog/10-public-apis-that-you-can-use-in-your-next-project/">10 Free APIs for Your Next Project</a>
+            <span>Guide · January 2022 · <a href="https://web.archive.org/web/20260815221239/https://www.bannerbear.com/blog/10-public-apis-that-you-can-use-in-your-next-project/" aria-label="Archived: 10 Free APIs for Your Next Project">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.bannerbear.com/blog/how-to-auto-generate-dynamic-open-graph-images-in-hubspot/">How to Auto Generate Dynamic Open Graph Images in Hubspot with Simple URLs</a>
+            <span>Tutorial · April 2022 · <a href="https://web.archive.org/web/20260721021442/https://www.bannerbear.com/blog/how-to-auto-generate-dynamic-open-graph-images-in-hubspot/" aria-label="Archived: How to Auto Generate Dynamic Open Graph Images in Hubspot with Simple URLs">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.bannerbear.com/blog/how-to-automatically-create-email-newsletters-from-rss-feed/">How to Automatically Create Email Newsletters from an RSS feed</a>
+            <span>Tutorial · June 2022 · <a href="https://web.archive.org/web/20260721011313/https://www.bannerbear.com/blog/how-to-automatically-create-email-newsletters-from-rss-feed/" aria-label="Archived: How to Automatically Create Email Newsletters from an RSS feed">Archived</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="outcome">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="outcome">Outcome</h2>
+        </div>
+        <div class="prose">
+          <p>The work produced a body of credited tutorials and guides, alongside content planning and a review of more than 40 published pages. That review is separate from the count of my own articles: it covered the existing blog, not just my writing.</p>
+          <p>Thirty-five articles from 2021 and 2022 were still published when checked in December 2026. Their continued publication shows the body of work, not that every integration still runs unchanged. I do not have article-level trial or conversion results.</p>
+        </div>
+        <ul class="outcomes">
+          <li><b>35</b><span>articles still live when checked</span></li>
+          <li><b>40+</b><span>published pages reviewed</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="https://www.bannerbear.com/blog/">Read the Bannerbear blog <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/#contact">Talk about your documentation <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/case-scrapingbee/">Next: ScrapingBee <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

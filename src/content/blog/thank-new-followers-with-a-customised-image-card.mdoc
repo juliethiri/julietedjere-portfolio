@@ -1,0 +1,263 @@
+---
+title: "Thank New Followers with a Customised Image Card"
+description: "This tutorial will teach you how to automate a personalized greeting for new Twitter followers."
+publishedAt: "2021-07-14"
+tags:
+  - "tutorial"
+  - "no-code"
+  - "automation"
+coverImage: "/images/blog/thank-new-followers-with-a-customised-image-card/thank-new-followers-with-a-customised-image-card-cover.webp"
+coverAlt: "Thank New Followers with a Customised Image Card"
+canonicalUrl: "https://www.bannerbear.com/blog/thank-new-twitter-followers-with-a-customised-image-card/"
+draft: false
+featured: false
+---
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-01.webp)
+
+## **What you will build**
+
+In this tutorial, we will set up a [Zapier](https://zapier.com/) automated workflow so that a new image is generated with each new follower count.
+
+### **Example Image**
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-02.webp)
+
+## **Create a Bannerbear project**
+
+Create and name a new project in your Bannerbear account.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-03.webp)
+
+### **Select template**
+
+**[Browse Template Library](https://app.bannerbear.com/templates)** to choose a template that fits the use case. Alternatively, you can choose to **Create a Template** from scratch.
+
+With Bannerbear, you can customise an existing template, adjust the layout, add layers, objects, colours, fonts, etc.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-04.webp)
+
+For this tutorial, we will use the Wisdom Public template.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-05.webp)
+
+Add the Wisdom Public template to your **Twitter Thank You Card** project.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-06.webp)
+
+Hit **Edit Template.**
+
+### **Edit Layers**
+
+Templates come alive after layers are added. Naming your layers will ease the process when matching your fields on Zapier.
+
+First, lock the **Overlay** and **Avatar** layers to keep them in place. Select the **Toggle Layer Lock** option. You can also choose to adjust the opacity of the **Overlay** so it doesn't render the main text unreadable.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-07.webp)
+
+Every text box has a set of *Secondary Styles*. The follower count in the sentence would appear in the secondary styles you have chosen. This can be a different font, different colour etc.
+
+Set the Secondary Styles to a pink colour `#FF2DF9` and pass in this text via the API. Secondary Styles are activated in your text with asterisks like this:
+
+*You are follower number \*578\**
+
+The result will look like this:
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-08.webp)
+
+The dynamic layers will be:
+
+* Tweet with highlights \(which contains the follower count\)
+* Name \(your Twitter name\)
+* Handle \(your Twitter handle\)
+* Avatar \(your new follower's profile image\)
+
+You can choose to customise the text further by adding your new follower's twitter handle.
+
+Save template.
+
+## **Get your Bannerbear Project API Key**
+
+You will need your Bannerbear API key at a later stage to authenticate with Zapier. The API key is unique for each project. The [Project API key](https://developers.bannerbear.com/?utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier&utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier#authentication) is found on the **Settings / API Key** page of your Project.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-09.webp)
+
+Copy the **Project API Key** to your clipboard.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-10.webp)
+
+## **Automate with Zapier**
+
+Now we can integrate[Zapier](https://zapier.com/) with your Bannerbear account to automatically share new images on Twitter.
+
+You will need to:
+
+1. Connect to Twitter
+2. Create an image with Bannerbear using the **Project API Key**
+
+### **Make a Zap**
+
+Log in to your Zapier account and **Make A Zap**.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-11.webp)
+
+### **Create a Trigger**
+
+Name your Zap. Choose a trigger event for your zap so that when you get a new follower, a new image is created.
+
+Choose **Twitter** as the app to be connected to and select **New Follower** as the trigger event.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-12.webp)
+
+Hit continue.
+
+The next step allows connecting your Twitter account. Choose your account and enter your Twitter username to set up a trigger.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-13.webp)
+
+Next, text trigger. This should pull up data on your recent followers.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-14.webp)
+
+Click **Continue** to add an action.
+
+### **Action 1: Search Users on Twitter**
+
+An action is an event a Zap performs after it starts.
+
+Choose **Twitter** as the app and select **Search Users** as the action event.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-15.webp)
+
+Choose your Twitter account and type in your Twitter **Username** as the action.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-16.webp)
+
+Test action. This should pull up data from your Twitter account.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-17.webp)
+
+### **Action 2: Create an Image**
+
+When the zap is triggered by a new follower on Twitter we want to create an image in Bannerbear. You need the Project API key retrieved earlier to allow Zapier to access your Bannerbear account.
+
+Choose **Bannerbear** as the app to be connected to and select **Create Image** as the action event.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-18.webp)
+
+Hit continue. Connect your Bannerbear account by pasting your **Project API key**.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-19.webp)
+
+Input the Project API key and click **Yes, Continue**.
+
+Select **Bannerbear Twitter Thank You Card** project from the dropdown menu.
+
+Zapier will load the template settings. Select the template ID as **Wisdom Public**. The fields we need to populate are:
+
+* Avatar
+* Handle
+* Name
+* Tweet with highlights \(with dynamic follower count\)
+
+The details of your new followers will be extracted from the **New Follower in Twitter** trigger.
+
+Match the **Avatar** to **Follower Profile Image URL**. This will change the avatar according to the profile picture of your new follower.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-20.webp)
+
+Your Twitter details will be extracted from the **Search Users in Twitter** action\*\*.\*\*
+
+Match your **Handle** to your **Screen Name**. Add \_ **@** \_ before the Screen Name.
+
+To match the **Tweet With Highlights**, select the **Followers count** from the dropdown menu. Send a snippet of text from Zapier and part of the text would be a Zapier variable that tracks the follower count.
+
+In the data that you are sending from Zapier, use asterisks around the variable to activate the Secondary text styles. Text that appears between asterisks will use the secondary styles.
+
+Push some text into the layer which would read:
+
+*Thank you for following us\! You are follower number \*\<Followers Count\>\**
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-21.webp)
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-22.webp)
+
+Hit continue.
+
+Test that the image is displayed correctly. Copy the **image\_url** to your browser to preview the generated image. If everything works fine, **Retest & Continue**.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-23.webp)
+
+You can now test the Zap you've just made and viola\!
+
+Turn on Zap.
+
+## **Retrieve the image from Bannerbear**
+
+You can view the generated images on Bannerbear.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-24.webp)
+
+## **Additional Integration \- Schedule with Buffer**
+
+You can add an additional zap to create a new tweet with the generated image.
+
+In order to comply with Twitter's terms of service, Zapier will remove all @mentions from the content of your new tweet if you attempt to add an action to **Create Tweet in Twitter**. This means that your new follower cannot be mentioned.
+
+Alternatively, Zapier allows integrations with [Buffer](http://buffer.com/). With Buffer you can manage your social media marketing, schedule posts, analyze performance, and publish to social networks. Once it's set up, each new image generated by Bannerbear can then be scheduled in your Buffer account.
+
+### **Connect channel on Buffer**
+
+Log in to your Buffer account. Click on your profile avatar at the top right of your dashboard and then click **Account** from the drop\-down menu.
+
+Click the **Channels** option from the menu on the left\-hand side of your screen. Connect Twitter profile.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-25.webp)
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-26.webp)
+
+### **Action 3: Add to Buffer**
+
+You can schedule the thank you message to new Twitter followers using Twitter Buffer integration on Zapier to make it seem less automated.
+
+Choose **Buffer** as the app and select **Add to Buffer** as the action event.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-27.webp)
+
+Hit **continue.**
+
+Choose your Buffer account and follow the prompts to **sign in to Buffer**. If this is your first time connecting Buffer to Zapier, Zapier will request permission to access your account:
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-28.webp)
+
+Select the connected Twitter account from your **Profile** list. Personalise the Text by mentioning your new Follower's Screen Name. Add an @ immediately preceding the screen name.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-29.webp)
+
+Link to the **Image URL** generated by Bannerbear.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-30.webp)
+
+Hit **continue**.
+
+Next, test action. To test Buffer, we need to create a new addition to buffer. Confirm that the Profile, Text and Photo URL align.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-31.webp)
+
+Test & continue.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-32.webp)
+
+Turn on Zap.
+
+Log back into your [Buffer account](https://publish.buffer.com/) to confirm your scheduled post.
+
+![](/images/blog/thank-new-followers-with-a-customised-image-card/image-33.webp)
+
+That's it\! With every new follower on Twitter, Bannerbear will generate a new image to be scheduled on Buffer.
+
+## **Next Steps**
+
+If your Twitter account often gets new followers, this zap will trigger too often and the personalization/fun factor will be a loss. If you have a popular Twitter account, why not try limiting this to every 10th follower or every 100th follower?
+
+> This article was originally published on Bannerbear.com on July 14, 2021. Written by: Juliet Edjere

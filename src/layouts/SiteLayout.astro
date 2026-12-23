@@ -1,0 +1,247 @@
+---
+import '../styles/global.css';
+
+interface Article {
+  headline?: string;
+  publishedAt: Date;
+  updatedAt?: Date;
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'work' | 'about' | 'resources' | 'field-notes';
+  noindex?: boolean;
+  canonical?: string;
+  article?: Article;
+}
+
+const {
+  title,
+  description,
+  current,
+  noindex = false,
+  canonical: canonicalHref,
+  article,
+} = Astro.props;
+
+// Publication control. Approved for the public release on 4 December 2026.
+// The sitemap and robots.txt are part of the same change. The 404 page opts out.
+const publicationApproved = true;
+const indexable = publicationApproved && !noindex;
+
+const path = Astro.url.pathname;
+const currentValue = current === 'work' && path.startsWith('/case-') ? 'true' : 'page';
+
+const origin = Astro.site ?? Astro.url.origin;
+const canonical = new URL(canonicalHref ?? Astro.url.pathname, origin);
+const displayName = 'Juliet Edjere A.';
+const socialImage = article?.image
+  ? new URL(article.image, origin)
+  : new URL('/images/og-card.jpg', origin);
+const socialImageAlt =
+  article?.imageAlt || `${displayName}, operations, data and legal technology`;
+// Case pages and field notes are written pieces, not the site itself.
+const socialType = article || path.startsWith('/case-') ? 'article' : 'website';
+
+// Entity facts for search engines and assistants. Every claim here stays within
+// what the About page and the project brief already state.
+const entityDescription =
+  `${displayName} is a non-practising lawyer working in technology and operations. She implements the systems teams rely on, from process and data to integrations and adoption.`;
+const site = new URL('/', origin).origin;
+const articleNode = article
+  ? {
+      '@type': 'BlogPosting',
+      '@id': `${canonical.href}#article`,
+      headline: article.headline ?? title,
+      description,
+      datePublished: article.publishedAt.toISOString(),
+      dateModified: (article.updatedAt ?? article.publishedAt).toISOString(),
+      author: { '@id': `${site}/#person` },
+      publisher: { '@id': `${site}/#organisation` },
+      mainEntityOfPage: canonical.href,
+      image: socialImage.href,
+      keywords: article.tags.join(', '),
+      inLanguage: 'en-GB',
+    }
+  : null;
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: `${site}/`,
+      name: displayName,
+      inLanguage: 'en-GB',
+      publisher: { '@id': `${site}/#organisation` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}/#person`,
+      name: displayName,
+      url: `${site}/`,
+      description: entityDescription,
+      jobTitle: 'Operations, data and legal technology',
+      sameAs: ['https://www.linkedin.com/in/juliet-edjere/', 'https://julietedjere.com/blog/'],
+      knowsAbout: [
+        'Operations and process design',
+        'Data modelling',
+        'Workflow automation',
+        'No-code implementation',
+        'Technology adoption',
+        'Legal technology',
+        'Legal operations',
+        'Knowledge management',
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#organisation`,
+      name: 'JEA Operations Ltd',
+      legalName: 'JEA Operations Ltd',
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'Companies House',
+        value: '16869900',
+      },
+      foundingDate: '2025-11-24',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '82a James Carter Road',
+        addressLocality: 'Mildenhall',
+        postalCode: 'IP28 7DE',
+        addressCountry: 'GB',
+      },
+      sameAs: ['https://find-and-update.company-information.service.gov.uk/company/16869900'],
+      founder: { '@id': `${site}/#person` },
+    },
+    ...(articleNode ? [articleNode] : []),
+  ],
+}).replace(/</g, '\\u003c');
+const nav = [
+  { key: 'work', label: 'Work', href: '/work/' },
+  { key: 'about', label: 'About', href: '/about/' },
+  { key: 'resources', label: 'Resources', href: '/resources/' },
+  { key: 'field-notes', label: 'Field notes', href: '/blog/' },
+] as const;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!indexable && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {indexable && (
+      <script type="application/ld+json" is:inline set:html={structuredData} />
+    )}
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/instrument-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content={socialType} />
+    <meta property="og:site_name" content={displayName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    {!article?.image && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="mark-hlp" viewBox="0 0 24 24">
+        <path d="M3 6h5.5c3.6 0 5 6 8.4 6" vector-effect="non-scaling-stroke"></path>
+        <path d="M3 12h13.9" vector-effect="non-scaling-stroke"></path>
+        <path d="M3 18h5.5c3.6 0 5-6 8.4-6" vector-effect="non-scaling-stroke"></path>
+        <circle cx="19" cy="12" r="1.6" vector-effect="non-scaling-stroke"></circle>
+      </symbol>
+      <symbol id="mark-alpodo" viewBox="0 0 24 24">
+        <path d="M3 20h18" vector-effect="non-scaling-stroke"></path>
+        <path d="M4 17h4v-4h4V9h4V5h4" vector-effect="non-scaling-stroke"></path>
+      </symbol>
+      <symbol id="mark-baserow" viewBox="0 0 24 24">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="1.5" vector-effect="non-scaling-stroke"></rect>
+        <path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" vector-effect="non-scaling-stroke"></path>
+      </symbol>
+      <symbol id="mark-nine" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.5" vector-effect="non-scaling-stroke"></circle>
+        <circle cx="12" cy="12" r="3.2" vector-effect="non-scaling-stroke"></circle>
+      </symbol>
+      <symbol id="mark-trymaze" viewBox="0 0 24 24">
+        <path d="M4 20v-5.5a4 4 0 0 1 4-4h4.5a4 4 0 0 0 4-4V4" vector-effect="non-scaling-stroke"></path>
+        <circle cx="4" cy="20" r="1.6" vector-effect="non-scaling-stroke"></circle>
+        <circle cx="16.5" cy="4" r="1.6" vector-effect="non-scaling-stroke"></circle>
+      </symbol>
+      <symbol id="mark-waveclerk" viewBox="0 0 24 24">
+        <path d="M3 11c2.4-5 4.8-5 7.2 0s4.8 5 7.2 0" vector-effect="non-scaling-stroke"></path>
+        <path d="M3 18h18" vector-effect="non-scaling-stroke"></path>
+      </symbol>
+      <symbol id="mark-bannerbear" viewBox="0 0 24 24">
+        <rect x="7" y="8" width="13" height="12" rx="1.5" vector-effect="non-scaling-stroke"></rect>
+        <path d="M4 16.5V7a2 2 0 0 1 2-2h9.5" vector-effect="non-scaling-stroke"></path>
+      </symbol>
+      <symbol id="mark-scrapingbee" viewBox="0 0 24 24">
+        <path d="M12 3l7 4v9l-7 4-7-4V7z" vector-effect="non-scaling-stroke"></path>
+        <circle cx="12" cy="11.5" r="1.8" vector-effect="non-scaling-stroke"></circle>
+      </symbol>
+    </svg>
+
+    <header class="wrap site-head">
+      <a class="brand" href="/">{displayName}</a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={current === item.key ? currentValue : undefined}>
+            {item.label}
+          </a>
+        ))}
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="wrap site-foot">
+      <span>{displayName} · Birmingham, UK</span>
+      <span>Consulting and legal technology</span>
+      <small class="legal">
+        JEA Operations Ltd · Registered in England and Wales · Company&nbsp;no.&nbsp;16869900 ·
+        Registered office: 82a James Carter Road, Mildenhall, IP28 7DE
+      </small>
+    </footer>
+  </body>
+</html>

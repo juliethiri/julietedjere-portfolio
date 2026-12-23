@@ -1,0 +1,76 @@
+---
+title: "How to send Baserow row notifications to Telegram"
+description: "Create a Telegram bot, get a chat ID, and use a Baserow automation with an HTTP request action to send a message when a new row is created."
+publishedAt: "2026-06-04"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "data and apis"
+  - "tutorial"
+coverImage: "/images/blog/how-to-integrate-your-database-with-telegram-using-webhooks-a-step-by-step-no-code-guide/how-to-integrate-your-database-with-telegram-using-webhooks-a-step-by-step-no-code-guide-cover.webp"
+coverAlt: "How to send Baserow row notifications to Telegram"
+draft: false
+featured: false
+---
+
+To send a Telegram message when a Baserow row is created, you need three things: a Telegram bot token, the chat ID where messages should go, and a Baserow automation with a **Rows created** trigger and a **Send an HTTP request** action that calls Telegram's `sendMessage` endpoint.
+
+Baserow webhooks are useful, but they send Baserow's own JSON payload. Telegram expects a `chat_id` and a `text` field. The simplest no-code route is therefore a Baserow automation with an HTTP Request action, rather than pointing a raw Baserow webhook straight at Telegram.
+
+## Step 1: Create a Telegram bot and find the chat ID
+
+1. Open Telegram, search for **BotFather** and start a chat.
+2. Type `/newbot` and follow the prompts. BotFather returns a bot token. Treat it like a password and do not commit it or paste it into public channels.
+3. Create a group or channel for the notifications and add your bot to it.
+4. Send a message in the group or channel.
+5. Open `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates` in a browser, replacing `<YOUR_BOT_TOKEN>` with your token. Find the `chat_id` in the JSON response. For a group, it is usually a negative number.
+
+If the response is empty, send another message in the group and reload the URL. For channels, check the bot has permission to post.
+
+## Step 2: Create the Baserow table
+
+Create a database and table for the records you want to notify about. Add fields the message should include, such as `Name`, `Email` and `Message`. Add a test row later to trigger the automation.
+
+## Step 3: Build the Baserow automation
+
+1. Open the table and go to **Automations**.
+2. Create a new workflow and choose the **Rows created** trigger for your table.
+3. Add an action and choose **Send an HTTP request**.
+4. Set the method to **POST** and the URL to:
+
+   `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/sendMessage`
+
+5. Set the body type to JSON and build the body with the Telegram fields:
+
+```json
+{
+  "chat_id": "<YOUR_CHAT_ID>",
+  "text": "New entry added: <row fields>"
+}
+```
+
+Replace `<row fields>` using Baserow's dynamic data picker so it inserts the new row's field values. The exact token syntax depends on how the action editor displays dynamic fields, so use the picker rather than typing field names by hand.
+
+6. Test the trigger and the HTTP action using the test controls before publishing.
+7. Publish the workflow. Baserow automations do not run while they are in Draft mode.
+
+## Step 4: Test and troubleshoot
+
+Add a row to the table and check that the message arrives in Telegram. If it does not:
+
+- Open the automation history to see whether the trigger ran and what response Telegram returned.
+- Check the bot token and chat ID for extra spaces or missing characters.
+- Confirm the bot is still a member of the group or channel.
+- Make sure the workflow is published rather than in Draft.
+
+Keep the bot token out of screenshots, logs and shared spreadsheets. If it is exposed, revoke it through BotFather and create a new one.
+
+## Webhooks or an automation?
+
+Baserow's [webhooks](https://baserow.io/user-docs/webhooks) are a good fit when another system can receive Baserow's event payload, such as an automation platform or your own endpoint. The [automation action](https://baserow.io/user-docs/automation-actions) route above is easier when the destination expects a specific payload, like Telegram's `sendMessage`. You can also use an integration platform such as n8n if you already run one; this guide avoids the extra account.
+
+## Related notes
+
+- [How to monetize your data in databases and spreadsheets](/blog/how-to-monetize-your-data-in-databases-and-spreadsheets/)
+- [How to use n8n for scheduled batch API syncs (with Baserow)](/blog/how-to-use-n8n-for-scheduled-batch-api-syncs-without-external-storage/)
+- [Baserow vs. Airtable: Why Baserow Might Be Your New Favorite No-Code Database Tool](/blog/baserow-vs-airtable-why-baserow-might-be-your-new-favorite-no-code-database-tool/)

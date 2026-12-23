@@ -1,0 +1,192 @@
+---
+title: "How to Send Electronic Certificates to Course Participants Automatically"
+description: "This tutorial will teach you how to automatically send a Certificate of Completion via email to congratulate a participant when they complete a course."
+publishedAt: "2022-03-22"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+coverImage: "/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/how-to-send-electronic-certificates-to-course-participants-automatically-cover.webp"
+coverAlt: "How to Send Electronic Certificates to Course Participants Automatically"
+canonicalUrl: "https://www.bannerbear.com/blog/how-to-send-electronic-certificates-to-course-participants-automatically/"
+draft: false
+featured: false
+---
+
+A great way to keep the interest of course participants and prompt sales is by engaging students with a course completion certificate as proof of the successful completion of a program.
+
+![](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-01.webp)
+
+Sending this acknowledgement will encourage participants to review the course and give further recommendations. This tutorial will teach you how to automatically send a Certificate of Completion via email to congratulate a participant when they complete a course.
+
+With the Bannerbear PDF feature and Zapier, you can create automation without writing code. You can skip the stress of designing multiple variations of the same image or video. Bannerbear allows you to design once and replicate the design multiple times via API. Every template designed becomes an API that you can auto\-generate images with.
+
+## **What you will build**
+
+For this tutorial, we want to use a simple certificate template. The aim is to create a clear and concise image. With this in mind, we can set up a Zapier automated workflow so that:
+
+1. When a participant reaches 100% completed progress in a course, a Zapier trigger is created,
+2. Bannerbear auto\-generates images based on the certificate template,
+3. Use [Zapier](https://www.bannerbear.com/nocode/zapier) no\-code integrations to automatically schedule a completion email to the participant as soon as they finish the course.
+
+### **Example Image**
+
+When that’s done, we should have something that looks like this:
+
+![Bannerbear certificate template](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-02.webp)
+
+## **Create a Bannerbear project**
+
+Navigate to the Projects tab and create a new project in your Bannerbear account. You will be prompted to name your project. This will perhaps be with the name of the form, course, or simply “Certificate of Completion”.
+
+![Screenshot of Bannerbear project](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-03.webp)
+
+### **Create template**
+
+Bannerbear allows the flexibility to fully customisable an existing template and allows you to re\-order and add as many layers as you want.
+
+There are ready\-made templates on Bannerbear so you can choose to **create a template** from scratch or **[Browse Template Library](https://app.bannerbear.com/templates)**.
+
+For this tutorial, we have a [standard certificate template](https://www.bannerbear.com/templates/rxlyneodx4zdmv8dkq-certificate-blue-border/) that fits this use case. You can duplicate this certificate template [here](https://www.bannerbear.com/templates/rXlYneoDx4ZDmv8dKQ-certificate-blue-border).
+
+Browse the template library to choose your certificate template and add to your project:
+
+![Bannerbear certificate library](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-04.webp)
+
+Or, simply click on the certificate below to add it to your project automatically.
+
+[![Bannerbear Certificate Blue Border template](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-05.webp)](https://app.bannerbear.com/p/rXlYneoDx4ZDmv8dKQ "Use this Certificate Blue Border template on Bannerbear")
+
+By starting with an existing template, all you have to do is add the dynamic fields for every image, adjust the layout, add layers, objects, colours, fonts, and more.
+
+> **Bear Tip** 🐻: Edit your certificate to fit your needs and click the *Save Template* button in the left corner. The subtitle and signature fields can be set as static fields in the template. This is an optional step.
+
+![Bannerbear certificate template](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-06.webp)
+
+## **Get your Bannerbear Project API Key**
+
+You will need your Bannerbear API key at a later stage to authenticate with Zapier. The API key is unique for each project. The [Project API key](https://developers.bannerbear.com/?utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier&utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier#authentication) is found on the **Settings / API Key** page of your Project.
+
+![Bannerbear API project screenshot tutorial](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-07.webp)
+
+## **Integrate with Zapier**
+
+Now we can integrate [Zapier](https://zapier.com/) with your Bannerbear account to automatically create and send an automated certificate to anyone who completes a course on your platform.
+
+You will need to:
+
+1. Connect to your online course platform
+2. Create an image with Bannerbear using the **Project API Key**
+3. Connect to Gmail or other messaging platforms
+
+### **Make a Zap**
+
+Create an account or log in to your Zapier account and **Create Zap**.
+
+![Zapier screenshot workflow](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-08.webp)
+
+### **Create a Trigger**
+
+Name your Zap then choose a trigger event for your zap so that when a new record is added in the **Completed view** , a new image is created.
+
+Choose **Teachable** as the app to be connected to, and select **Course completed** as the action event.
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-09.webp)
+
+Click Continue. Alternatively, you can use the trigger for **New Graded Quiz Result** in Zapier.
+
+Next, sign into your Teachable account to allow Zapier to access your details and subdomain:
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-10.webp)
+
+To retrieve your Teachable subdomain, go to Admin \> Sites \> Domain in your Teachable admin if you're unsure of your subdomain.
+
+Click on *Test trigger* to test your trigger and ensure that the records match:
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-11.webp)
+
+Click *Continue*. That's Part 1 done\! Now to set up what we want to happen.
+
+### **Action 1: Format Date**
+
+Choose **Formatter by Zapier** as the app to be connected to and select **Date/Time** as the action event:
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-12.webp)
+
+Click Continue.
+
+In the *Transform* dropdown menu, select **Format** and select the *Webhook Event Created At* as the date you would like to format:
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-13.webp)
+
+Click continue to proceed to test action. The result will be presented as:
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-14.webp)
+
+### **Action 2: Create Image**
+
+When the zap is triggered by a new record on Teachable, we want to create an image in Bannerbear. You need the Project API key retrieved earlier to allow Zapier to access your Bannerbear account.
+
+Choose **Bannerbear** as the app to be connected to and select **Create Image**as the action event.
+
+When you are finished, click **Continue:**
+
+![Zapier screenshot tutorial step](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-15.webp)
+
+Select the certificate template you created earlier.
+
+Zapier will load the template settings. Select the template ID. You will send the Teachable data to Bannerbear by adjusting the dynamic fields.
+
+We need to populate the Zapier field by matching the fields. Match the layers in your certificate to Teachable:
+
+![Zapier screenshot tutorial step for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-16.webp)
+
+Match the participant's name and use the author's name as the signature, alternatively upload a signature. Then in the PDF **Type** dropdown, select **True:**
+
+![Zapier screenshot pdf tutorial for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-17.webp)
+
+Next, click the **Test & Continue** button to test that the PDF is displayed correctly. Copy and paste the **image\_url** to your browser:
+
+![Zapier screenshot pdf tutorial for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-18.webp)
+
+If everything works fine, add another action using the `+` button.
+
+### **Action 3: Send out an email with Gmail**
+
+Create a new zap. Choose Gmail as the app to be connected to and select **Create Tweet** as the action event:
+
+![Zapier screenshot pdf tutorial for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-19.webp)
+
+The emails we want to send out to the student will have information like their name, the course they took, the instructor’s name and whether or not a certificate is available.
+
+The next step allows you to customise the email subject and body with variables to automatically populate student details based on previously recorded information:
+
+* To: Reference the user’s email from the trigger zap
+* From: Select an email address or alias from your Gmail Account.
+* From Name: Course author bio name
+* Reply To: Your email \(or alternate desired email\) address
+* Subject: You can use tags here if you would like to include personalized information in the email subject line
+* Body: You can use tags here if you would like to include individualized information in the email body
+* Attachments: The **PDF****URL** is the same one generated by Bannerbear.
+
+![Zapier screenshot pdf tutorial for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-20.webp)
+
+The variables in the course completion email will auto\-fill out each of the noted fields.
+
+> **Bear Tip** 🐻 Before sending the certificate to participants, first send a test email to yourself. You can now test the Zap you've just made and viola\!
+
+![Zapier screenshot pdf tutorial for integration with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-21.webp)
+
+Turn on Zap. Anytime a record is marked as completed, it triggers creating a PDF.
+
+An email like this with an automated certificate will be sent to anyone who completes a course on your platform:
+
+![Email screenshot certificate pdf tutorial with Bannerbear](/images/blog/how-to-send-electronic-certificates-to-course-participants-automatically/image-22.webp)
+
+## **What’s Next**
+
+Alongside sending the certificates to the participants, you can also add a zap to hold the generated certificates in a designated folder on Google Drive.
+
+Looking for inspiration to automate rudimentary PDF tasks? Check out our library of [automation tutorials.](https://www.bannerbear.com/blog/tags/automate/)  
+
+> This article was originally published on Bannerbear.com on March 22, 2022. Written by: Juliet Edjere

@@ -1,0 +1,145 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="TryMaze: building a relocation platform · Juliet Edjere A."
+  description="How a relocation platform for people moving to the UK was researched, built and shipped on both app stores."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>TryMaze</h1>
+      <p>A relocation platform for people moving to the UK, from research and service design to an app-store launch.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-trymaze"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">Knowing what to do was only part of moving. The order mattered.</h2>
+        <p>Maze's 2022 relocation journey brought together tasks such as visa preparation, collecting a biometric residence permit, opening a bank account, finding housing and registering with a GP. Each had its own information and documents. We organised them into a journey from preparation to settling in. This case describes the product at the time, not current immigration guidance.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Co-founder and CEO</dd></div>
+          <div><dt>Period</dt><dd>2021 to 2024</dd></div>
+          <div><dt>Scope</dt><dd>Research, product, no-code build, operations</dd></div>
+          <div><dt>Team</dt><dd>Three founders, plus delivery partners</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I moved to the UK in 2016 to study law. My own experience of culture shock, administration and moving logistics was the starting point, but it was not enough to decide what other people needed.</p>
+          <p>I co-founded the company in 2021 with Sarah Nantume and Winner Adebayo. I led product development and business strategy, including research, design, the roadmap and the in-house no-code build. Sarah led operations, while Winner led growth and marketing. Product decisions sat alongside their work on delivering the service and reaching people planning a move.</p>
+          <p>The first version was built in-house on no-code tools. The later app was developed with support from SuperTech and Million Labs through the eight-week SuperTech Seeds programme in 2022. Maze was one of 20 businesses selected from more than 70 applications and received £10,000 worth of MVP development support. The beta shipped on both app stores that year.</p>
+          <p>The company was supported by the University of Birmingham's B-Elevate incubator, the B-Enterprising Start-Up Fund and Microsoft for Startups. In a <a href="https://blogs.kent.ac.uk/kbs-news-events/2022/06/i-could-execute-my-business-ideas-thanks-to-help-from-aspire/">Kent Business School interview</a>, my co-founder Winner Adebayo describes how ASPIRE supported her and helped Maze secure a Santander Enterprise Grant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="built">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="built">From research to the relocation journey</h2>
+        </div>
+        <div class="prose">
+          <p>I combined interviews with a survey, then grouped the findings in an affinity map. People described complex paperwork, unclear information, difficulty finding reliable services and not knowing who to ask. Many turned to people who had already moved or to social media groups. Another collection of general articles would not address the need to organise a move.</p>
+          <p>I used three personas to examine different needs: an international student, an employee managing an employer-funded move and a resident returning to the UK. I then used RICE scoring, which weighs reach, impact, confidence and effort, to prioritise a process guide, access to help and service providers. Effort included what we could build with no-code tools. The research covered wider settlement needs, but the first product needed a manageable set of tasks.</p>
+          <p>The journey had four phases: getting started, pre-arrival, post-arrival and settle in. The app gave each user their own tasks, with dates, budgets, notes, links and completion status. Its dashboard brought progress and remaining budget together, so the checklist could change with the person's plans rather than remain a static guide.</p>
+          <p>One dependency appears in the historical bank-account task. The guidance for a traditional bank listed proof of a UK address and, for a student, a university letter. Naming “open a bank account” was not enough: the person also needed to know what to prepare. We kept the instructions and related links with the task. These were the app's instructions at the time, not a statement of today's bank requirements.</p>
+          <p>I took the prioritised features through sketches, clickable prototypes and a reusable visual system. Early feedback informed changes to structure and content. That design work preceded the partner-supported app delivery.</p>
+        </div>
+        <ul class="changes">
+          <li><b>The in-house version.</b><span>I built with no-code tools as we developed the service. Webflow supported the website, Airtable the CRM, and forms collected requests. Zapier, Softr and the rest of the operating tools supported the work around the product. The service model combined self-service resources with human help, rather than requiring every request to be automated.</span></li>
+          <li><b>The app delivery.</b><span>I led the product direction and priorities. SuperTech and Million Labs supported MVP development, and we demonstrated the beta at their June 2022 demo day before the store launch later that year.</span></li>
+          <li><b>Services alongside tasks.</b><span>Housing, banking, SIM cards, insurance and removals sat alongside the moving journey. The company reported more than 40 affiliate partners in 2022. Links gave people a route from preparation to a provider.</span></li>
+        </ul>
+        <div class="prose case-prose">
+          <p>The work brought research, task content, interface design and service operations into the same product. A task needed more than a label: it needed a place in the journey, useful guidance and a way for the user to track it.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="/images/trymaze-app.webp" width="1080" height="1080" alt="The Maze app home screen, with a Hello greeting, days until departure, tasks completed, budget left and the four relocation phases" loading="lazy">
+          <figcaption>The app in 2022. The home screen answered one question: what should I do next?</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="outcome">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="outcome">Outcome</h2>
+        </div>
+        <div class="prose">
+          <p>Maze shipped on both stores in 2022. Its Google Play listing later showed the 1,000+ download band. The delivered product combined an ordered checklist, progress and budget tracking, guidance and routes to services, with a partner network around the relocation journey.</p>
+          <p>The public store listing records downloads. Relocation completion, retention and service bookings are not measured in this case.</p>
+        </div>
+        <ul class="outcomes">
+          <li><b>1k+</b><span>downloads on Google Play</span></li>
+          <li><b>2</b><span>app stores at launch</span></li>
+          <li><b>3</b><span>founders across product, operations and growth</span></li>
+        </ul>
+        <figure class="case-figure">
+          <img src="/images/trymaze-play.webp" width="1800" height="496" alt="The Maze: Relocation Management listing on Google Play, showing Trymaze Ltd, 1k+ downloads, the Maze icon and the install button" loading="lazy">
+          <figcaption>The public Google Play listing, with the 1k+ download band.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="recognition">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="recognition">Recognition</h2>
+        </div>
+        <div class="prose">
+          <p>Maze and its founders received the following recognition during the build and launch period. The linked records also preserve the wider team's contribution and the public account of the work.</p>
+        </div>
+        <ul class="published">
+          <li>
+            <a href="https://www.business-live.co.uk/enterprise/startups/best-start-up-firms-midlands-24239221">Graduate StartUp of the Year, StartUp Awards National Series</a>
+            <span>Winner, Midlands · 2022 · also shortlisted for Rising Star</span>
+          </li>
+          <li>
+            <a href="https://www.birmingham.ac.uk/news-archive/2022/university-of-birmingham-incubator-scores-twice-on-prestigious-watchlist-for-female-entrepreneurs">Telegraph NatWest 100 Female Entrepreneurs to Watch</a>
+            <span>Selected · 2022 · University of Birmingham</span>
+          </li>
+          <li>
+            <a href="https://www.womenintechawards.co.uk/mwit22-finalists-announced/">Start-Up Founder Award, Women in Tech Awards</a>
+            <span>Finalist · 2022</span>
+          </li>
+          <li>
+            <a href="https://techround.co.uk/saas66-2022/33-trymaze-ltd">TechRound SaaS66</a>
+            <span>#33 · 2022</span>
+          </li>
+          <li>
+            <a href="https://techround.co.uk/techround-29under29/2-trymaze-ltd-maze">TechRound 29 Under 29</a>
+            <span>#2 · 2023</span>
+          </li>
+          <li>
+            <a href="https://techround.co.uk/bame-50/2-juliet-edjere-co-founder-and-ceo-product-strategy-at-trymaze-ltd/">TechRound BAME 50</a>
+            <span>#2 · 2023</span>
+          </li>
+          <li>
+            <b>Judge, Great British Business Heroes</b>
+            <span>Fresh Business Thinking · 2022</span>
+          </li>
+          <li>
+            <a href="https://ukblacktech.com/the-journey-from-startup-to-launch/">My Journey from Startup to Launch (No-Code)</a>
+            <span>UK Black Tech feature · 2022</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="https://trymaze.com/">Read the live site <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="https://web.archive.org/web/20221014085148/https://www.trymaze.com/">Archived homepage, October 2022 <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/#contact">Talk about a product you need to ship <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/case-waveclerk/">Next: Waveclerk <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

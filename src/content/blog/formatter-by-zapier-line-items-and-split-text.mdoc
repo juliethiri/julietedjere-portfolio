@@ -1,0 +1,70 @@
+---
+title: "Formatter by Zapier: line items and split text"
+description: "Use Formatter by Zapier to turn text into line items and split a string into separate fields for later steps in your Zap."
+publishedAt: "2022-05-15"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "automation"
+coverImage: "/images/blog/formatter-by-zapier-line-items-and-split-text/formatter-by-zapier-line-items-and-split-text-cover.webp"
+coverAlt: "Formatter by Zapier: line items and split text"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+Formatter by Zapier reshapes data between steps in a Zap. This guide covers two useful transforms: Line Itemizer, for building line items with properties and subtotals, and Split Text, for splitting one string into separate fields.
+
+Both examples assume you already have a trigger app and an earlier action set up in your Zap.
+
+## Create line items with Line Itemizer
+
+1. Add a new action and choose **Formatter by Zapier** as the app.
+2. Choose **Utilities** as the action event.
+3. Under **Customize**, open the **Transform** dropdown and select **Line Itemizer (Create/Append/Prepend)**.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-01.webp)
+
+Enter a name in **Line-item(s) Group Name** under **Values**. Under **Line-item Properties**, add the property name on the left and its value on the right. Populate the values from your trigger or earlier steps. The property names on the left become the properties available to later actions.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-02.webp)
+
+If your line items include properties such as `Price` and `Quantity` (or `Qty`), Line Itemizer can multiply them to create a `Subtotal` property.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-03.webp)
+
+Click **Continue** and test the step to review the output.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-04.webp)
+
+## Split text into separate fields
+
+1. Add a new action and choose **Formatter by Zapier** as the app.
+2. Choose **Text** as the action event.
+3. Under **Transform**, select **Split text** from the dropdown.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-05.webp)
+
+Enter the string you want to split under **Values**. To find, replace or split special characters, use Formatter's special character syntax:
+
+- `[:space:]` matches space characters (`\s`).
+- `[:tab:]` matches tab characters (`\t`).
+- `[:newline:]` matches newline characters (`\n`).
+- `[:return:]` matches carriage-return characters (`\r`).
+
+For **Segment Index**, choose **All (as Separate Fields)**.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-06.webp)
+
+Click **Continue** and then **Test & Review**. If the test succeeds, you will see the results of the text transform.
+
+![](/images/blog/formatter-by-zapier-line-items-and-split-text/image-07.webp)
+
+Once the Formatter Text transform is set up, you can use the split fields in later actions in your Zap.
+
+## Related notes
+
+- [How to Increment Value with Storage by Zapier](/blog/how-to-use-increment-value-with-storage-by-zapier/)
+- [How to control the timing of your Zap with Delay by Zapier](/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/)
+- [Automate a Tweet Image Every time you Publish a Blog Post](/blog/automate-a-tweet-image-every-time-you-publish-a-blog-post/)

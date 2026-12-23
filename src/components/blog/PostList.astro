@@ -1,0 +1,64 @@
+---
+import { formatDate, tagLabel, type Post } from '../../lib/blog';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+  {posts.map((post) => (
+    <li
+      data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')} ${post.id}`.toLowerCase()}
+      data-tags={post.data.tags.join('|')}
+    >
+      <a class="post-row" href={`/blog/${post.id}/`}>
+        <time datetime={post.data.publishedAt.toISOString()}>
+          {formatDate(post.data.publishedAt)}
+        </time>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+        <span class="row-arrow" aria-hidden="true">↗</span>
+        {post.data.tags.length > 0 && (
+          <span class="post-tags">
+            {post.data.tags.map((tag) => (
+              <span class="post-tag">{tagLabel(tag)}</span>
+            ))}
+          </span>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+.post-list { border-top: 1px solid var(--ink); }
+.post-list > li { border-bottom: 1px solid var(--rule); }
+.post-list > li[hidden] { display: none; }
+.post-row {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto;
+  grid-template-areas: "date title arrow" "date body arrow" "date tags arrow";
+  gap: .15rem clamp(1rem, 3vw, 2.5rem); align-items: baseline;
+  padding-block: clamp(1rem, 2.4vw, 1.7rem); text-decoration: none;
+}
+.post-row time { grid-area: date; white-space: nowrap; color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.post-row h2 { grid-area: title; font-size: var(--h3); line-height: 1.02; letter-spacing: -.035em; }
+.post-row p { grid-area: body; max-width: 58ch; margin-top: .45rem; color: var(--muted); font-size: .92rem; }
+.post-row .row-arrow { grid-area: arrow; transition: transform 220ms cubic-bezier(.2, .7, .2, 1); }
+.post-row:is(:hover, :focus-visible) .row-arrow { transform: translate(.18rem, -.18rem); }
+.post-tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
+.post-tag {
+  display: inline-block; padding: .16rem .5rem; border: 1px solid var(--rule);
+  color: var(--muted); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  text-decoration: none;
+}
+@media (max-width: 62rem) {
+  .post-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date arrow" "title arrow" "body arrow" "tags arrow"; }
+}
+@media (max-width: 48rem) {
+  .post-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "date" "title" "body" "tags"; }
+  .post-row .row-arrow { display: none; }
+}
+</style>

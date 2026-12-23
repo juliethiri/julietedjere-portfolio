@@ -1,0 +1,135 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Helplines Partnership: operational database rebuild · Juliet Edjere A."
+  description="External consulting for Helplines Partnership: leading discovery, redesigning and building its operational database, and documenting it for the teams using it."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>Helplines Partnership</h1>
+      <p>An operational database rebuild, from discovery and delivery planning to implementation and handover.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-hlp"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">Shared organisation data, with room for each team’s work.</h2>
+        <p>As an external consultant, I led the redesign and rebuild of the Airtable workspace supporting Helplines Partnership’s operations. The work covered how teams shared information, how their processes connected, and how they would maintain the system after handover.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <div class="case-intro">
+          <p class="lede">The database crossed departments. The redesign had to account for how each one worked.</p>
+          <div class="prose">
+            <p>Membership, standards, finance, training, events and marketing relied on connected information, but the database had accumulated duplicated fields, inconsistent relationships and manual workarounds. Changes to one part could affect another team, a website form or an existing integration.</p>
+            <p>The same organisation could be a member, book training and work towards the Helplines Standard. Those teams needed the same core information, but not the same working tables. I needed to separate the shared record from the activity around it, while keeping the relationships between them.</p>
+          </div>
+        </div>
+        <figure class="system-map">
+          <div class="system-source">
+            <div class="system-core">
+              <b>Organisations (primary base)</b>
+              <span>Contacts · Comms · change requests</span>
+            </div>
+            <div class="system-link">One-way sync to each team</div>
+          </div>
+          <ul class="system-teams">
+            <li>Membership</li>
+            <li>Helplines Standard</li>
+            <li>Finance</li>
+            <li>Training</li>
+            <li>Events</li>
+            <li>Marketing</li>
+          </ul>
+          <figcaption>The workspace structure: shared organisation and contact information, with separate bases for each team’s work.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="owned">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="owned">What I owned</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>External consultant, project lead and implementation</dd></div>
+          <div><dt>Period</dt><dd>2024</dd></div>
+          <div><dt>Scope</dt><dd>Discovery, delivery planning, data modelling, workspace build, access controls, migration planning and handover documentation</dd></div>
+          <div><dt>Team</dt><dd>Department leads, operations and HLP’s development partner</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I defined the project scope, phases and deliverables, led discovery with the teams, and carried the work through data modelling, the workspace build and handover documentation. HLP’s development partner owned the connected website forms, scripts and external integrations. I coordinated those dependencies rather than treating the Airtable rebuild as an isolated change.</p>
+          <p>Discovery meant understanding what each team needed to do, not just which fields it wanted to keep. I met with membership, standards, training and operations, and the development partner. I mapped the existing tables and relationships in an entity relationship diagram, then used the audit to identify duplicated information, missing links and tables that could be simplified.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="delivered">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="delivered">Separating shared data from team work</h2>
+        </div>
+        <div class="prose">
+          <p>I designed and built a primary base for shared organisation and contact information, with six separate team bases. Each organisation had a shared record, linked to its contacts and the work each team did with it.</p>
+          <p>The distinction mattered when deciding where information belonged. An organisation’s core details were shared; an application, invoice or course booking belonged to a particular workflow. I reorganised the tables, fields and links around that distinction, then configured formulas, views and permissions for the people using them.</p>
+          <p>The documented setup used one-way sync from the primary base. Teams could see the shared information in their own bases, but could not edit synced fields or add and delete shared records there. Updates to that information had to happen at the source. The handover explained this limit so staff could distinguish a team-specific change from a change to the organisation record used elsewhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="membership">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="membership">Connecting membership, payment and renewal</h2>
+        </div>
+        <div class="prose">
+          <p>Membership was not a single yes-or-no field. The model needed to distinguish an application, its approval, payment and the dates of the membership period. I connected those states to the rules for benefits, reminders and communications.</p>
+          <p>The primary-base guidance describes the payment rule: when an invoice is paid, the payment status becomes current, triggering the certificate email and recording that it has been sent. An organisation with payment on hold should not receive member benefits or discounts until the invoice is settled. Keeping payment status alongside membership status made that distinction available to the teams quoting for training, standards and consultancy work.</p>
+          <p>Renewal needed its own dates and checks. The reminder formula worked back from the membership end date and stayed blank when that date was missing. A separate checkbox tracked the reminder, with guidance on resetting it for the next cycle. I documented these rules alongside the fields, so a date or checkbox was not left for the next person to interpret.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="handover">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="handover">Developer dependencies and handover</h2>
+        </div>
+        <div class="prose">
+          <p>Moving a table could also affect a website form or script that referred to it. I asked the development partner to identify those connections, including where the website read from or wrote to Airtable. That work informed the migration plan and the changes needed outside the workspace.</p>
+          <p>I planned a phased migration: prepare and map the data, test the new structure separately, transfer it in stages and validate each stage before the final switch. The plan separated the workspace changes from the developer work needed to update external references for a live cutover.</p>
+          <p>The handover covered field purposes, relationships, formulas and sync behaviour, as well as day-to-day use. It explained how to filter and create views, where shared edits belonged, and why changing a linked field could affect other work. A separate follow-on proposal addressed two-way sync, including permissions and the limits of syncing information from multiple sources. That proposal was distinct from the documented one-way setup.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="outcome">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="outcome">Outcome</h2>
+        </div>
+        <div class="prose">
+          <p>The engagement produced a rebuilt workspace and guidance for maintaining it. Shared organisation and contact records sat at the centre, with team-specific databases supporting the work around them. The audit, model and documentation preserved the reasoning behind that structure, while the migration plan documented transition steps and developer dependencies.</p>
+        </div>
+        <ul class="outcomes">
+          <li><b>1</b><span>primary source for shared organisation data</span></li>
+          <li><b>6</b><span>team bases built around shared records</span></li>
+          <li><b>2024</b><span>led, built and documented</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="/case-alpodo/">Next: Alpodo <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

@@ -1,0 +1,131 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Alpodo: evidence for matter economics · Juliet Edjere A."
+  description="A matter-level view of what AI changed in delivery, time and billing, built by Juliet Edjere A."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>Alpodo</h1>
+      <p>An illustrative view of what AI changed in delivery, time and billing at matter level.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-alpodo"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">AI activity, time and billing lived in different systems.</h2>
+        <p>Tool activity alone cannot tell a firm what AI changed in delivery or billing. I designed and built Alpodo to bring activity, time and financial records into a matter-level review, while keeping a source record, an inferred link and a person's judgement separate.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <div class="case-intro">
+          <p class="lede">The tool dashboard answered a different question.</p>
+          <div class="prose">
+            <p>Usage reports count sessions, prompts or seats. Time entries and invoices describe different parts of the work. Bringing them together could help someone investigate a matter, but a tool session does not establish what was delivered, how much human review followed or whether the firm saved money.</p>
+            <p>That distinction shaped the product. I needed a model that could join records without turning every association into a finding. A matter that used AI is not a controlled comparison for one that did not. The review therefore exposes the source, the matching basis and the evidence still missing.</p>
+            <p>Alpodo took part in <a href="https://alpodo.com/about">Lawtech Scaler</a> and participates in the <a href="https://alpodo.com/resources/alpodo-microsoft-partner">Microsoft AI Cloud Partner Programme and ISV Success</a>.</p>
+          </div>
+        </div>
+        <figure class="chain">
+          <div class="chain-step">
+            <b>Bring in source records</b>
+            <span>Adapters for Microsoft 365, Harvey, Clio Manage and Elite 3E, alongside CSV and API intake.</span>
+          </div>
+          <div class="chain-step">
+            <b>Match records to the matter</b>
+            <span>Source references and matching rules associate activity and time with a matter. Unresolved links stay visible.</span>
+          </div>
+          <div class="chain-step">
+            <b>Review the matched records</b>
+            <span>Inspect the association and source entries. Keep confirmation of a link separate from a judgement about its effect.</span>
+          </div>
+          <div class="chain-step">
+            <b>Decide what to do next</b>
+            <span>Record a judgement, its rationale and a next step against the captured evidence summary.</span>
+          </div>
+          <figcaption>From source records to a saved review. The public example uses illustrative data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="owned">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="owned">What I owned</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Founder and AI Innovation Lead</dd></div>
+          <div><dt>Period</dt><dd>July 2026 to present</dd></div>
+          <div><dt>Scope</dt><dd>Research, data model, integrations, evidence rules, AI features, pricing intelligence</dd></div>
+          <div><dt>Team</dt><dd>Founder, end to end</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I set the product direction and built the data model, source adapters, matching rules, review interface and AI-assisted features. I also defined how evidence should be labelled and what each label could support. The work sits between legal operations and finance, so the source and the commercial interpretation needed separate treatment.</p>
+          <p>I backed those rules with contracts and regression tests for incomplete records, conflicting sources and changes in access. The checks covered how the implementation handled those cases, alongside the work on the interface.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="built">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="built">A confirmed link is not a confirmed saving</h2>
+        </div>
+        <div class="prose">
+          <p>Take an illustrative matter with an AI activity record and a related time entry. The matching layer can propose an association, but low confidence leaves the work needing review. The reviewer can inspect the task, the selected work record, the matching basis and the linked time entries rather than rely on a single confidence score.</p>
+          <p>I made attribution confirmation a separate action from validating an economic claim. A person can link work to the matter and mark that attribution as human-confirmed. That does not turn an inferred time-saving estimate into a fact. Confirmed, estimated and needs review describe different evidence conditions, not stages through which every figure automatically passes.</p>
+          <p>This adds work for the reviewer and can leave the commercial answer incomplete. The alternative would be a tidier dashboard that treated agreement with a match as proof that AI saved time. I kept the distinction in the data model and calculation rules, not just in a disclaimer.</p>
+          <p>A separate saved review captures the evidence summary and the person's judgement: interpretation accepted, further review required or decision deferred. It includes a rationale and next step, and records who decided and when, without changing the practice management records or confirming the underlying attribution. Later source changes do not rewrite that saved judgement.</p>
+          <p>The same boundary applies to money. A missing rate or invoice is marked missing, never zero. An incomplete set of source rates cannot support a complete recorded-time value. The interface withholds that comparison rather than price the missing entries using an assumed rate.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="/images/alpodo-sample.webp" width="705" height="285" loading="lazy" alt="Alpodo's illustrative delivery review, showing comparable matters labelled confirmed, estimated and review">
+          <figcaption>Illustrative matter review. The data is not a client result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="possible">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="possible">The build and its current stage</h2>
+        </div>
+        <div class="prose">
+          <p>The build includes matter review, comparable-matter analysis, an AI investment view, AI-assisted classification and quote drafting. Source adapters and local tests exist for the named systems. Live customer validation and reconciliation against complete source records remain pending.</p>
+          <p>The deployment work covers a hosted sandbox and infrastructure and tooling for in-tenant Azure. An accepted customer installation is a separate step, not an outcome claimed here. The public example demonstrates the review with illustrative data.</p>
+          <p>One remaining development question is how to verify AI's contribution to the final delivered work. The implementation retains source output references and human assessments, but does not yet verify the final document version or establish that an AI output survived into it. The review is designed to help a firm investigate questions such as:</p>
+        </div>
+        <dl class="applications">
+          <div><dt>Pricing and margin</dt><dd>Should the next matter be priced or scoped differently?</dd></div>
+          <div><dt>Staffing</dt><dd>Should the balance of junior, senior and specialist work change?</dd></div>
+          <div><dt>Delivery effort</dt><dd>Did delivery cost change, and which tasks needed more review than expected?</dd></div>
+          <div><dt>AI investment</dt><dd>Where is a tool contributing, and where is that still unclear?</dd></div>
+          <div><dt>Client conversations</dt><dd>What can the firm substantiate about changes in delivery?</dd></div>
+        </dl>
+        <h3 class="outcomes-label">Design boundaries</h3>
+        <ul class="outcomes outcomes--four">
+          <li><b>Sources</b><span>adapters built, native acceptance pending</span></li>
+          <li><b>Review</b><span>attribution and economic judgement kept separate</span></li>
+          <li><b>Unknown</b><span>missing evidence is not zero</span></li>
+          <li><b>Stage</b><span>implemented product, illustrative public example</span></li>
+        </ul>
+        <p class="case-note">Alpodo is my own product. The examples are illustrative data, not a client result.</p>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="https://alpodo.com/">View the public example <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="https://alpodo.com/landscape">Browse the legal technology landscape (216 tools) <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/case-baserow/">Next: Baserow <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

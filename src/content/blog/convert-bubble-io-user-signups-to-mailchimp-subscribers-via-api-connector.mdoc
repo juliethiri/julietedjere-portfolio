@@ -1,0 +1,186 @@
+---
+title: "Convert Bubble.io User Signups to Mailchimp Subscribers via API Connector"
+description: "I’ve been using Mailchimp for years now for all my projects. Instead of always sending an email from the interface, I can use the Mailchimp Marketing API to create a campaign."
+publishedAt: "2022-08-15"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "tutorial"
+  - "automation"
+coverImage: "/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector-cover.webp"
+coverAlt: "Convert Bubble.io User Signups to Mailchimp Subscribers via API Connector"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+Instead of always sending an email from the interface, I can use the Mailchimp Marketing API to create a campaign.
+
+If you have an existing account with Mailchimp and your platform is built on Bubble, then you might have been in my shoes \- connecting your Mailchimp account to Bubble is not as simple as ‘drag\-and\-drop’.
+
+Here’s what we want to achieve: Subscribe all new user signups to your Mailchimp list.
+
+### Get your Mailchimp API Key
+
+You can authenticate requests using either your Mailchimp API key or an OAuth access token. The API makes it easy to integrate Mailchimp's features into other applications. Generally, you should create a new API Key for each service you're connecting to Mailchimp.
+
+Here’s how you can generate one for yourself:
+
+1. Navigate to the [API Keys section](https://us1.admin.mailchimp.com/account/api/) of your Mailchimp account. In the Mailchimp interface, your Mailchimp API key can be found by clicking on your profile avatar in the bottom left \> Account \> Extras \> API Keys.
+2. If you already have an API key listed and you’d like to use it for your application, simply copy it.
+
+Otherwise, click **Create a Key** and give it a descriptive name that will remind you which application it’s used for.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-01.webp)
+
+Mailchimp Marketing API provides access to Mailchimp data and functionality, allowing developers to build custom features to do things like sync email activity and campaign analytics with their database, manage audiences and campaigns, and more.
+
+### Install and Setup Mailchimp plugin
+
+[Bubble](https://bubble.io/plugins) is an extensible platform. You can install plugins from the directory.
+
+First, you need to install the Mailchimp official plugin. To install the plugin, visit the plugin page and select your app from the dropdown menu.
+
+After installing the plugin from the plugins gallery, you need to obtain your [Mailchimp API key](https://us5.admin.mailchimp.com/account/api/) and input it into the plugin's settings.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-02.webp)
+
+The Mailchimp plugin allows you to add or remove users from your Mailchimp mailing lists from your workflows.
+
+### Create a workflow to Add or Remove an email to a MailChimp list
+
+The \`Add\` action adds an email to an email list defined in Mailchimp. The \`Remove\` action removes an email from an email list defined in Mailchimp.
+
+*Email address*: Define the email to add or remove to/from the list.
+
+*List name*: After entering your keys in the Mailchimp section in the Plugins Tab, Bubble will fetch the list you created with Mailchimp to populate this list. Select the list to add or remove the user to.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-03.webp)
+
+### Mailchimp Plugin Restriction
+
+However, there is a restriction with this plugin: You can add users to a Mailchimp list but not the first name or other dynamic tags. This can be problematic especially when you want to use [Merge Tags](https://mailchimp.com/en-gb/help/all-the-merge-tags-cheat-sheet/). Mailchimp offers merge tags for all kinds of dynamic information. Paste a merge tag into your email campaign to add personalized or dynamic content.
+
+### Bubble API connector
+
+You can use the Bubble API connector and the MailChimp API.
+
+To add users to your Mailchimp list with the appropriate tag so that they receive target emails sent to them, access [the documentation](https://mailchimp.com/developer/marketing/api/list-member-tags/add-or-remove-member-tags/). Mailchimp documentation: [https://mailchimp.com/developer/marketing/api](https://mailchimp.com/developer/marketing/api). Set up tags in your Mailchimp account so that when people signup they get automatically tagged and start receiving marketing emails.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-04.webp)
+
+#### API Structure: Find your data center
+
+The root url for the API is `https://<dc>.api.mailchimp.com/3.0/`. The `<dc>` part of the URL corresponds to the data center for your account.
+
+> **Note**: Make sure to replace the `<dc>` placeholder in your code with the data center subdomain for your account, or your request may generate an error. For example, if the data center for your account is `us6`, all API endpoints for your account are available relative to `https://us6.api.mailchimp.com/3.0/`.
+
+There are a few ways to find your data center.
+
+1. It’s the first part of the URL you see in the [API keys section](https://us1.admin.mailchimp.com/account/api/) of your account; if the URL is `https://us6.mailchimp.com/account/api/`, then the data center subdomain is `us6`.
+2. It’s also appended to your API key in the form key\-dc; if your API key is `0123456789abcdef0123456789abcde-us6`, then the data center subdomain is `us6`.
+
+#### Authenticate with an API key
+
+You can either use HTTP Basic Authentication or Bearer Authentication. You can check the role for an API key using the [API Root endpoint](https://mailchimp.com/developer/marketing/api/root/).
+
+HTTP Basic Authentication:
+
+```bash
+curl --request GET \
+--url 'https://<dc>.api.mailchimp.com/3.0/' \
+--user 'anystring:TOKEN
+```
+
+Bearer Authentication:
+
+```bash
+--url 'https://<dc>.api.mailchimp.com/3.0/' \
+--header "Authorization: Bearer <TOKEN>"
+```
+
+Next, call the API root directory to return details about the Mailchimp user account. In this case, we’re managing members of a specific Mailchimp list, including currently subscribed, unsubscribed, and bounced members.
+
+* **List members info**`GET``/lists/{list_id}/members`
+    Get information about members in a specific Mailchimp list.
+* **Add member to list**`POST``/lists/{list_id}/members`
+    Add a new member to the list.
+* **Get member info**`GET``/lists/{list_id}/members/{subscriber_hash}`
+    Get information about a specific list member, including a currently subscribed, unsubscribed, or bounced member.
+* **Add or update list member**`PUT``/lists/{list_id}/members/{subscriber_hash}`
+    Add or update a list member.
+* **Update list member**`PATCH``/lists/{list_id}/members/{subscriber_hash}`
+    Update information for a specific list member.
+* **Archive list member**`DELETE``/lists/{list_id}/members/{subscriber_hash}`
+    Archive a list member. To permanently delete, use the delete\-permanent action.
+* **Delete list member**`POST``/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent`
+    Delete all personally identifiable information related to a list member, and remove them from a list. This will make it impossible to re\-import the list member.
+
+#### What is `subscriber_hash`?
+
+Subscriber\_hash is the MD5 hash of the lowercase version of the list member's email address. This endpoint also accepts a list member's email address or contact\_id. To make an MD5, use the operator `:formatted as` and then choose `MD5` in Bubble.
+
+#### What is \`list\_id\`?
+
+The unique ID for the list. Each Mailchimp audience has a unique audience ID \(sometimes called a list ID\) that integrations, plugins, and widgets may require to connect and transfer subscriber data. To find your audience ID, follow these steps: Audience \> All contacts \> Current audience \> Settings \> Audience name and defaults.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-05.webp)
+
+#### Map the API field on Bubble API Connector
+
+Remember to enter the values for `Authorization`, `list_id` and `subscriber_hash keys`.
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-06.webp)
+
+> Any sensitive parts of the call, especially secrets / tokens, should be in fields marked "Private".
+
+Body \(JSON object, use \<\> for dynamic values\):
+
+```json
+{
+  "email_address": "",
+  "status_if_new": "subscribed",
+  "email_type": "",
+  "status": "subscribed",
+  "merge_fields": {},
+  "interests": {},
+  "language": "",
+  "vip": false,
+  "location": {
+    "latitude": 0,
+    "longitude": 0
+  },
+  "marketing_permissions": [],
+  "ip_signup": "",
+  "timestamp_signup": "",
+  "ip_opt": "",
+  "timestamp_opt": ""
+}
+```
+
+If you use dynamic values, update the values:
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-07.webp)
+
+Once your audience is configured with the fields you need, you can add data to those fields in the `merge_field` dictionary when [adding a contact](https://mailchimp.com/developer/marketing/api/list-members/add-or-update-list-member/).
+
+### Finally set up a Bubble workflow
+
+Trigger: When a user signs up
+
+Action: Add/Update users to your Mailchimp list
+
+![](/images/blog/convert-bubble-io-user-signups-to-mailchimp-subscribers-via-api-connector/image-08.webp)
+
+For more details on how to query Marketing API endpoints, see [Methods and Parameters](https://mailchimp.com/developer/marketing/docs/methods-parameters/). For troubleshooting API calls, see the [Errors](https://mailchimp.com/developer/marketing/docs/errors/) docs.
+
+### Alternative Solution
+
+If you aren’t familiar with setting up API’s, use the [Mailchimp Extended plugin](https://cnca.gitbook.io/plugins/reference/mailchimp-extended) on Bubble, by Coaching No Code Apps to manage campaigns and subscriber lists.
+
+## Related notes
+
+- [How to send data from JavaScript to Bubble and trigger workflows](/blog/how-to-send-data-from-javascript-to-bubble/)
+- [How to convert data list in Bubble to a clean JSON array (no plugin)](/blog/how-to-convert-data-list-in-bubble-to-a-clean-json-array-no-plugin/)
+- [How to manage shared state in Bubble using custom events across pages](/blog/shared-state-in-bubble-custom-events-across-pages/)

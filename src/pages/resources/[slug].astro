@@ -1,0 +1,209 @@
+---
+import process from 'node:process';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { readBuildResources } from '../../lib/resource-baserow';
+import {
+  canDownloadResource,
+  isRoiReportReleased,
+  portfolioUpdatesConsent,
+  resourceDetails,
+  resourcePath,
+  resourceUse,
+  type PublicResource,
+  type ResourceSlug,
+} from '../../lib/resources';
+
+export async function getStaticPaths() {
+  const catalogue = await readBuildResources();
+  return (Object.keys(catalogue) as ResourceSlug[]).map((slug) => ({
+    params: { slug },
+    props: {
+      slug,
+      resource: catalogue[slug],
+      related: resourceDetails[slug].related.map((relatedSlug) => ({
+        slug: relatedSlug,
+        title: catalogue[relatedSlug].title,
+        description: catalogue[relatedSlug].description,
+        kind: resourceDetails[relatedSlug].kind,
+      })),
+    },
+  }));
+}
+
+interface RelatedResource {
+  slug: ResourceSlug;
+  title: string;
+  description: string;
+  kind: string;
+}
+
+interface Props {
+  slug: ResourceSlug;
+  resource: PublicResource;
+  related: RelatedResource[];
+}
+
+const { resource, slug, related } = Astro.props;
+const available = canDownloadResource(slug, isRoiReportReleased(process.env.RESOURCE_ROI_RELEASE_APPROVED), resource.held);
+const detail = resourceDetails[slug];
+
+// An unavailable report is a thin download gateway, not a page worth indexing.
+const noindex = !available;
+---
+
+<SiteLayout
+  title={`${resource.title} · Juliet Edjere A.`}
+  description={resource.description}
+  current="resources"
+  noindex={noindex}
+>
+  <header class="wrap page-head resource-head">
+    <h1>{resource.title}</h1>
+    <p class="resource-kind">{available ? `${detail.kind} · PDF` : detail.kind}</p>
+    <p class="resource-summary">{resource.description}</p>
+  </header>
+
+  <div class="wrap">
+    <div class="resource-body">
+      <section class="resource-section" aria-labelledby="covers-title">
+        <h2 id="covers-title">What it covers</h2>
+        <ul class="resource-list">
+          {detail.covers.map((point) => <li>{point}</li>)}
+        </ul>
+      </section>
+
+      <section class="resource-section" aria-labelledby="audience-title">
+        <h2 id="audience-title">Who it is for</h2>
+        <p>{detail.audience}</p>
+      </section>
+
+      <section class="download" aria-labelledby="download-title">
+        {available ? (
+          <>
+            <h2 id="download-title">Get the free PDF</h2>
+            <p class="download-note" id="download-privacy">
+              Email required, no account needed. <a href="/privacy/">Privacy</a>
+            </p>
+            <form method="post" action="/api/resource-download/">
+              <input type="hidden" name="resource" value={slug} />
+              <label for="download-email">Email address</label>
+              <input id="download-email" name="email" type="email" autocomplete="email"
+                maxlength="254" aria-describedby="download-privacy" required />
+              <label class="download-opt-in">
+                <input type="checkbox" name={portfolioUpdatesConsent.field} value={portfolioUpdatesConsent.version} />
+                {portfolioUpdatesConsent.label}
+              </label>
+              <button type="submit">Download PDF</button>
+            </form>
+          </>
+        ) : (
+          <h2 id="download-title">This report is currently unavailable for download</h2>
+        )}
+      </section>
+
+      <section class="resource-section" aria-labelledby="use-title">
+        <h2 id="use-title">How to use it</h2>
+        <p>{resourceUse(detail.kind)}</p>
+      </section>
+
+      <footer class="resource-foot">
+        <section class="resource-section" aria-labelledby="related-title">
+          <h2 id="related-title">Related resources</h2>
+          <ul class="resource-related">
+            {related.map((item) => (
+              <li>
+                <a href={resourcePath(item.slug)}>{item.title}</a>
+                <span class="resource-meta">{item.kind} · PDF</span>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p class="resource-back"><a href="/resources/">Back to all resources</a></p>
+      </footer>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .resource-head { padding-bottom: clamp(1.2rem, 3vw, 2rem); }
+  .resource-head h1 {
+    max-width: 62rem;
+    font-size: clamp(2.4rem, 7vw, 5.6rem);
+    line-height: .96;
+    letter-spacing: -.045em;
+  }
+  .resource-kind { font-size: .9rem; }
+  .resource-head .resource-summary {
+    max-width: 54ch;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+  }
+  .resource-body { max-width: 68ch; padding-bottom: var(--band); }
+  .resource-section { margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .resource-section h2, .download h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+  }
+  .resource-section p { margin-top: .7rem; color: var(--muted); max-width: 60ch; }
+  .resource-list { margin-top: .8rem; padding-left: 1.1rem; list-style: square; }
+  .resource-list li { color: var(--muted); }
+  .resource-list li + li { margin-top: .35rem; }
+  .download {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-top: clamp(1.4rem, 3vw, 2rem);
+    border-top: 1px solid var(--ink);
+  }
+  .download-note { margin-top: .4rem; color: var(--muted); font-size: .88rem; }
+  form { display: grid; gap: .65rem; justify-items: start; margin-block: 1rem; }
+  input[type='email'] {
+    inline-size: min(100%, 26rem);
+    padding: .75rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .download-opt-in {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-block-size: 2rem;
+  }
+  .download-opt-in input {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: 0;
+    flex: none;
+    accent-color: var(--ink);
+  }
+  button {
+    padding: .75rem 1rem;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bone);
+    font: inherit;
+    cursor: pointer;
+  }
+  .resource-related { margin: .9rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .resource-related li { padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+  .resource-related a { display: inline-block; padding-block: .15rem; color: var(--ink); font: 600 1.1rem/1.2 var(--display); }
+  .resource-related a:is(:hover, :focus-visible) { color: var(--verm); }
+  .resource-meta {
+    display: block;
+    margin-top: .15rem;
+    color: var(--muted);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .resource-related p { margin-top: .35rem; color: var(--muted); font-size: .92rem; }
+  .resource-foot {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--ink);
+  }
+  .resource-foot .resource-section { margin-top: 0; }
+  .resource-back { margin-top: 1.25rem; }
+</style>

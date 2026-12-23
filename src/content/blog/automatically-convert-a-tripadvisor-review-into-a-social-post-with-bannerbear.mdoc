@@ -1,0 +1,259 @@
+---
+title: "Automatically Convert a Tripadvisor Review into a Social Post with Bannerbear"
+description: "Use Zapier and Bannerbear integration to easily turn a custom review into a social post."
+publishedAt: "2021-09-20"
+tags:
+  - "tutorial"
+  - "no-code"
+coverImage: "/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear-cover.webp"
+coverAlt: "Automatically Convert a Tripadvisor Review into a Social Post with Bannerbear"
+canonicalUrl: "https://www.bannerbear.com/blog/turn-a-custom-review-into-a-social-post-with-bannerbear-and-apify/"
+draft: false
+featured: false
+---
+
+The *[Bannerbear](https://www.bannerbear.com/)* API helps you cut down on manual processes by auto\-generating social media visuals, e\-commerce banners, podcast videos and more.
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-01.webp)
+
+Want an easy way to influence consumer decisions and strengthen your credibility? Use [Zapier](https://zapier.com/) and Bannerbear integration to easily turn a custom review into a social post, whether it's for restaurants, hotels etc.
+
+## **What you will build**
+
+In this tutorial, we will create a simple Zap that:
+
+* pulls data between Bannerbear and [Apify](https://apify.com/) automatically.
+* generates an image from the data extracted.
+
+For this tutorial,  we will extract data from [Tripadvisor.com](https://tripadvisor.com/). Apify's [Tripadvisor.com actor](https://apify.com/maxcopell/tripadvisor#api-usage) allows you to easily scrape reviews, pricing, contact details, amenities, awards, etc from restaurants and hotels.
+
+This tutorial can apply to various use cases such as for ecommerce, real estate, fintech, etc.
+
+## **Example**
+
+The end result will look like this:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-02.webp)
+
+## **Add Bannerbear template**
+
+First, create a new project or add the tutorial template to one of your existing Bannerbear projects.
+
+You can create images from *any template* on Bannerbear \- including ones you create yourself. But for this tutorial we are going to use the *Simple Product Review* template:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-03.webp)
+
+Edit the template to fit the use case. Save template:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-04.webp)
+
+At this point you will also want to copy your **Project API Key** as you will need this later to authenticate with Zapier. The [Project API key](https://developers.bannerbear.com/#authentication) is found on the "Settings / API Key" page of your Project:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-05.webp)
+
+## **Scrape data with Apify**
+
+[Apify](https://apify.com/) is your one\-stop shop for web scraping, data extraction, and RPA. Automate anything you can do manually in a browser.
+
+To get started with Apify, you will need to create an actor run in your Apify account. Sign in to your [Apify account](http://apify.com/) and head over to Apify Store, a collection of ready\-made scraping tools.
+
+Navigate to the [Travel section](https://apify.com/store?category=TRAVEL) to find *Tripadvisor* scraper or type “Tripadvisor” into the search bar. Click on the *Tripadvisor* card to be redirected to this scraper’s own [page](https://apify.com/maxcopell/tripadvisor#api-usage):
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-06.webp)
+
+Click on the \_ **Try me** \_ button:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-07.webp)
+
+### **Create an Actor run**
+
+You’ll be redirected to your [Apify Dashboard](https://my.apify.com/) where an actor *task* will automatically created for your Tripadvisor actor.
+
+An Apify actor is a program that can carry out any task in a web browser. Actor tasks are configurations of an actor with particular settings that allows you to run an actor with the same settings multiple times without creating a new configuration.
+
+First, here are some input parameters you can configure before running the scraper:
+
+* `locationFullName`, location name as you would enter to TripAdvisor search.
+* `maxItems`, limit the number of places scraped
+* `includeRestaurants` , `includeHotels` and `includeAttractions`, if checked results includes restaurants, hotels and attractions for given location
+* `includeTags` and `includeReviews`, if checked results includes review tags and reviews data
+* `maxReviews`, limit the number of reviews scraped
+* `lastReviewDate`, date where the scrapper stops loading older reviews in the yyyy\-mm\-dd format
+* `locationId`, `hotelId` and `restaurantId`, your id can be found in your Tripadvisor website url. The id is the number after `-d` in the url, e.g *192064* for [The Chesterfield Mayfair](https://www.tripadvisor.com/Hotel_Review-g186338-d192064-Reviews-The_Chesterfield_Mayfair-London_England.html).
+* Preferred *currency* and *language*
+
+Next, switch the toggle from Editor to `JSON`:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-08.webp)
+
+To get information about single `hotel` the request body should be in this format:
+
+```
+{
+  "locationFullName": "The Chesterfield Mayfair",
+  "maxItems": 1,
+  "includeRestaurants": false,
+  "includeHotels": true,
+  "includeAttractions": false,
+  "includeTags": false,
+  "includeReviews": true,
+  "maxReviews": 1,
+  "lastReviewDate": "2021-07-12",
+  "hotelId": "192064",
+  "language": "en",
+  "currency": "USD",
+  "proxyConfiguration": {
+    "useApifyProxy": true
+  },
+  "debugLog": false
+}
+```
+
+To get information about single `restaurant` the request body should be in this format:
+
+```
+{
+  "locationFullName": "Indian Room",
+  "maxItems": 1,
+  "includeRestaurants": true,
+  "includeHotels": false,
+  "includeAttractions": false,
+  "includeTags": false,
+  "includeReviews": true,
+  "maxReviews": 1,
+  "lastReviewDate": "2021-07-12",
+  "hotelId": "783897",
+  "language": "en",
+  "currency": "USD",
+  "proxyConfiguration": {
+    "useApifyProxy": true
+  },
+  "debugLog": false
+}
+```
+
+When you’re done setting up your scraping parameters, click the \_ **Save & Run**\_ button:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-09.webp)
+
+### **Schedule task run**
+
+Next, you can automatically run your actors and tasks at specific times from Apify. Apify Schedules allow you to set up and manage your schedules using cron expressions.
+
+Click on the **Schedules** button in the left side menu, then click the ***Create new***button:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-10.webp)
+
+In the ***Settings*** tab, configure how often you would like your actor or task to run:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-11.webp)
+
+Click save.
+
+Next, switch to the *Tasks* tab and click the ***Add task*** button:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-12.webp)
+
+Select the task from the *Task* dropdown:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-13.webp)
+
+Click **Save**.
+
+### **Get API Token**
+
+You will also want to copy your API token as you will need this later to authenticate with Zapier. You can find the API token on your \*\*[Apify account](https://my.apify.com/account#/integrations)\*\*page:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-14.webp)
+
+## **Integrate with Zapier**
+
+In Zapier, pick the Apify app as a trigger which will kick off your automation. Choose to create an image within Bannerbear as the resulting action.
+
+### **Set up Apify as the trigger Zap**
+
+In the Zap editor, click the **Trigger** step. To pull in data, select *Apify* as the app and *Finished Task Run* as the trigger event. This will be triggered every time your Apify scheduled task runs.
+
+Click ***Continue*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-15.webp)
+
+Connect your Apify account and click ***Continue*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-16.webp)
+
+Next, select the task you want to use from the list of tasks presented and click ***Continue*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-17.webp)
+
+Zapier will run a test in your Apify account to confirm that the right account is connected and your trigger is set up correctly. Click ***Test trigger*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-18.webp)
+
+If a task run was found in your account with no errors, hit continue.
+
+Next, add an action where the result of the Apify trigger will be used.
+
+### **Connect your Bannerbear account to Zapier**
+
+Next, configure a dynamic review, username and background image by passing in data from Apify.
+
+Choose *Bannerbear* as the app and *Create image* as the Action Event. Click ***continue*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-19.webp)
+
+Next, allow Zapier to access your Bannerbear Account by providing your API key. Click ***continue*** :
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-20.webp)
+
+Select your Template ID and Match the `Dataset Items Reviews Image Urls`to an image in the dropdown menu:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-21.webp)
+
+You can select the longer `Dataset Items Reviews Text`, alternatively, you can use the shorter `Dataset Items Reviews Title`:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-22.webp)
+
+Click \_ **Test & Review** \_:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-23.webp)
+
+Turn on your Zap to test your automation\!
+
+You may want to send the final image to other social media accounts etc. To do this, simply add more Zaps.
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-24.webp)
+
+## **Bulk process with Zapier Formatter**
+
+Instead of processing one review daily, you may prefer to scrape more reviews at once. To do this,
+
+* increase the `maxreviews` count in Apify
+* in Zapier, add an action after the Apify trigger to extract the data using the **[Formatter's](https://zapier.com/help/create/format/get-started-with-formatter)***Line Itemizer.* This converts comma\-delimited text or values to create more than one set of line item\(s\), 'a,b,c,d' becomes \[a,b,c,d\].
+
+Choose *Formatter by Zapier* as the app. Click the *Action Event* dropdown menu and select *Utilities*:
+
+![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-25.webp)
+
+In the *Set up action* section, click the *Transform* dropdown menu and select ***Line Itemizer \(Create/Append/Prepend\)\_\_.***
+
+In the *Line\-item Properties* section, add your line items:
+
+* In the field on the left, enter a property **name**.
+* In the field on the right, click the **field** and select a **trigger field** with information formatted as comma\-separated values:![](/images/blog/automatically-convert-a-tripadvisor-review-into-a-social-post-with-bannerbear/image-26.webp)
+
+Note that: *[Formatter's line\-items](https://zapier.com/help/create/format/create-line-items-in-zaps)* will only convert comma\-delimited text or values to line\-item\(s\).
+
+If the line item transformation is successful, the information from the trigger will be converted into line items.
+
+Next, add a **Bannerbear** action where the result of the Formatter step will be used. In the *Setup action* section, click the **dropdown menu** for a field, then select a **line item** from your trigger step.
+
+And \_ **Voilà\!** \_
+
+## **Next Steps**
+
+Why not try enhancing this workflow by replacing the images with [auto\-generated animated gifs](https://www.bannerbear.com/blog/how-to-auto-generate-animated-gifs-with-bannerbear-and-zapier/)? We have a tutorial that fits various use cases.
+
+You might also want to create images with Apify [Booking](https://apify.com/dtrungtin/booking-scraper) scraper, [Airbnb](https://apify.com/dtrungtin/airbnb-scraper)scraper, or [Booking Regions Scraper](https://apify.com/eaglejohn/booking-scraper-copy). The principles are the same\!
+
+> This article was originally published on Bannerbear.com on September 20, 2021. Written by: Juliet Edjere

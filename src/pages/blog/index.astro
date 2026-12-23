@@ -1,0 +1,134 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PostList from '../../components/blog/PostList.astro';
+import { getPublishedPosts, tagLabel } from '../../lib/blog';
+import { TAG_GROUPS } from '../../lib/tags';
+
+const posts = await getPublishedPosts();
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+---
+
+<SiteLayout
+  title="Field notes · Juliet Edjere A."
+  description="Notes from Juliet Edjere A. on how AI, low-code tools and better-designed systems change the way we work, with real workflows and technical tutorials."
+  current="field-notes"
+>
+  <div class="wrap archive-tools">
+    <header class="page-head">
+      <h1>Field notes</h1>
+      <p><strong>Systems thinking for the AI era</strong></p>
+      <p>I write about how AI, low-code tools and better-designed systems change the way we work. You’ll find real workflows, technical tutorials and notes on what it takes to make a new system work for a team.</p>
+    </header>
+
+    <form class="search-form" role="search" action="/blog/" method="get">
+      <label for="q">Search field notes</label>
+      <input
+        id="q"
+        name="q"
+        type="search"
+        autocomplete="off"
+        placeholder="Try Bubble or legal operations"
+      />
+      <details class="topic-filter">
+        <summary>Filter by topic<span class="topic-count"></span></summary>
+        {TAG_GROUPS.map((group) => (
+          <fieldset>
+            <legend>{group.label}</legend>
+            {group.tags.map((tag) => (
+              <button
+                type="button"
+                class="filter-chip"
+                data-tag={tag}
+                aria-label={`${tagLabel(tag)}, ${counts.get(tag) ?? 0} notes`}
+                aria-pressed="false"
+              >
+                {tagLabel(tag)}
+                <span class="chip-count">{counts.get(tag) ?? 0}</span>
+              </button>
+            ))}
+          </fieldset>
+        ))}
+      </details>
+      <div class="search-foot">
+        <p class="search-status" role="status" aria-live="polite">
+          {posts.length} notes
+        </p>
+        <button type="button" class="search-reset" hidden>Clear filters</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="wrap blog-index">
+    <PostList posts={posts} />
+    <p class="search-empty" hidden>
+      No notes match that search. Try a broader term or clear the filters.
+    </p>
+
+    <noscript>
+      <p class="search-noscript">
+        Filtering needs JavaScript. All {posts.length} notes are listed below.
+      </p>
+    </noscript>
+  </div>
+
+  <script src="/scripts/blog-search.js" defer></script>
+</SiteLayout>
+
+<style>
+.blog-index { padding-bottom: var(--band); }
+.search-form {
+  display: grid; gap: .5rem; min-width: 0; max-width: 22rem;
+  padding-bottom: 1.25rem;
+}
+@media (min-width: 62rem) {
+  .archive-tools {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    align-items: start; gap: 2rem;
+  }
+  .search-form { padding-top: clamp(2.2rem, 6vw, 5rem); }
+}
+.search-form label {
+  color: var(--muted); font-size: .85rem;
+}
+.search-form input {
+  width: 100%; padding: .65rem .75rem;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit;
+}
+.topic-filter summary {
+  padding: .4rem 0; color: var(--ink); font-size: .85rem; cursor: pointer;
+}
+.topic-count { color: var(--muted); }
+.search-form fieldset {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  min-width: 0; margin: .45rem 0 .65rem; padding: 0; border: 0;
+}
+.search-form legend {
+  width: 100%; margin-bottom: .25rem; color: var(--muted);
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.filter-chip {
+  padding: .25rem .55rem; border: 1px solid var(--rule); background: transparent;
+  color: var(--muted); font: inherit; font-size: .68rem; letter-spacing: .08em;
+  text-transform: uppercase; cursor: pointer;
+}
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--ink); background: var(--ink); color: var(--bone);
+}
+.chip-count { margin-left: .2rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.filter-chip[aria-pressed="true"] .chip-count { color: inherit; }
+.search-foot { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+.search-status { color: var(--muted); font-size: .85rem; }
+.search-empty { padding: 1rem 0; color: var(--muted); }
+.search-reset {
+  padding: 0; border: 0; background: transparent;
+  color: var(--ink); font: inherit; font-size: .85rem;
+  text-decoration: underline; cursor: pointer;
+}
+.search-noscript { margin-bottom: 1.5rem; color: var(--muted); font-size: .9rem; }
+</style>

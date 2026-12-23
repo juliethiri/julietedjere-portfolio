@@ -1,0 +1,38 @@
+---
+import { resolve } from 'node:path';
+import sharp from 'sharp';
+
+interface Props {
+  src: string;
+  alt?: string;
+  title?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { src, alt = '', title, loading = 'lazy' } = Astro.props;
+// Read dimensions at build time so a lazy image reserves space before it loads.
+async function localDimensions() {
+  if (!src.startsWith('/images/blog/')) return;
+
+  try {
+    const path = decodeURIComponent(src.split(/[?#]/, 1)[0]);
+    if (!/^\/images\/blog\/[\w-]+\/[^/\\]+\.(?:webp|png|jpe?g|gif|avif)$/i.test(path)) return;
+    return await sharp(resolve('public', `.${path}`)).metadata();
+  } catch {
+    // A missing or unreadable image should not stop the rest of the archive building.
+    return undefined;
+  }
+}
+
+const dimensions = await localDimensions();
+---
+
+<img
+  src={src}
+  alt={alt}
+  title={title}
+  width={dimensions?.width}
+  height={dimensions?.pageHeight ?? dimensions?.height}
+  loading={loading}
+  decoding={loading === 'lazy' ? 'async' : undefined}
+/>

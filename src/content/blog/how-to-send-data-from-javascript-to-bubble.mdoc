@@ -1,0 +1,221 @@
+---
+title: "How to send data from JavaScript to Bubble and trigger workflows"
+description: "Use the Javascript to Bubble element to pass values from client-side JavaScript into Bubble, trigger workflows, handle multiple outputs and queue rapid events."
+publishedAt: "2025-05-31"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "tutorial"
+coverImage: "/images/blog/how-to-send-data-from-javascript-to-bubble/how-to-send-data-from-javascript-to-bubble-cover.webp"
+coverAlt: "How to send data from JavaScript to Bubble and trigger workflows"
+draft: false
+featured: false
+---
+
+Bubble is great for building apps visually, but sometimes you need to dip into code. JavaScript might be fetching data or running a calculation that your Bubble page needs. How do you get that result back into Bubble and tell your app that something happened?
+
+The **Javascript to Bubble** element from the free Toolbox plugin is the bridge. It creates a global JavaScript function that sends a value to a Bubble element and, if you want, triggers a Bubble workflow event.
+
+This tutorial covers the setup, sending a single value, triggering workflows, working with multiple outputs, and using the queue when JavaScript sends data faster than Bubble processes it. The examples use an "Add to Compare" feature that stores product slugs in the browser and syncs them with Bubble.
+
+## Install the Toolbox plugin and add the element
+
+1. Open your Bubble app in the editor.
+2. Go to the **Plugins** tab in the left sidebar.
+3. Click **+ Add plugins** and search for **Toolbox**.
+4. Install the **Toolbox** plugin by Bubble.
+5. Go to the **Design** tab and open the page where your JavaScript will run.
+6. Find the **JavascriptToBubble** element and drag it onto the page.
+
+The element is invisible on the live page. It only receives data from JavaScript and can trigger events.
+
+A common pitfall is hiding the element. The element has to be visible on page load so it can initialize and read its properties. You can make it tiny, around 1x1 pixel, and place it in a corner or off to the side if you do not want it to take up space. Just leave **This element is visible on page load** checked.
+
+## Configure the element
+
+With the JavascriptToBubble element selected on the canvas, open its property editor.
+
+1. **Name the element.** Give it a descriptive name. The element name is used to build the JavaScript function name.
+2. **Set the function suffix.** Check how your version of the plugin names the function. In the Toolbox element, the **bubble_fn_suffix** property defines the part after `bubble_fn_`. For example, a suffix of `myAction` creates `bubble_fn_myAction()`.
+3. **Choose what the element publishes.** Under **Publish value as**, choose the type of value you are sending: text, number, yes/no, or a list. For a comma-separated string of product slugs, text is fine.
+4. **Enable event triggering if needed.** Check **Trigger event** or **Trigger event if set** when you want the element to fire a Bubble workflow event every time it receives data.
+
+If you only want to display a value, you do not need to trigger a workflow.
+
+![](/images/blog/how-to-send-data-from-javascript-to-bubble/image-01.webp)
+
+## Send a single value to Bubble
+
+Let's send a value that JavaScript calculates. For example, you might want to store the user's screen width in Bubble.
+
+1. In the element properties, set the suffix to something like `screenWidth`.
+2. Check **Publish value if set** and set the value type to number. If you are sending a list, check that the value is a list and choose the matching type.
+3. In your JavaScript code, call the function created by the element:
+
+```js
+// Example: getting the screen width and sending it
+let currentScreenWidth = window.innerWidth;
+bubble_fn_screenWidth(currentScreenWidth);
+
+// Example: sending text
+// bubble_fn_screenWidth("User is viewing on a large screen");
+
+// Example: sending a list of numbers
+// bubble_fn_screenWidth([100, 200, 300]);
+```
+
+The argument you pass into `bubble_fn_...` is the value the element receives.
+
+In Bubble, you can now use **[your element's name]'s value** anywhere you can reference the element. A Text element can display that value, or a workflow can use it as an input.
+
+![](/images/blog/how-to-send-data-from-javascript-to-bubble/image-02.webp)
+
+## Trigger a Bubble workflow from JavaScript
+
+Often you do not just want to display the value. You want the JavaScript event to start Bubble logic, such as saving data or calling an API.
+
+1. In the element properties, keep your suffix and check **Trigger event if set**. Keep **Publish value if set** checked if the workflow needs the value.
+2. Call the function from JavaScript:
+
+```js
+// Assuming the suffix is 'myAction' and you are sending a status
+bubble_fn_myAction("processing_complete");
+```
+
+3. In Bubble, open the **Workflow** tab and click **Click here to add an event**.
+4. Choose **Elements** and select the event for your Javascript to Bubble element. The event name starts with your element's name.
+5. Add your workflow steps. You can use **[your element's name]'s value** in those steps. For example, make changes to a Thing and set a Status field to the value sent from JavaScript.
+
+Calling the function updates the element's value if publishing is enabled and triggers the event if event triggering is enabled.
+
+![](/images/blog/how-to-send-data-from-javascript-to-bubble/image-03.webp)
+
+## Example: sync an Add to Compare list with localStorage
+
+The same pattern works for client-side state like a comparison list. Suppose you want a product detail page to add the current product's slug to a localStorage list and send the updated list to Bubble.
+
+1. Add the JavascriptToBubble element to the product page and name it `jsToBubble_CompareList`.
+2. Configure the suffix so the callable function is `bubble_fn_jsToBubble_CompareList`.
+3. Check **Trigger event** and publish the value as text.
+4. Create a workflow event for **An Element is clicked** and select your Add to Compare button.
+5. Add the **Run javascript** action from Toolbox.
+6. In the code area, manage the localStorage list and call the Bubble function. Insert a Bubble dynamic expression for the current product's slug where the placeholder appears. Bubble inserts the dynamic value as a JavaScript string literal.
+
+```js
+let newVal = "Current page Product's Slug";
+const current = localStorage.getItem('items_to_compare');
+if (current) {
+  newVal = `${current},${newVal}`;
+}
+
+newVal = newVal.split(',');
+newVal = newVal.filter(
+  (tool) => tool && typeof tool === 'string'
+).filter((tool, index, self) => self.indexOf(tool) === index);
+
+const finalCompareList = newVal.join(',');
+localStorage.setItem('items_to_compare', finalCompareList);
+bubble_fn_jsToBubble_CompareList(finalCompareList);
+```
+
+When the function runs, the `jsToBubble_CompareList` element receives the comma-separated string and fires its event.
+
+Create a workflow for **A JavascriptToBubble event is triggered** and select your element. Inside that workflow, **This JavascriptToBubble's value** holds the string from JavaScript. Use Bubble's `:split by (,)` operator to turn it into a list of texts, then store it:
+
+- **Custom state:** Set a state such as `compare_list_slugs` on the page or a reusable element for immediate UI feedback on the current page.
+- **Database:** Store the list on the Current User for logged-in users so it persists across pages. For anonymous users, keep the client-side list in localStorage until they log in, or create a temporary comparison session.
+
+On a comparison page, add a Repeating Group with a data type of Product. Set its data source to **Search for Products** with a constraint that the product's slug **is in** `Current User's comparison_slugs`. Each cell can then show the current cell's product details.
+
+This gives you a repeatable flow: JavaScript updates localStorage, sends the current list to Bubble, Bubble splits and stores the list, and a Repeating Group displays the matching products.
+
+## Handle multiple outputs from one call
+
+What if your JavaScript produces several related values, such as a user's name, age and preferred language? The **Multiple Outputs** feature handles this without adding more elements.
+
+1. In the element properties, set the suffix, for example `userProfile`.
+2. Check **Multiple Outputs**.
+3. Define the outputs and their types:
+   - `userName`: text
+   - `userAge`: number
+   - `userLanguage`: text
+4. Check **Publish value if set** or **Trigger event if set** if you need the value or event after the call.
+5. Pass a JavaScript object whose keys exactly match the output names:
+
+```js
+let userDetails = {
+  userName: "Jane Doe",
+  userAge: 30,
+  userLanguage: "English"
+};
+
+bubble_fn_userProfile(userDetails);
+```
+
+In Bubble, access each output from the element, such as **[your element's name]'s userName** or **[your element's name]'s userAge**. If you triggered an event, those outputs are available in the workflow steps too.
+
+![](/images/blog/how-to-send-data-from-javascript-to-bubble/image-04.webp)
+
+## Queue rapid calls so events stay in sync
+
+If your JavaScript calls `bubble_fn_...` quickly multiple times, each call can trigger the event. If a workflow takes a moment to finish and another call arrives first, the workflow could read the newest value on the element instead of the value that triggered it. The **Queue** option avoids that race.
+
+1. In the element properties, check **Queue second and subsequent events and values**.
+2. Keep **Publish value if set** and **Trigger event if set** checked if your workflow needs them.
+3. In Bubble, the first call updates the value and triggers the event immediately.
+4. Later calls are stored in a queue inside the element and do not trigger the event straight away.
+5. Add the **Dequeue** element action as the first step of the workflow on the same element. Dequeue takes the next value from the queue, makes it the element's current value, and triggers the event again for that value.
+6. Repeat until the queue is empty. When there are no more items, the element's current value becomes empty.
+
+Use **ClearQueue** if you need to discard pending items and optionally clear the current value.
+
+A typical queue workflow looks like this:
+
+1. JavaScript finishes a batch and calls `bubble_fn_...` for the first item.
+2. The JavascriptToBubble event fires.
+3. The workflow starts with **Dequeue** on the same element.
+4. The remaining workflow steps use the element's value, which now holds that item's data.
+5. When the workflow finishes, if more items are queued, the Dequeue action processes the next item and triggers the event again.
+
+This keeps each workflow run tied to a specific value and prevents race conditions when JavaScript sends data faster than Bubble processes it.
+
+## Use dynamic suffixes in Repeating Groups and reusable elements
+
+If you place the Javascript to Bubble element inside a Repeating Group or a reusable element that appears more than once on a page, multiple instances share the same element type. Give each instance a unique function name with dynamic data in **bubble_fn_suffix**.
+
+- **In a Repeating Group:** Use a suffix like `statusUpdate_[Current cell's index]` or `statusUpdate_[Current cell's Unique ID]`. Each instance gets a unique name such as `bubble_fn_statusUpdate_1`.
+- **In a reusable element:** Pass a unique identifier, such as a Thing's Unique ID or an index, into the reusable element as a custom state or property and use that value in the suffix.
+
+In JavaScript, build the function name before calling it:
+
+```js
+items.forEach((item, index) => {
+  let functionName = "bubble_fn_process_" + index;
+
+  if (typeof window[functionName] === 'function') {
+    window[functionName](item.data);
+  } else {
+    console.error("Bubble function not found for index: " + index);
+  }
+});
+```
+
+For robust solutions, prefer passing simple data types such as text, numbers, or IDs as text. Perform data lookups for Bubble Things inside Bubble workflows instead of passing a Bubble data item's ID into the JavaScript function.
+
+## Key takeaways
+
+- **Visibility matters.** If the function is not defined, check that the element is visible on page load and not hidden by a condition.
+- **Match the suffix.** The function name in JavaScript must be `bubble_fn_` plus the suffix set in the element.
+- **The argument is the value.** Whatever you pass to `bubble_fn_...` is what Bubble receives.
+- **Check your types.** The value type or output types must match what JavaScript sends.
+- **Multiple outputs expect an object.** The keys must match the defined output names.
+- **Use the queue for repeated events.** Queue plus Dequeue keeps events and values aligned when calls happen quickly.
+- **Use the console and Bubble logs.** Browser console errors often show a missing function, while Bubble's server logs show errors after the data reaches Bubble.
+
+The Javascript to Bubble element is a direct way to connect client-side JavaScript with Bubble's data, elements and workflows. Once the element is set up, you can send values, start workflows, pass structured data and process batches without a server round trip.
+
+## Related notes
+
+- [How to use Bubble reusable element properties in dynamic JavaScript workflow](/blog/how-to-use-bubble-reusable-element-properties-in-dynamic-javascript-workflow/)
+- [How to manage shared state in Bubble using custom events across pages](/blog/shared-state-in-bubble-custom-events-across-pages/)
+- [How to convert data list in Bubble to a clean JSON array (no plugin)](/blog/how-to-convert-data-list-in-bubble-to-a-clean-json-array-no-plugin/)

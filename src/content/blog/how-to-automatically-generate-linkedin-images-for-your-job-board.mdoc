@@ -1,0 +1,193 @@
+---
+title: "How to Automatically Generate LinkedIn Images for your Job Board"
+description: "In this tutorial, you will learn how to automatically turn your job listing on Airtable into images ready for sharing on social media"
+publishedAt: "2021-05-31"
+tags:
+  - "tutorial"
+  - "no-code"
+coverImage: "/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/how-to-automatically-generate-linkedin-images-for-your-job-board-cover.webp"
+coverAlt: "How to Automatically Generate LinkedIn Images for your Job Board"
+canonicalUrl: "https://www.bannerbear.com/blog/automate-social-images-for-your-job-board/"
+draft: false
+featured: false
+---
+
+You have a job board and you’re thinking of increasing engagement with images that could be shared across various social channels? Or need to ease the stress of manually sharing all new job postings on Twitter and LinkedIn?
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-01.webp)
+
+If you're reading this, you're already off on the right foot. Tweets with images get [150% more retweets and 18% more clicks](https://buffer.com/blog/the-power-of-twitters-new-expanded-images-and-how-to-make-the-most-of-it/).
+
+LinkedIn updates with custom graphics can get [130% higher engagement](https://business.linkedin.com/marketing-solutions/blog/best-practices--social-media-marketing0/2018/the-secret-to-better-engagement-on-linkedin--according-to-hootsu). With Bannerbear, you can automate image creation for websites and social networks from your Airtable listing.
+
+This tutorial will teach you how to automatically turn your job listing on Airtable into images ready for sharing on social media.
+
+## **What you will build**
+
+Bannerbear templates are fully customisable and allow you to add as many layers as you want. For this tutorial, we ideally want a minimalistic template with the Job Title, Company Logo, Location, Brief and Application URL. The aim is to maintain a clear and concise image.
+
+With these in mind, in this tutorial, we can set up a Zapier automated workflow so that:
+
+1. When a new job is added to Airtable, Zapier adds a new cover image to the post.
+2. Bannerbear generates images automatically
+3. Zapier schedules all new posts with freshly generated images for publishing on LinkedIn and Twitter.
+
+## **Example Image**
+
+When that’s done, we should have something that looks like this:
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-02.webp)
+
+## **Create an Airtable base**
+
+We will get started by creating a table with all the job listings. Add a new Airtable base to your workspace.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-03.webp)
+
+## **Required Airtable columns**
+
+Staying true to the Bannerbear template we will use in this tutorial, add the following fields to your table:
+
+* Job Title
+* Company Logo
+* Company Name
+* Location
+* Brief Description
+* Application URL
+* Approved checklist field
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-04.webp)
+
+## **Adding more fields**
+
+You can add more dynamic layers to your Bannerbear template later depending on your template and the information to be displayed on the image.
+
+## **Filter Airtable Views**
+
+If your job listing site has a submission form, you will need to manage the data pushed to Bannerbear to ensure that only the approved listings trigger Zapier.
+
+We will create an **Approved view** that filters the data on the Grid view. This view will only show data that have been vetted.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-05.webp)
+
+This will trigger Zapier only when the listing is confirmed as approved.
+
+## **Create a Bannerbear project**
+
+Navigate to the Projects tab and create a new project in your Bannerbear account. You will be prompted to name your project. This should ideally be “Job Board” or any name you prefer.
+
+## **Create template**
+
+There are ready\-made templates on Bannerbear so you can choose to **Create a Template** from scratch or **[Browse Template Library](https://app.bannerbear.com/templates)**.
+
+For this tutorial, we will create a standard image template in Bannerbear and add dynamic fields for every image.
+
+This is an optional step. Bannerbear allows the flexibility to customise an existing template so you can choose to start with an existing template and adjust the layout, add layers, objects, colours, fonts, etc according to your brand guidelines.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-06.webp)
+
+## **Select a Size Format**
+
+We will go with the square format for this tutorial. This is considering Instagram's square size is 1080 x 1080 pixels \(1:1 ratio\) while Facebook accommodates 1200 x 1200 pixels. Twitter’s new update allows full\-sized previews of attached tweet images without cropping down.
+
+These guidelines are best followed to avoid pixelation and image stretching.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-07.webp)
+
+## **Add Layers**
+
+Templates come alive after layers are added. Add a new layer by using your Airtable fields as a guide. The layers are to the left of your screen.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-08.webp)
+
+We would recommend renaming your layers using the Airtable fields as a guide as this will ease the process when matching your fields on Zapier.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-09.webp)
+
+## **Get your Bannerbear Project API Key**
+
+You will need your Bannerbear API key at a later stage to authenticate with Zapier. The API key is unique for each project. The [Project API key](https://developers.bannerbear.com/?utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier&utm_source=zapier.com&utm_medium=referral&utm_campaign=zapier#authentication) is found on the **Settings / API Key** page of your Project.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-10.webp)
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-11.webp)
+
+## **Integrate with Zapier**
+
+Now we can integrate[Zapier](https://zapier.com/) with your Bannerbear account to automatically share new images on Twitter when a new job is posted.
+
+You will need to:
+
+1. Connect to your Airtable account
+2. Create an image with Bannerbear using the **Project API Key**
+3. Connect to Twitter or LinkedIn
+
+## **Make a Zap**
+
+Log in to your Zapier account and **Make A Zap**.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-12.webp)
+
+## **Create a Trigger**
+
+Name your Zap then choose a trigger event for your zap so that when a new record is added in the **Approved view** , a new image is created.
+
+Choose **Airtable** as the app to be connected to and select **New Record** as the action event.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-13.webp)
+
+Connect the **JobBoard** **Template** base you created on Airtable and select your table.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-14.webp)
+
+Test your trigger to ensure that the records match. That's Part 1 done\! Now to set up what we want to happen.
+
+## **Action 1: Create an Image**
+
+When the zap is triggered by a new record on Airtable we want to create an image in Bannerbear. You need the Project API key retrieved earlier to allow Zapier to access your Bannerbear account.
+
+Choose **Bannerbear** as the app to be connected to and select **Create Image** as the action event.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-15.webp)
+
+Zapier will load the template settings. Select the template ID. You will send the Airtable data to Bannerbear by adjusting the dynamic fields. The fields we need to populate are:
+
+* Logo
+* Job Title
+* Application URL
+* Location
+* Brief Description
+
+These should be easy to match considering the layers were named according to the Airtable fields. Match the **Logo** Image URL and **Application URL** Text.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-16.webp)
+
+Match the **Location** Text and **Brief Description** Text.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-17.webp)
+
+Match the **Job Title** Text.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-18.webp)
+
+Test that the image is displayed correctly. Copy and paste the **image\_url** to your browser. If everything works fine, **Retest & Continue**.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-19.webp)
+
+## **Action 2: Post on Twitter**
+
+New zap. Choose Twitter as the app to be connected to and select **Create Tweet** as the action event.
+
+The next step allows you to customise the tweet that will be published. We suggest that the tweets are best kept short as most of the details will be in the image. To do this, we will use some data from Airtable to compose a message. Company Name, Job Title and Application URL. We added in some emojis for extra touch.
+
+The **Image URL** is the same one generated by Bannerbear.
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-20.webp)
+
+You can now test the Zap you've just made and viola\!
+
+![](/images/blog/how-to-automatically-generate-linkedin-images-for-your-job-board/image-21.webp)
+
+You can choose to connect via LinkedIn, Instagram or any other social channel.
+
+> This article was originally published on Bannerbear.com on May 31, 2021. Written by: Juliet Edjere

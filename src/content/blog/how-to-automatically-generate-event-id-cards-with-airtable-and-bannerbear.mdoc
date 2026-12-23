@@ -1,0 +1,206 @@
+---
+title: "How to Automatically Generate Event ID cards with Airtable and Bannerbear"
+description: "In this tutorial, we will establish a way to use Airtable as an events tracker, automate attendee registration and generate event IDs with Bannerbear."
+publishedAt: "2022-05-16"
+tags:
+  - "tutorial"
+  - "no-code"
+  - "automation"
+coverImage: "/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear-cover.webp"
+coverAlt: "How to Automatically Generate Event ID cards with Airtable and Bannerbear"
+canonicalUrl: "https://www.bannerbear.com/blog/how-to-automatically-generate-event-id-cards-with-airtable/"
+draft: false
+featured: false
+---
+
+![](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-01.webp)
+
+Creating name badges for events is an extra task for every organiser. Pulling the attendees’ details to design and print individual ID cards is probably the least enjoyable part of planning an event. There is a great deal of planning, data management, repetitive tasks and attention to detail involved.
+
+Whether you need IDs for a work event, name badges for kids or any activity where you need to identify individuals within a group, making the process more efficient requires the right tools. The best way to go is to create the IDs automatically in a faster and most affordable way.
+
+## **What we will do**
+
+In this tutorial, we will establish a way to use Airtable as an events tracker, automate attendee registration and generate event IDs with Bannerbear.
+
+Here's what we're going to do:
+
+* Create [Airtable](https://airtable.com/) and [Bannerbear](https://app.bannerbear.com/) accounts
+* Collect attendee data into Airtable base
+* Pull data in from an Airtable sheet via a direct Bannerbear integration to generate ID cards
+
+At the end of this article, you will be able to create ID cards for your attendees with minimal manual effort.
+
+When we're done the finished table will look something like this base from Airtable:
+
+We will have the final images looking like this:
+
+[![Bannerbear Gradient Event ID template](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-02.webp)](https://app.bannerbear.com/p/GMApYeX3Wge3RWl4Pm "Use this Gradient Event ID template on Bannerbear")
+
+Sounds easy, and it is, so let's get started.
+
+## **Create a Bannerbear Project**
+
+Bannerbear is an [automated image generation service](https://www.bannerbear.com/product/image-generation-api) that helps you and your team auto\-generate social media visuals, e\-commerce banners, podcast videos and more. Bannerbear includes a free trial, no credit card required, that allows you to generate up to 30 images.
+
+Sign in to your [Bannerbear](https://app.bannerbear.com/projects/new) account to create a new project:
+
+![screenshot of bannerbear new project](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-03.webp)
+
+Click \_ **Save** \_.
+
+With Bannerbear, every template you design becomes an API that you can auto\-generate images and videos with.
+
+### **Pick a template from the library**
+
+Bannerbear provides the flexibility of creating your own template using the Bannerbear template editor.
+
+For this tutorial, let's keep things simple and use a sample template that you can customize. Click on \_ **Browse Template Library** \_:
+
+![screenshot of tutorial for template bannerbear on event ID card](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-04.webp)
+
+The Airtable base you will create contains some dynamic information fields you should include on your ID card design:
+
+* Full Name
+* Attendee type
+* Photo
+
+Other static fields you may consider include:
+
+* Name of event
+* Date
+* Company logo
+
+We will use an Event ID Card template to auto\-generate images and videos with the Bannerbear marketing automation API.
+
+Proceed to select one of the [Event ID template](https://www.bannerbear.com/templates/)s from the library:
+
+![Screenshot of template library](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-05.webp)
+
+or, Simply click on the image below to add it to your project automatically:
+
+[![Bannerbear Event ID with Photo template](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-06.webp)](https://app.bannerbear.com/p/YmXv4WLO7npDE5eZK0 "Use this Event ID with Photo template on Bannerbear")
+
+You will then arrive at the editor. You can completely customize the IDs to fit your event’s branding. Here you can add your logo, customize the text, add a background, etc.
+
+## **Set up Airtable Base**
+
+Airtable is a spreadsheet/relational database tool that's also an online collaboration tool. Using this basic technique, you can pass in hundreds or thousands of rows of data into Bannerbear and generate large batches of images in seconds.
+
+### **Create the attendee list on Airtable**
+
+To get started, you need to collate a list of attendees.
+
+1. Open the [Events Tracker](https://airtable.com/shrosfACxFN5ITBqK) template
+2. Click *Copy base* in the upper right corner
+3. Select the workspace you want to add this Base to
+4. Add the relevant columns and fill them in with the attendee’s information
+
+![screenshot of airtable library](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-07.webp)
+
+In the table, you will also see these fields:
+
+* first name, last name
+* Date Created \- generated automatically
+* Bannerbear\-img\-url \- Choose where to send generated images which must be a URL field in Airtable
+* Image
+* Attendee Type
+* Checkbox ☑ column named **imported**
+* Unique ID \- created using the formula field type to pull the first 3 letters of the attendee’s first name, last name and attendee type, as well as the created time in days, hours and seconds \- `LEFT({First Name},3) & LEFT({Last Name},3) & LEFT({Attendee Type},3) & DATETIME_FORMAT({Date Created},'DDhhss')`
+
+After you set up the base, you can choose to import an existing attendee list from Google Sheets or Excel into Airtable. Alternatively, you can manually type them in, although the former is advisable.
+
+> **🐻 Bear Tip** : If you’re new to importing files into Airtable, we have outlined [5 practical ways to import data into an existing Airtable base](https://www.bannerbear.com/blog/5-practical-ways-to-import-data-into-an-existing-airtable-base/).
+
+### **Create an Event RSVP form**
+
+For new attendees, you want to create access for them to submit their details so that it populates your Airtable fields automatically. If you copied the Event Tracker base to your workspace, you should already have access to the Event RSVP form:
+
+![screenshot of rsvp form template](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-08.webp)
+
+To share this form with attendees,
+
+* Go to the *Event RSVP Form* view
+* Click on *Share* form
+* Click on *Embed this form on your site*
+* Copy the *Embed Code* and paste it into your website.
+
+When an attendee completes their registration and clicks submit, a new row of information will be added to the Airtable file.
+
+### **Copy the Base ID and Table Name**
+
+Every Airtable Base has a special Base ID and Table Name that you need to use to connect with the Bannerbear Template.
+
+You can find the Base ID in the API Documentation on Airtable. Click the ‘Help’ button to reveal the sidebar:
+
+![screenshot of airtable view for tutorial on event id card with bannerbear](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-09.webp)
+
+The **Base ID** generally looks something like this: *app123456789ABC*
+
+It is an alphanumeric ID with the word *app* at the start and is shown at the top of the Airtable API Documentation page:
+
+![screenshot of how to airtable API](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-10.webp)
+
+The Table Name is the sheet / tab name *inside* the Airtable Base that you are using. In this case, the table name is \_ **Attendees** \_ and the view is \_ **All Attendees** \_.
+
+Copy the base ID and table name details to your clipboard, you will need them later.
+
+### **Get Airtable API Key**
+
+Next, you will need to grab some Airtable credentials to integrate with Bannerbear. You can find your Airtable API Key in the [Account section of Airtable](https://airtable.com/account).
+
+Copy the key to your clipboard:
+
+![screenshot of how to get API from airtable](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-11.webp)
+
+Next, add the Airtable API Key to Bannerbear in the [Account Settings section](https://app.bannerbear.com/account/settings):
+
+![screenshot of how to get API key for bannerbear tutorial](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-12.webp)
+
+### **Connect Airtable to the template**
+
+Back on your template page, scroll down to find the list of integrations. Click on \_ **Settings** \_ to go to the Airtable integration page:
+
+![screenshot of template integrations of airtable](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-13.webp)
+
+Click on ‘*use my existing base*’ to import data from existing columns into your Bannerbear template:
+
+![tutorial step by step screenshot of integration of airtable and bannerbear](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-14.webp)
+
+Input the Airtable table name and Base ID details into Bannerbear, and the click *Save & Connect*:
+
+![Screenshot of event ID airtable integration connection](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-15.webp)
+
+Map the *name*, *event\_role* and *image\_container* layers to the Airtable fields:
+
+![screenshot on how to include image for event id with airtable and bannerbear](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-16.webp)
+
+If your Airtable columns are not showing, enter some dummy data in the column and refresh.
+
+![How to add attendee information screenshot tutorial](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-17.webp)
+
+Click \_ **Save.** \_ Almost done\! Now we’ll proceed to import the IDs.
+
+### **Import data from Airtable to Bannerbear**
+
+We will import data from Airtable and perform the automated image generation into the URL field on Airtable.
+
+Hit the **Import** button in Bannerbear. All your images will also be listed in the Bannerbear dashboard.
+
+![Screenshot of how to add imports bannerbear and airtable](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-18.webp)
+
+If you go back to your Airtable you will see the image URLs appear automatically as Bannerbear generates your requested media. Bannerbear will also check the checkbox ☑ column named imported on Airtable.
+
+![screenshot of airtable and import documents](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-19.webp)
+
+Once you are done designing the event IDs you may start the process to get them printed and shipped or download the images. These IDs can be printed at home or at your local print shop and shipped right to your door.
+
+![Example of how the event ID turns looks tutorial](/images/blog/how-to-automatically-generate-event-id-cards-with-airtable-and-bannerbear/image-20.webp)
+
+## **Next Steps**
+
+You can customize the templates however you like, or push this Airtable data to multiple templates at once using Template Sets. In this way, you can [import Airtable data into multiple sizes/designs at once](https://www.bannerbear.com/blog/how-to-use-airtable-to-generate-multiple-images/).
+
+So that’s it, this tutorial will help you make the event ID creation process more effective and automated\!
+
+> This article was originally published on Bannerbear.com on May 16, 2022. Written by: Juliet Edjere

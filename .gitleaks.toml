@@ -1,0 +1,7 @@
+# Imported tutorials use literal YOUR_*_TOKEN placeholders in curl examples.
+# Keep the allowance to that pattern so a real token is still reported.
+[allowlist]
+description = "Placeholder bearer and token values in imported curl examples"
+regexes = [
+  '''Authorization["']?\s*:\s*["']?(?:Token|Bearer)\s+YOUR_[A-Z_]+''',
+]

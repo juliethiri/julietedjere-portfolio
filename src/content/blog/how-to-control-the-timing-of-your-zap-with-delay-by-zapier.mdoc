@@ -1,0 +1,82 @@
+---
+title: "How to control the timing of your Zap with Delay by Zapier"
+description: "With Zapier integration, you can put your Actions on hold for a specified amount of time before sending data to another app."
+publishedAt: "2022-01-01"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "tutorial"
+  - "automation"
+coverImage: "/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/how-to-control-the-timing-of-your-zap-with-delay-by-zapier-cover.webp"
+coverAlt: "How to control the timing of your Zap with Delay by Zapier"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+You can set up scheduled emails, get notified of incomplete tasks, send automatic follow\-ups, and automate other tasks on your timeline.
+
+## Create an Airtable Trigger
+
+Next, we need to track when new or updated records are created in Airtable:
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-01.webp)
+
+Connect your Airtable account as we did earlier and map the following fields:
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-02.webp)
+
+Test your trigger:
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-03.webp)
+
+### Delay by Zapier Action
+
+Next, add a Delay by Zapier Action so that images are created after a week.
+
+There are three types of Zap delays:
+
+1. Delay for
+2. Delay until
+3. Delay after queue
+
+For this use case, we will delay for one week.
+
+* In the Zap editor, click the **Action** step, or click the **plus \+ icon** to add an action.
+* Select **Delay**.
+* In the *Choose app & avent* section, click the **Action Event** dropdown menu and select **Delay For**.
+* Click **Continue**.
+* In the **Time Delayed For \(value\)** field, enter the **amount of time** \(in numbers\) the Zap should delay for before it moves on to the next step. You can either enter a fixed number or use a number field from a previous step.
+* Click the **Time Delayed For \(unit\)** dropdown menu and select a **unit of time**.
+* Click **Continue**.
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-04.webp)
+
+Set to one week:
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-05.webp)
+
+After setting up your delay, click **Test & Review** and check if the date matches the delay conditions you’ve set up.
+
+## Send notifications to a Slack channel 
+
+Now that we set up a trigger that watches all events on the repository we selected, In the Zap editor, click the ***plus \+ icon***to add an action step. 
+
+Choose Slack and choose **Send Channel Message in Slack** to configure a Slack action:
+
+![](/images/blog/how-to-control-the-timing-of-your-zap-with-delay-by-zapier/image-06.webp)
+
+Click **Continue**. Choose or configure your Slack account and click \*\*Continue \*\*again.
+
+In form titled **Customize Channel Message,** configure how the message to Slack looks and what data goes inside of it. Choose the Slack channel where you’d like Zapier to send the Slack message. **B**uild the contents of the message you’d like to send, including variables.
+
+Once you have all the fields like you want, click the \*\*Continue \*\*button again. Then open your Slack application and click **Test & Continue**.
+
+Your Zap must be on for the Delay to run. Any actions scheduled to run while a Zap is off won’t run when you turn your Zap on again.
+
+## Related notes
+
+- [How to Increment Value with Storage by Zapier](/blog/how-to-use-increment-value-with-storage-by-zapier/)
+- [Formatter by Zapier: line items and split text](/blog/formatter-by-zapier-line-items-and-split-text/)
+- [Automatically Track Webform Signups with Zapier and Notion API Integration](/blog/automatically-track-webform-signups-with-zapier-and-notion-api-integration/)

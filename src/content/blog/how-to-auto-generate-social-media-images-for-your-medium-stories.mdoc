@@ -1,0 +1,223 @@
+---
+title: "How to Auto-Generate Social Media Images for your Medium Stories"
+description: "In this tutorial, we will learn how to tweet an auto-generated image every time you publish a new blog post on Medium."
+publishedAt: "2021-09-20"
+tags:
+  - "tutorial"
+  - "no-code"
+coverImage: "/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/how-to-auto-generate-social-media-images-for-your-medium-stories-cover.webp"
+coverAlt: "How to Auto-Generate Social Media Images for your Medium Stories"
+canonicalUrl: "https://www.bannerbear.com/blog/auto-generate-images-and-videos-based-on-this-template/"
+draft: false
+featured: false
+---
+
+Visuals increase engagement. You can get your Medium post noticed on social media by including a great, eye\-catching visual that conveys what your post is about and entices more people to click. With this tutorial, you can add an attention\-grabbing touch to your new blog content on Medium\!
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-01.webp)
+
+In order to use Medium with Zapier, it is necessary to have a [Medium](https://content.bannerbear.com/p/ee52422b-3ad5-4a8d-a1bd-fbd767592f38/%20medium.com/m/signin) account.
+
+## **What is Medium?**
+
+[Medium](https://medium.com/) is a publishing platform where people can read important, insightful stories on the topics that matter most to them and share ideas with the world.
+
+## **What will you do**
+
+In this tutorial, we will learn how to tweet an auto\-generated image every time you publish a new blog post on [Medium](https://medium.com/). You will
+
+* Integrate the feed of your publication on Medium with Zapier.
+* Add Bannerbear images from new RSS feed items.
+* Post the generated image on Twitter
+
+With Zapier integration, you can tweet Bannerbear posters and promotional images with every new post found in your RSS feed.
+
+## **Example Image**
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-02.webp)
+
+## **Get Started with Bannerbear Template**
+
+We will use the Publishing Open Graph template specifically designed to accommodate your Medium article. Use this template [HERE](https://www.bannerbear.com/templates/z0baxoe3yxo8gyj7ar-publishing-open-graph/):
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-03.webp)
+
+Create a new **Medium Blog** project. Add the Publishing Open Graph template to your Project.
+
+Hit **Edit Template** to view the layers:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-04.webp)
+
+The template will be needed to map the layers with the RSS feed on Zapier. You can adjust the opacity of the background gradients:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-05.webp)
+
+### **Get Bannerbear API Key**
+
+At this point, you will also want to copy your Project API Key as you will need this later to authenticate with Zapier. Get API Key from *[Your Project](https://app.bannerbear.com/projects)* → Settings / API Key:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-06.webp)
+
+Copy the Project API Key to your clipboard:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-07.webp)
+
+## **Integrate with Zapier**
+
+Next, connect Zapier with your Bannerbear account to automatically share new images on your social channels with every new blog post.
+
+### **Get your RSS feed URL scheme**
+
+Zapier allows you to automatically send info between [RSS by Zapier integration](https://zapier.com/apps/rss/integrations) and [Bannerbear](https://app.bannerbear.com/).
+
+To connect your Medium account to Zapier, you need to obtain the RSS feed URL scheme for your Medium account. With your Medium [RSS feed URL](https://help.medium.com/hc/en-us/articles/214874118-Using-RSS-feeds-of-profiles-publications-and-topics), you can view the latest stories on your Medium profile page feed.
+
+**Profile page RSS feed:**
+
+For users’ RSS feed, for example: *medium.com/@username* or *username.medium.com,* type in “/feed/” in the format:
+
+`medium.com/feed/@username` or `username.medium.com/feed`
+
+Example: [https://medium.com/feed/@heated](https://medium.com/feed/@heated) or [https://heated.medium.com/feed](https://heated.medium.com/feed)
+
+**Medium publications**
+
+For publication feed, for example: *medium.com/publication\-name,* type in “/feed/” before the publication name:
+
+`medium.com/feed/publication-name`
+
+Example: [https://medium.com/feed/heated](https://medium.com/feed/heated)
+
+**Custom domain Medium publication**
+
+For custom domain publication feed, for example: *[https://entrepreneurshandbook.co/](https://entrepreneurshandbook.co/)*, then add “/feed” to the end of the URL.
+
+`customdomain.com/feed`
+
+Example: [https://entrepreneurshandbook.co/feed](https://entrepreneurshandbook.co/feed)
+
+### **Make a Zap**
+
+Log in to your Zapier account and **Make a Zap:**
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-08.webp)
+
+### **Set up Trigger**
+
+RSS Triggers allow you to watch, list publications and create posts in your Medium account.
+
+Choose **RSS by Zapier** as the app. Select **New Item in Feed** as the Trigger Event.
+
+To set up the trigger, paste your RSS Feed URL:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-09.webp)
+
+Click **continue**.
+
+Next, **Test your trigger.** Zapier will find a recent item in your RSS to confirm that the right account is connected and your trigger is set up correctly:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-10.webp)
+
+Hit **continue**.
+
+Click the **Action** step, or click the **plus \+ icon** to add a step to your Zap.
+
+### **Action 1: Extract the Background Image**
+
+Next, configure a dynamic background by passing in a background image from the RSS feed.
+
+To do that, you will extract the poster image from the `description` tag and get the `img src` attribute to use as the image background. This will be done using **[Formatter's](https://zapier.com/help/create/format/get-started-with-formatter)** *Extract Pattern* transform.
+
+Choose **Formatter by Zapier** as the app. Click the **Action Event** dropdown menu and select **Text** :
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-11.webp)
+
+Click **continue**.
+
+In the *Transform* dropdown menu, select **Extract pattern**. This will separate part of the content from a field by using regular expressions \(regex\) to extract partial data from a field.
+
+Select the field you want to search through in the input field as **Raw Description**.
+
+Enter the **[Python regex](https://docs.python.org/3/howto/regex.html)** you want to use in the **Pattern** field as `(?<=img src=")([^"]*)`.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-12.webp)
+
+Click **continue**.
+
+Test your step by clicking **Test & Review**.
+
+The step will show the results of the regular expression. If the regular expression finds a match, it will return it in the field *output*.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-13.webp)
+
+Next, add another action where the result of the Formatter step will be used.
+
+### **Action 2: Create an Image in Bannerbear**
+
+Choose **Bannerbear** as the app. Click the **Action Event** dropdown menu and select **Create Image** :
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-14.webp)
+
+Allow Zapier to access your Bannerbear Account by pasting the Project API key.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-15.webp)
+
+Click **Yes, Continue**.
+
+Choose the Bannerbear account from the dropdown.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-16.webp)
+
+### **Configure the template data**
+
+Select the Template ID as **Publishing Open Graph**. The fields we will map are:
+
+* Category
+* Title
+* Author
+* Date
+* Background
+
+To match the background to the **Image URL**, choose the image output from the *Text* action dropdown menu:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-17.webp)
+
+Map the Category, Title, Author and Date fields:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-18.webp)
+
+Click on **continue**. An image will be sent to Bannerbear.
+
+Copy the *image\_url* link to your browser to preview the generated image:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-19.webp)
+
+### **Action 3: Create a Tweet**
+
+Next, add a new action to Create Tweet on Twitter.
+
+Choose **Twitter** as the app. Click the **Action Event** dropdown menu and select **Create Tweet** :
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-20.webp)
+
+Click **continue**.
+
+Set up action by pulling the **Title** and post **Link** from the RSS feed and the Bannerbear auto\-generated **Image URL**.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-21.webp)
+
+Hit **continue**.
+
+Test & Review:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-22.webp)
+
+A tweet will be sent to Twitter with your custom message and the generated image:
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-23.webp)
+
+Turn on Zap. Viola\! Every time you make a new post, it will automatically be pushed to Twitter.
+
+![](/images/blog/how-to-auto-generate-social-media-images-for-your-medium-stories/image-24.webp)
+
+This article was originally published on Bannerbear.com on September 20, 2021. Written by: Juliet Edjere

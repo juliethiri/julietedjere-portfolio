@@ -1,0 +1,114 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="ScrapingBee: no-code data tutorials · Juliet Edjere A."
+  description="No-code scraping tutorials for ScrapingBee that move data into Sheets, Airtable, Slack and alerts."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>ScrapingBee</h1>
+      <p>A scraping API, explained through the tools the reader already used.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-scrapingbee"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">Getting scraped data into a tool the reader could use.</h2>
+        <p>ScrapingBee extracts data from web pages. I built tutorial examples that called its API from Make and carried the results into Google Sheets, Airtable, Slack or a data store. The writing had to explain the extraction and what happened to the data afterwards.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>No-code content writer</dd></div>
+          <div><dt>Period</dt><dd>2022</dd></div>
+          <div><dt>Scope</dt><dd>Tutorials, workflow design, screenshots</dd></div>
+          <div><dt>Output</dt><dd>Four published tutorials</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I designed and built the Make scenarios for a series of no-code tutorials, configured and tested extraction rules, captured the steps and wrote the guides.</p>
+          <p>The original drafts included the account setup, data mapping, test runs and screenshots. I supplied them as Markdown with linked images, so the workflow and the article could be reviewed together. Four tutorials were published, covering blog content, product prices, job listings and stock prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="built">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="built">One example: Amazon prices into Airtable</h2>
+        </div>
+        <div class="prose">
+          <p>The Amazon example used a fitness-tracker search page to build a price-comparison table. I limited the extraction to the product name, price and link, matching the three fields the reader would create in Airtable. The guide included the CSS selectors and JSON rules that told ScrapingBee which parts of each search result to return.</p>
+          <p>ScrapingBee returned a list of products. I added a Make Iterator to split that list into individual items, followed by Airtable's Create a Record action. This placement mattered: Airtable needed to receive one product at a time, rather than the whole list in one record.</p>
+          <p>Mapping the fields needed more than copying the response. I converted the price text to a number so Airtable could sort it, and added Amazon's domain to the extracted relative link so it opened the product page. The tutorial showed both transformations beside the field mapping.</p>
+          <p>I documented a test of the scrape before adding Airtable, then another run after mapping the fields. The screenshots showed the returned results and the populated table, followed by sorting prices from low to high. The final steps explained daily scheduling, including the separate switch that had to be turned on for automatic runs.</p>
+          <p>The scenario created new records on each run. It was a tutorial for collecting price snapshots, not a system that matched products and updated existing records. The draft suggested adding a date field to keep those snapshots distinguishable.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="/images/scrapingbee-article.webp" width="1920" height="1500" alt="The ScrapingBee tutorial headed Scrape Amazon products' price with no code, by Juliet Edjere, 28 March 2022" loading="lazy">
+          <figcaption>The Amazon tutorial, published in March 2022. The full guide shows extraction rules, one-record-per-product mapping, test results and scheduling.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="published">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="published">Published work</h2>
+        </div>
+        <div class="prose">
+          <p>Four tutorials were published. The live pages now display later dates; the archived copies preserve the 2022 bylines and dates.</p>
+        </div>
+        <ul class="published">
+          <li>
+            <a href="https://www.scrapingbee.com/blog/scrape-content-google-sheet/">How to put scraped website data into Google Sheets</a>
+            <span>Tutorial · March 2022 · <a href="https://web.archive.org/web/20220518161154/https://www.scrapingbee.com/blog/scrape-content-google-sheet/" aria-label="Archived: How to put scraped website data into Google Sheets">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.scrapingbee.com/blog/no-code-stock-price-slack/">Send stock prices update to Slack with Make and ScrapingBee</a>
+            <span>Tutorial · March 2022 · <a href="https://web.archive.org/web/20220424183415/https://www.scrapingbee.com/blog/no-code-stock-price-slack/" aria-label="Archived: Send stock prices update to Slack with Make and ScrapingBee">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.scrapingbee.com/blog/nocode-amazon/">Scrape Amazon products' price with no code</a>
+            <span>Tutorial · March 2022 · <a href="https://web.archive.org/web/20220424183416/https://www.scrapingbee.com/blog/nocode-amazon/" aria-label="Archived: Scrape Amazon products' price with no code">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://www.scrapingbee.com/blog/no-code-job-data-extraction/">Extract Job Listings, Details and Salaries from Indeed with ScrapingBee and Make.com</a>
+            <span>Tutorial · April 2022 · <a href="https://web.archive.org/web/20220424183416/https://www.scrapingbee.com/blog/no-code-job-data-extraction/" aria-label="Archived: Extract Job Listings, Details and Salaries from Indeed with ScrapingBee and Make.com">Archived</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="outcome">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="outcome">Outcome</h2>
+        </div>
+        <div class="prose">
+          <p>The delivery was a set of built examples and illustrated guides that explained the data all the way to its destination. The Amazon piece showed the field transformations; the other published examples applied extraction and mapping to a spreadsheet, Slack messages and job-listing alerts.</p>
+          <p>ScrapingBee's Make integration page still linked all four tutorials when checked in December 2026. That is evidence of continued publication, not a fresh test of the 2022 scenarios. I do not have traffic or sign-up results for the series.</p>
+        </div>
+        <ul class="outcomes">
+          <li><b>4</b><span>tutorials still live</span></li>
+          <li><b>4</b><span>destinations: Sheets, Airtable, Slack and a data store</span></li>
+          <li><b>Make</b><span>integration page still lists all four</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="https://www.scrapingbee.com/features/make/">Read the Make integration page <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/#contact">Talk about your documentation <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/case-helplines/">Next: Helplines Partnership <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import PostList from '../../../components/blog/PostList.astro';
+import {
+  getPublishedPosts,
+  getTags,
+  tagSlug,
+  type Post,
+} from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return getTags(posts).map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      label: tag.label,
+      posts: posts.filter((post) =>
+        post.data.tags.some((value) => tagSlug(value) === tag.slug),
+      ),
+    },
+  }));
+}
+
+interface Props {
+  label: string;
+  posts: Post[];
+}
+
+const { label, posts } = Astro.props;
+---
+
+<SiteLayout
+  title={`${label} · Field notes · Juliet Edjere A.`}
+  description={`Field notes tagged ${label}.`}
+  current="field-notes"
+>
+  <header class="wrap page-head tag-head">
+    <h1>{label}</h1>
+    <p>{posts.length} {posts.length === 1 ? 'note' : 'notes'} on this subject.</p>
+  </header>
+
+  <div class="wrap blog-index">
+    <PostList posts={posts} />
+    <div class="shelf-more">
+      <a class="read-link" href="/blog/">All field notes <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+.tag-head { padding-bottom: clamp(1rem, 3vw, 2rem); }
+.tag-head h1 { font-size: clamp(2.6rem, 8vw, 6rem); }
+</style>

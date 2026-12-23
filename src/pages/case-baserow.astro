@@ -1,0 +1,165 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Baserow: integrations, implementation and adoption · Juliet Edjere A."
+  description="Product documentation, solutions architecture and integration work at Baserow, including a reusable Power Automate connector."
+  current="work"
+>
+    <header class="wrap page-head">
+      <h1>Baserow</h1>
+      <p>I helped enterprise teams connect their tools and put new workflows into use. I also built Baserow’s documentation function.</p>
+    </header>
+
+    <section class="lead-story case-lead" aria-labelledby="brief">
+      <svg class="case-lead-mark" aria-hidden="true"><use href="#mark-baserow"></use></svg>
+      <div class="wrap">
+        <h2 id="brief">The API worked. The last mile did not.</h2>
+        <p>A database API gives a team access to its data, but not necessarily a workflow it can run. My remit covered that gap through product documentation, reusable integrations and onboarding. Over four years, I built the documentation function as well as the technical examples and learning material around it.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="context">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="context">Context</h2>
+        </div>
+        <div class="case-intro">
+          <p class="lede">A no-code database still needs a technical bridge.</p>
+          <div class="prose">
+            <p>Baserow is an open-source no-code database. Teams used it to hold operational data, then wanted that data to move: a status change that sends an email, a new row that updates a CRM, a report that lands in SharePoint. The API could do it. The people who needed it could not always get there.</p>
+            <p>The last mile included token formats, field names versus field IDs, pagination and webhooks. A generic HTTP request could call the API, but a reusable connector could expose those calls as named actions. That was one part of a wider job: explaining the product, helping people configure it and giving them a route to learn more.</p>
+          </div>
+        </div>
+        <ul class="roles">
+          <li><b>Product documentation</b><span>Built the function from scratch: structure, voice, templates, review process and more than 200 guides.</span></li>
+          <li><b>Solution design</b><span>Enterprise workflow templates and the Power Automate connector architecture.</span></li>
+          <li><b>Integrations</b><span>GitHub, GitLab, Tally and Figma integrations, plus templates in Zapier and Make.</span></li>
+        </ul>
+        <p class="roles-note">The remit extended beyond writing about features to building and explaining ways to use them.</p>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="owned">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="owned">What I owned</h2>
+        </div>
+        <dl class="facts">
+          <div><dt>Official title</dt><dd>No-code Content Lead</dd></div>
+          <div><dt>Period</dt><dd>May 2022 to June 2026</dd></div>
+          <div><dt>Scope</dt><dd>Automation, integrations, implementation, documentation and onboarding</dd></div>
+          <div><dt>Team</dt><dd>Content, solutions and engineering</dd></div>
+        </dl>
+        <div class="prose">
+          <p>I owned the documentation structure and editorial process, the connector definition, integration guidance and onboarding material. I worked between engineering, support and the enterprise teams using the product, translating technical behaviour into instructions and reusable workflows.</p>
+          <p>The remit grew from content into solutions and implementation while the official title stayed No-code Content Lead. I led work across documentation, Academy development and knowledge workflows, coordinating with engineering and support. Engineering owned the underlying product; I owned the material and workflows that helped teams understand, configure and use it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="built">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="built">Building the documentation function</h2>
+        </div>
+        <div class="prose">
+          <p>Building the function meant deciding how the material should be organised, how guides should read and how they should be reviewed. I established the structure, voice, templates and review process, and produced more than 200 guides across the remit. The output included product instructions, technical tutorials and workflow examples, rather than a single connector manual.</p>
+          <p>The published permissions guide shows the kind of explanation this required. It moves from workspace roles into database and table permissions, then addresses API access. A reader needs to understand the hierarchy before choosing a setting, not just know where the permissions button is.</p>
+          <p>I also wrote the AI security whitepaper. That needed a different structure: cloud and self-hosted data paths, encryption, retention, the context sent to AI features and the limits of their output. Its job was to explain the architecture and its boundaries, not to treat every hosting option or AI feature as the same.</p>
+          <p>My customer stories covered how organisations arranged their work around Baserow, including <a href="https://baserow.io/blog/believe-case-study">Believe's artist-marketing reports</a> and <a href="https://baserow.io/blog/araymond-case-study">ARaymond's operational information</a>. My role in those stories was customer research and writing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="connector">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="connector">A reusable Power Automate connector</h2>
+        </div>
+        <div class="prose">
+          <p>I built the connector definition and documented its setup so an API operation could become a named action in Power Automate. The choice was between writing requests inside each flow and defining the interface once for reuse. The connector moves the request details into that shared definition, but the person configuring it still needs the right token, table and field mapping.</p>
+          <p>The guide follows a concrete action: <b>List rows</b>. The connection sends a database token in the Authorization header. The action takes a table ID and query options, calls Baserow and returns a response containing a <code>results</code> list. In the morning-report example, Power Automate loops over that list and maps each row's name and status into an email.</p>
+          <p>I documented the choices that can otherwise disappear behind the action menu. Human-readable field names make setup easier, but renaming a column can break a flow that relies on that name. Stable field IDs avoid that dependency at the cost of less readable mapping. Filtering and pagination also matter when a table is too large to fetch in one request.</p>
+          <p>The guide covers validation, a test operation and troubleshooting, including selecting <code>results</code> rather than the whole response body. Its webhook example uses a separate HTTP-triggered flow configured from Baserow. This is a custom connector that teams configure for their own environment.</p>
+        </div>
+        <figure class="case-figure">
+          <img src="/images/baserow-connector-crop.webp" width="1080" height="560" alt="The Baserow connector inside Power Automate, showing row actions, field discovery and file upload" loading="lazy">
+          <figcaption>The connector's action menu inside Power Automate. The setup guide explains the authentication, requests and response mapping behind these actions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="learning">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="learning">Onboarding and the knowledge workflow</h2>
+        </div>
+        <div class="prose">
+          <p>A reference guide answers a question at the point of use. Onboarding needs an order in which to learn. I built the Academy on Thinkific with learning paths, role-specific playbooks, videos and quizzes, giving the training work its own structure alongside the documentation.</p>
+          <p>The integration work also extended to GitHub, GitLab, Tally and Figma, with reusable templates in Zapier and Make. These provided other routes into operational workflows, rather than making Power Automate the answer for every team.</p>
+          <p>My knowledge-work remit included AI-assisted documentation, structured prompt templates and human-review checkpoints. I also worked on AI assistant monitoring, prompt evaluation and customer feedback through Chatwoot, bringing those questions into knowledge maintenance and product discussions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="published">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="published">Published work</h2>
+        </div>
+        <div class="prose">
+          <p>Selected articles published under my byline, alongside the AI security whitepaper. Archived copies preserve the published pages.</p>
+        </div>
+        <ul class="published">
+          <li>
+            <a href="https://baserow.io/user-docs/baserow-ai-security">Baserow AI Security &amp; Data Governance</a>
+            <span>Whitepaper · 2026 · <a href="https://web.archive.org/web/20261204094756/https://baserow.io/user-docs/baserow-ai-security" aria-label="Archived: Baserow AI Security &amp; Data Governance">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://baserow.io/blog/baserow-rbac-and-data-permissions">Manage granular database permissions and RBAC</a>
+            <span>Article · May 2026 · <a href="https://web.archive.org/web/20261204094646/https://baserow.io/blog/baserow-rbac-and-data-permissions" aria-label="Archived: Manage granular database permissions and RBAC">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://baserow.io/blog/baserow-audit-logs-data-governance">Baserow Audit Logs: Track User Activity &amp; Data Changes</a>
+            <span>Article · April 2026 · <a href="https://web.archive.org/web/20260514131533/https://baserow.io/blog/baserow-audit-logs-data-governance" aria-label="Archived: Baserow Audit Logs: Track User Activity &amp; Data Changes">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://baserow.io/blog/baserow-ai-mcp-server-natural-language-queries">Manage database with AI: Query and update using external LLMs</a>
+            <span>Article · April 2026 · <a href="https://web.archive.org/web/20261204094725/https://baserow.io/blog/baserow-ai-mcp-server-natural-language-queries" aria-label="Archived: Manage database with AI: Query and update using external LLMs">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://baserow.io/blog/baserow-workflow-automation-guide">Baserow Workflow Automation: Build No-Code Database Workflows</a>
+            <span>Article · April 2026 · <a href="https://web.archive.org/web/20260514140732/https://baserow.io/blog/baserow-workflow-automation-guide" aria-label="Archived: Baserow Workflow Automation: Build No-Code Database Workflows">Archived</a></span>
+          </li>
+          <li>
+            <a href="https://baserow.io/blog/build-crm-with-claude">Build a CRM: Connect Claude to Baserow data with natural language</a>
+            <span>Article · May 2026 · <a href="https://web.archive.org/web/20261116191509/https://baserow.io/blog/build-crm-with-claude" aria-label="Archived: Build a CRM: Connect Claude to Baserow data with natural language">Archived</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="outcome">
+      <div class="wrap">
+        <div class="chapter-head chapter-head--label">
+          <h2 id="outcome">Outcome</h2>
+        </div>
+        <div class="prose">
+          <p>The delivered work combined a documentation function, reusable integration material and a structured learning system. The connector and its guide give teams a defined route from Baserow rows to Power Automate actions, including the configuration and limits they need to understand.</p>
+          <p>The published guides, whitepaper and connector example show the technical and editorial work; the Academy and playbooks gave onboarding its own learning path. Commercial and support improvements are not measured in this case.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap shelf-more case-foot">
+      <a class="read-link" href="/blog/build-a-baserow-custom-connector-in-power-automate/">Read the connector guide <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="https://baserow.io/blog/category/tutorials">Read the tutorials <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="https://baserow.io/user-docs/baserow-ai-security">Read the AI security whitepaper <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="/case-nine/">Next: Nine <span aria-hidden="true">↗</span></a>
+    
+      <a class="read-link" href="/work/">Back to work <span aria-hidden="true">↗</span></a>
+</div>
+  
+</SiteLayout>

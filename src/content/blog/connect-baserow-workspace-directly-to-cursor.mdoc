@@ -1,0 +1,86 @@
+---
+title: "Connect Baserow workspace directly to Cursor"
+description: "Baserow’s Model Context Protocol (MCP) Server lets you connect Large Language Models like Claude, Cursor, or Windsurf directly to your workspace."
+publishedAt: "2026-05-29"
+tags:
+  - "ai"
+  - "data and apis"
+coverImage: "/images/blog/connect-baserow-workspace-directly-to-cursor/connect-baserow-workspace-directly-to-cursor-cover.webp"
+coverAlt: "Connect Baserow workspace directly to Cursor"
+canonicalUrl: "https://baserow.io/user-docs/cursor-mcp"
+draft: false
+featured: false
+---
+
+You can create, read, update, and delete data using natural language prompts without writing code or API calls.
+
+This guide details how to connect your Baserow workspace directly to Cursor using the Model Context Protocol \(MCP\). By configuring Baserow as an MCP server, you enable Cursor’s built\-in AI models to securely query, manipulate, and structure your database records using natural language prompts directly from your editor.
+
+This native connection relies on standardized dynamic schema routing. Rather than building custom REST API calls or webhooks for every database interaction, the MCP bridge allows Cursor to automatically discover your table structures and execute CRUD \(Create, Read, Update, Delete\) operations seamlessly.
+
+## **Workflow Advantage**
+
+In a typical enterprise environment, developers constantly switch context between their IDE, database GUIs, and API documentation to manage application data.
+
+By integrating Baserow with Cursor via MCP, you create a unified workflow:
+
+* **Dynamic Schema Discovery:** Cursor reads your live database schema. If you add a new `Environment` column to a table, Cursor instantly knows it exists without any configuration changes.
+* **Frictionless Data Seeding:** You can instruct Cursor to generate and push complex mock data directly into your staging tables to test your code.
+* **Contextual Queries:** You can ask Cursor to analyze existing database records to inform the code it is currently writing for you.
+
+## **Step 1: Generate the Baserow Access Endpoint**
+
+Before configuring Cursor, you must generate a secure MCP URL from your Baserow workspace. This URL acts as the authentication token and routing endpoint for the integration.
+
+1. Log into Baserow and click your workspace name in the top navigation bar.
+2. Select **My Settings** from the dropdown menu, then navigate to the **MCP Server** tab.
+3. Click **Create Endpoint**.
+4. Name the endpoint clearly \(e.g., `Cursor_Local_Dev_Environment`\) and select the specific workspace you want Cursor to access.
+5. Copy the generated **MCP URL**.
+
+> **⚠️** This URL contains credentials granting programmatic read/write access to your workspace. Treat it exactly like a production API Secret. Never commit this URL to your codebase or `.env` files that might be pushed to version control.
+
+## **Step 2: Configure Cursor IDE**
+
+Once you have your Baserow endpoint, you need to add it to Cursor’s local environment settings.
+
+1. Open Cursor’s settings panel \(Use `⇧ + ⌘ + J` on Mac\).
+2. Navigate to the **MCP** tab in the settings menu.
+3. Click the **Add MCP Server** button.
+4. Paste the following JSON configuration, replacing `"YOUR_MCP_URL_HERE"` with the secure URL you generated in Baserow:
+    ```jsx
+    `{
+      "mcpServers": {
+        "Baserow MCP": {
+          "url": "YOUR_MCP_URL_HERE"
+        }
+      }
+    }`
+    ```
+5. Save your configuration. Cursor is now securely linked to your Baserow workspace.
+
+## **Use Cases**
+
+Once connected, you can leverage Cursor’s prompt interface to interact with templates like the **Software Bug Tracker** or **Agile Project Management** bases.
+
+* **Rapid Test Data Generation:***“Look at my Users table in Baserow. Generate 20 mock user records with realistic names, hashed passwords, and set 5 of them to have ‘Admin’ privileges. Insert them into the database.”*
+* **Contextual Bug Resolution:***“Query the active bugs in the Baserow Issue Tracker table. Find the ticket related to the ‘Null Pointer Exception on Login’ and print the stack trace saved in the description so I can fix it in this file.”*
+* **Automated Changelog Management:***“I just finished writing the code for the new payment gateway. Create a new record in the Baserow Sprint Releases table summarizing these changes and mark the status as ‘Pending QA’.”*
+
+## **FAQs**
+
+### **Can I use Cursor to permanently drop a table or delete my entire database by accident?**
+
+The MCP integration translates natural language into standard API operations, meaning it *can* perform destructive actions like deleting records if instructed. However, you should utilize high\-parameter models \(like Claude 3.5 Sonnet within Cursor\) and explicitly prompt the AI to preview deletions: *“Show me the records you are going to delete before you execute the command.”* For absolute security, limit the workspace permissions of the account that generated the MCP URL.
+
+### **My database schema just changed. Do I need to update my Cursor JSON config?**
+
+No configuration changes are required. The MCP integration is purely dynamic. Simply tell Cursor: *“The schema has updated, please refresh your view of the tables,”* or just use the new column name in your next prompt. Cursor will read the live schema from the endpoint and adapt instantly.
+
+### **Is Cursor sending my proprietary source code to Baserow?**
+
+No. The MCP server functions as a one\-way command bridge. Cursor sends standard CRUD requests \(translated from your prompts\) to Baserow to fetch or modify data. Your local source code files remain within your IDE and the LLM provider; they are not stored in or transmitted to your Baserow database unless you explicitly command Cursor to copy specific code snippets into a text field in a table.
+
+### **Cursor keeps telling me it cannot find the table I am asking for, even though I know it exists. How do I fix this?**
+
+This usually happens if the AI lacks context on your specific workspace structure. To fix this, refine your prompt to trigger introspection. Ask Cursor: *“List all the tables available in the current Baserow MCP workspace.”* Once Cursor reads the schema aloud, it will successfully cache the table names and your subsequent queries will work.

@@ -1,0 +1,162 @@
+---
+title: "5 Airtable IF-Statements to Supercharge your Workflow"
+description: "In this article, we will highlight 5 IF-Statements to automatically generate information from your tables. Airtable is an online collaboration platform that works like a spreadsheet and a database."
+publishedAt: "2021-12-27"
+tags:
+  - "productivity"
+  - "no-code"
+coverImage: "/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/5-airtable-if-statements-to-supercharge-your-workflow-cover.webp"
+coverAlt: "5 Airtable IF-Statements to Supercharge your Workflow"
+canonicalUrl: "https://www.bannerbear.com/blog/5-airtable-if-statements-to-supercharge-your-workflow/"
+draft: false
+featured: false
+---
+
+The low\-code platform allows you to customize your workflow and integrate with 300\+ apps and services.
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-01.webp)
+
+As a relational database, Airtable is designed to represent the relationships between different concepts and/or objects. You can link two tables together by using formulas that refer to values in other cells.
+
+Using formulas in Airtable is quite similar to Excel, but with some [key differences](https://support.airtable.com/hc/en-us/articles/360040487573-Writing-formulas-in-Excel-vs-Airtable):
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-02.webp)
+
+Formulas help to make large amounts of data simple. The value can be words or numbers \(calculation\). If you're new to formulas, Airtable has an article on [formula writing tips for beginners](https://support.airtable.com/hc/en-us/articles/360042005893-Formula-writing-tips-for-beginners#h_01EWX7TRT77HWWBY4TM41FCGTN).
+
+In this article, we will highlight 5 IF\-Statements to automatically generate information from your tables.
+
+## **What are IF\-statements?**
+
+‘If\-statements’ are used to perform a logical test to evaluate whether a condition is true or not. It returns a defined value if the condition is true, and a different value if it’s false.
+
+To display whether something is true or not, add a formula field to your table and enter the ‘if\-statement’:
+
+The syntax of IF\-THEN is \*\*`IF**(logical test, value if true, [value if false])`
+
+The first argument tells the function what to do if the comparison is true. The second argument tells the function what to do if the comparison is false.
+
+For instance, IF\(Sales \> 50, "Win", "Lose"\) returns *Win* if the logical argument is greater than 50, otherwise, it returns *Lose*.
+
+## **Basic True and False Arguments**
+
+The basic example of an IF statement validates if a statement is true or false.
+
+```
+IF({Test Score} < 80, "Fail", "Pass")
+```
+
+Use curly brackets to reference field names with more than one single word or character. In this case, {*Test Score}* has spaces in its field name so it's a best practice to surround the field name with curly brackets when referencing the field.
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-03.webp)
+
+In this case, we are testing to see if the test score is less than 80. The formula will return “Fail” if the first argument is true but return “Pass” if the second argument is false \(i.e. is not less than 80\).
+
+## **Perform a Calculation**
+
+Instead of a statement, an IF statement can calculate numbers between fields. You can perform a calculation within the *logical\_test* or the values sections.
+
+```
+IF(100 > {Test Score}, 100 - {Test Score}, "")
+```
+
+In this statement, the formula field subtracts one value from another.
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-04.webp)
+
+So, if the argument is true that *100* is greater than the test score, the difference will be the result. If it is false, the field returns no value since the *value\_if\_false* is omitted.
+
+## **Test If a Date Is Today**
+
+An ‘if\-statement’ can evaluate if a date provided matches today's date based on the value of a date field.
+
+```
+IF(Date = TODAY(), "True", "")
+```
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-05.webp)
+
+For fields with no spaces in the field name \(e.g. *Date*\), you don't have to add curly brackets around the field name. Based on best practices, we recommend that you add curly brackets.
+
+## **Using AND\(\) with IF Formula**
+
+AND\(logical1, \[logical2, …\]\) returns true if all the arguments are true, return false otherwise.
+
+The entire formula will be structured using an IF\(\) function, even though it will have the AND\(\) function within it.
+
+The AND\(\) function sits within the first set of commas, thus it is the IF *logical\_test:*
+
+```
+IF(
+	AND(
+		DATETIME_DIFF({Deadline}, NOW(), 'days') < 30,
+		{Status} = "Not Started"
+		),
+	"ALERT!",
+	""
+	)
+```
+
+If the deadline is within 30 days from now, and the status is not started, then show an alert, otherwise show nothing.
+
+DATETIME\_DIFF\(From, To, units\) returns the difference between datetimes in specified units.
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-06.webp)
+
+The AND\(\) function specifies that the field should show *Alert\!* only IF the deadline is within 30 days from now AND the status is not started.
+
+## **Nested IF statements**
+
+When more than one IF statement is included in the formula, this is called a Nested IF statement. These are conditional\-heavy formulas.
+
+With nested statements, all of the parentheses used to separate out containers for the formula function must always contain opening and closing parentheses.
+
+We’ll work with a formula that tells us the phase a project is in based on how close the deadline is.
+
+We created a field called “Weeks until due” that provides us with the number of weeks until the deadline. This field is created with the *DATETIME\_DIFF* formula.
+
+```
+DATETIME_DIFF({Deadline}, TODAY(), 'weeks')
+```
+
+Depending on the weeks until the due, we want the formula field to assign phases to each record based on If the deadline is:
+
+* 4 weeks until due = planning phase
+* 3 weeks until due = execution phase
+* 2 weeks until due = review phase
+* 1 week until due = launch phase
+* Less than = out of range
+    IF\( {Weeks until due} = 4, 'Planning', IF\( {Weeks until due} = 3, 'Execution', IF\( {Weeks until due} = 2, 'Review', IF\( {Weeks until due} = 1, 'Launch', IF\( {Weeks until due} \< 1, 'Out of range' \) \) \) \) \)
+
+The number of parentheses you need at the end of a formula with nested IF functions is the same number of times IF is written.
+
+Using the Nested IF\(\) statement results in a different project phase depending on the {Weeks until due} field.
+
+![](/images/blog/5-airtable-if-statements-to-supercharge-your-workflow/image-07.webp)
+
+A cleaner alternative to nested IF statements is using the SWITCH\(\) statement which removes the need for nesting.
+
+SWITCH\(expression \[, pattern, result\]… \[, default\]\) matches the expression against a series of pattern values, returning the result value corresponding to the first match. Pattern values must be unique. If no patterns match, returns the default value if specified, otherwise null.
+
+```
+SWITCH(
+ {Weeks until due},
+   4, 'Planning',
+   3, 'Execution',
+   2, 'Review',
+   1, 'Launch',
+     'Out of range'
+)
+```
+
+## **Key Takeaways**
+
+These 5 formulas can serve as building blocks for more complex formulas. It is possible to nest multiple IF functions within one formula.
+
+There aren't any defined limits on how long a formula can be, or how many IF statements can be included.
+
+The strategy for writing complex formulas is to first write the problem out in plain language. Then, break down the problem into a series of logical arguments that have only one operator. With this strategy, it becomes easier to nest three or more IF statements.
+
+You can nest a series of IF functions to create a complex IF THEN ELSE statement that can return multiple possible outcomes.
+
+> This article was originally published on Bannerbear.com on December 27, 2021. Written by: Juliet Edjere

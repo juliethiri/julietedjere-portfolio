@@ -1,0 +1,100 @@
+---
+title: "How to send messages as a Bot (not yourself) in n8n's Slack Node"
+description: "If you've ever tried to build an n8n workflow to automate Slack messages, you've likely encountered a common issue: the messages are being sent from your personal account, not from your custom bot."
+publishedAt: "2025-08-12"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+coverImage: "/images/blog/how-to-send-messages-as-a-bot-not-yourself-in-n8ns-slack-node/how-to-send-messages-as-a-bot-not-yourself-in-n8ns-slack-node-cover.webp"
+coverAlt: "How to send messages as a Bot (not yourself) in n8n's Slack Node"
+draft: false
+featured: false
+---
+
+This happens because the n8n Slack node's default and "recommended" credential type, OAuth2, is designed for user\-level access, not bot\-level access.
+
+This guide will walk you through the correct, detailed steps to configure your n8n workflow to post messages as your Slack bot, complete with context and troubleshooting tips.
+
+![computer screen showing blog](/images/blog/how-to-send-messages-as-a-bot-not-yourself-in-n8ns-slack-node/image-01.webp)
+
+*Photo by [Pankaj Patel](https://unsplash.com/@pankajpatel?utm_source=Swish&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=Swish&utm_medium=referral)*
+
+### OAuth2 vs. **API access token**
+
+Before we dive into the solution, it's important to understand *why* this happens.
+
+**OAuth2 \(The "User" credential\):** When you use the OAuth2 credential method, you are granting n8n permission to act on behalf of your Slack user account. The credential token it receives is a user token. Therefore, any actions you perform with this token, like sending a message, will be attributed to your user profile. This is useful for workflows that need to access a user's private data or perform actions on their behalf, but it's not what you want for a bot. Doesn't work with the [Slack Trigger](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/) node.
+
+**API access token \(The "Bot" credential\):** To send messages as a bot, you need to use a **Bot User OAuth Token**, which is a special type of token \(`xoxb-`\) that is specifically tied to your Slack app's bot identity. This token gives n8n permission to act as the bot, and all messages sent using it will appear to come from the bot user. Required for the [Slack Trigger](https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/) node.
+
+For the specific task of sending a message from a bot, the "API Access Token" method is the correct one.
+
+### **Step\-by\-step tutorial: Configure your Slack node**
+
+Here is the detailed process to make your n8n workflow send messages as a bot.
+
+#### **Step 1: Set up your Slack App**
+
+If you haven't already, you need to create a Slack app for your bot.
+
+1. Navigate to the [Slack API portal](https://api.slack.com/apps).
+2. Click **Create an App**.
+3. Choose **From scratch**, give your app a name, and select the workspace where you want it to live.
+4. Once your app is created, go to the **OAuth & Permissions** section in the left\-hand sidebar.
+5. In the "Bot Token Scopes" section, add the necessary permissions for your bot to function. At a minimum, you'll need the `chat:write` scope to allow the bot to post messages. You may also need `im:write` for direct messages or `app_mentions:read` if you want it to respond to mentions.
+    > If your workflow fails with an `access_denied` error, this usually means your bot token lacks the necessary permissions. Go back to your Slack app's OAuth & Permissions page and ensure you have the `chat:write` scope enabled. If you're trying to send a message to a private channel or a direct message, you'll need additional scopes like `groups:write` or `im:write`.
+6. At the top of the page, click the **Install to Workspace** button. This will generate your tokens.
+
+![](/images/blog/how-to-send-messages-as-a-bot-not-yourself-in-n8ns-slack-node/image-02.webp)
+
+#### **Step 2: Get your Bot User OAuth Token**
+
+This is the most critical step to get the correct token.
+
+1. On the same **OAuth & Permissions** page in the Slack API portal, you'll see a section titled **OAuth Tokens for Your Workspace**.
+2. You will see two tokens:
+    * **User OAuth Token \(**`xoxp-`\): This is the token that an OAuth2 credential would generate. We will **not** be using this one.
+    * **Bot User OAuth Token \(**`xoxb-`\): This is the token we need. Copy this entire token to your clipboard.
+
+#### **Step 3: Create a new n8n credential**
+
+Now, we'll configure n8n to use this bot token.
+
+1. In your n8n instance, go to **Credentials** and click **New**.
+2. Search for `Slack` and select the **Slack API** credential type.
+3. For the **Authentication** method, choose **Access Token**. This is the method that allows you to use your `xoxb-` token.
+4. Paste the **Bot User OAuth Token** \(`xoxb-`\) you copied in Step 2 into the **Access Token** field.
+5. The signature secret is used to verify the authenticity of requests sent by Slack. Grab your Slack [Signing Secret](https://api.slack.com/authentication/verifying-requests-from-slack#signing_secrets_admin_page), available in the app admin panel under Basic Info.
+6. Give your credential a descriptive name, like `Slack Bot Access Token`, and save it.
+
+![](/images/blog/how-to-send-messages-as-a-bot-not-yourself-in-n8ns-slack-node/image-03.webp)
+
+#### **Step 4: Configure your Slack node in the workflow**
+
+Now you can use your newly created credential in your workflow.
+
+1. In your n8n workflow, add a new **Slack** node.
+2. In the node's settings, under **Credentials**, select the new credential you just created \(e.g., `Slack Bot Access Token`\).
+3. Configure the node as you normally would: choose the **Channel** and provide your **Text** for the message.
+4. Run your workflow.
+
+> The first time you run the workflow, you might not see the message in the channel. This is likely because the bot hasn't been invited to the channel yet.
+
+#### **Step 5: Invite your Bot to the Channel**
+
+A bot cannot post a message to a channel it is not a member of.
+
+1. Go to the Slack channel where you want the message to appear.
+2. In the message box, type `/invite @[YourBotName]`. Replace `[YourBotName]` with the name you gave your app in Step 1.
+3. Press Enter. You should see a confirmation message that the bot has been added to the channel.
+4. Rerun your n8n workflow, and this time the message should appear, correctly attributed to your bot.
+
+By following this guide, you can bypass the common pitfalls of Slack integration in n8n and successfully automate messages that appear exactly as you want them, from your bot.
+
+## Related notes
+
+- [How to access local data in n8n by reading files from server](/blog/access-local-data-in-n8n-by-reading-files-from-server/)
+- [When to use n8n's HTTP batch request vs Loop Over Items nodes](/blog/when-to-use-n8ns-http-batch-request-vs-loop-over-items-nodes/)
+- [Why 'Loop Over Items (Split in Batches)' is the most underrated node in n8n](/blog/why-loop-over-items-split-in-batches-is-the-most-underrated-node-in-n8n/)

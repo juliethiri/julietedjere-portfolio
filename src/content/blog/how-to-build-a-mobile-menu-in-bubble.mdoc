@@ -1,0 +1,123 @@
+---
+title: "How to build a mobile menu in Bubble with responsive visibility and custom states"
+description: "Show a mobile menu icon on small screens, toggle the menu with a custom state, and debug conditional visibility in Bubble."
+publishedAt: "2025-06-10"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "tutorial"
+coverImage: "/images/blog/how-to-build-a-mobile-menu-in-bubble/how-to-build-a-mobile-menu-in-bubble-cover.webp"
+coverAlt: "How to build a mobile menu in Bubble with responsive visibility and custom states"
+draft: false
+featured: false
+---
+
+A mobile navigation menu usually needs two things in Bubble: the desktop menu should hide below a breakpoint, and a menu icon should show and toggle the mobile menu. This guide covers both parts, from responsive visibility to custom states, animations and debugging.
+
+## Set up the responsive navigation
+
+The first part focuses on showing the right control for the screen width. We want to hide a desktop navigation group and show a mobile menu icon when the page width is below a breakpoint, such as 768 pixels.
+
+1. Build your desktop navigation using a **Group**. Place links, buttons and other elements inside it. Name the group `Group Desktop Navigation`.
+2. Place a **Button** or **Icon** element near the top-right corner. This is the menu toggle icon. Name it `Button Mobile Menu Icon`.
+3. In `Group Desktop Navigation`'s property editor, under **Layout**, keep **This element is visible on page load** checked for this desktop-first example.
+4. In `Button Mobile Menu Icon`'s property editor, under **Layout**, uncheck **This element is visible on page load** so the icon starts hidden.
+
+You will normally add a workflow to the icon to show the mobile menu when it is clicked. The next part covers that workflow.
+
+### Add the conditional logic
+
+For `Group Desktop Navigation`:
+
+1. Select the group and open the **Conditional** tab.
+2. Click **Define another condition** and then **Click here to define a condition**.
+3. Select **Current Page width**, choose the operator **<** and enter `768` or your chosen breakpoint.
+4. Click **Click here to define another property** and choose **This element is visible**.
+5. Set the value to **no**.
+6. The rule should read: when `Current Page width < 768`, set `This element is visible` to `no`.
+
+For `Button Mobile Menu Icon`:
+
+1. Select the button and open the **Conditional** tab.
+2. Add a condition with **Current Page width < 768**.
+3. Add the property **This element is visible** and set it to **yes**.
+
+![](/images/blog/how-to-build-a-mobile-menu-in-bubble/image-01.webp)
+
+Preview the page. When the browser is wider than 768 pixels, you should see the desktop navigation and not the mobile icon. As you narrow the window below 768 pixels, the desktop navigation should disappear and the mobile icon should appear. Widen it again and they should switch back.
+
+## Use groups to contain visibility rules
+
+Bubble evaluates visibility at the group level. Instead of adding the same conditional logic to ten different buttons or text elements, add it once to the parent group. When the group hides, all its contents hide with it. This keeps the element tree cleaner and makes the logic easier to manage and debug.
+
+Think of groups as containers for sections of content that share the same visibility rules.
+
+![](/images/blog/how-to-build-a-mobile-menu-in-bubble/image-02.webp)
+
+## Toggle the mobile menu with a custom state
+
+Whether the menu is open is not stored in a standard element property. A **Custom State** handles it. A custom state is temporary data stored on an element or the page. It exists while the page is loaded and works like a temporary variable.
+
+Custom states are useful when visibility depends on user interaction, such as clicking a button to toggle a menu. They also help when multiple workflows or conditions need to influence the same element.
+
+### Create the menu group and state
+
+1. Create a **Group** for the mobile menu content and name it `Group Mobile Menu`. Place your links inside it. Position it where the menu should appear, for example sliding in from the left.
+2. Under **Layout**, uncheck **This element is visible on page load**.
+3. Select the **Page** itself in the editor and open its property editor.
+4. Click the **i** info icon next to the element name at the top.
+5. Click **Add a new custom state**.
+6. Name the state `is_mobile_menu_open`, set the state type to **yes / no**, and click **Create**.
+
+![](/images/blog/how-to-build-a-mobile-menu-in-bubble/image-03.webp)
+
+### Create the workflow to toggle the state
+
+1. Select `Button Mobile Menu Icon` and open the **Workflow** tab.
+2. Click **Click here to add an action**.
+3. Choose **Element Actions > Set state of an element**.
+4. Select the **Page** (`Index` or your page name) and the custom state `is_mobile_menu_open`.
+5. Set the value to toggle the current state. You can use `not Page Index's is_mobile_menu_open`, or select the state and choose the condition that sets it to no when it is currently yes.
+
+The value expression `not Page Index's is_mobile_menu_open` sets the state to yes when it is no and to no when it is yes.
+
+### Add the conditional rule to the menu group
+
+1. Select `Group Mobile Menu` and open the **Conditional** tab.
+2. Add a condition: `Page Index's is_mobile_menu_open is "yes"`.
+3. Add the property **This element is visible** and set it to **yes**.
+
+Preview the page. The mobile icon should appear on narrow screens. Clicking it should toggle the custom state and show `Group Mobile Menu`. Clicking it again should hide the menu.
+
+## Understand condition order
+
+Bubble evaluates the conditions in the **Conditional** tab from top to bottom.
+
+- If multiple conditions on the same element are true, Bubble applies the property changes from all of them.
+- If multiple true conditions change the same property, such as **This element is visible**, the lowest true condition in the list usually takes precedence.
+- For simple show and hide logic, order rarely causes conflicts. Be mindful when overlapping conditions could set visibility to yes and no at the same time. Custom states often make that logic simpler and avoid conflicts.
+
+## Animate the menu transition
+
+Abruptly appearing elements can feel jarring. Bubble can fade elements in and out.
+
+Select the element with a conditional visibility rule. In the property editor, near the top below the element name and above the **Layout** tab, check **Animate the transition**. When a condition changes visibility, the element fades in or out instead of appearing or vanishing instantly.
+
+## Debug conditional visibility problems
+
+When an element does not show or hide as expected, use the debugger.
+
+1. Add `?debug_mode=true` to the end of your page URL in preview mode.
+2. The Bubble debugger bar appears at the bottom of the page.
+3. Navigate the app to the state where the visibility issue occurs.
+4. Click the **Inspector** button (the magnifying glass icon) in the debugger bar.
+5. Click the element with the visibility problem. A popup shows its properties. Scroll to the **Conditional rules** section to see each condition and whether it currently evaluates to yes or no.
+6. If a condition evaluates differently from what you expect, inspect the element or data it depends on, such as `Current Page width`, whether the current user is logged in, whether a list is loading, or the page's `is_mobile_menu_open` state.
+
+Checking the group's condition and the state value usually pinpoints why the mobile menu is showing or hiding unexpectedly.
+
+## Related notes
+
+- [Conditional visibility: A beginner guide to dynamic elements in Bubble](/blog/conditional-visibility-guide-to-dynamic-elements-in-bubble/)
+- [How to manage shared state in Bubble using custom events across pages](/blog/shared-state-in-bubble-custom-events-across-pages/)
+- [How to search & filter in Bubble.io without complex plugins](/blog/how-to-search-and-filter-in-bubble-io-without-complex-plugins/)

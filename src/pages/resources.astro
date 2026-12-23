@@ -1,0 +1,128 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { readBuildResources } from '../lib/resource-baserow';
+import { resourceDetails, resourcePath, type ResourceSlug } from '../lib/resources';
+
+const resources = await readBuildResources();
+
+const library: {
+  heading: string;
+  intro?: string;
+  items: { slug: ResourceSlug; note?: string }[];
+}[] = [
+  {
+    heading: 'AI governance and readiness',
+    items: [
+      { slug: 'contract-ai-implementation-kit' },
+      { slug: 'questions-to-ask-any-ai-vendor' },
+      { slug: 'ai-agent-readiness-audit' },
+    ],
+  },
+  {
+    heading: 'Legal operations and buying',
+    items: [
+      { slug: 'tech-stack-audit-checklist' },
+      { slug: 'legal-automation-checklist-analysis' },
+      { slug: 'legal-tech-buying-acquisition-audit' },
+      { slug: 'clm-tier-fit-assessment' },
+    ],
+  },
+  {
+    heading: 'Platform delivery',
+    items: [
+      { slug: 'migrate-to-clio-in-30-days' },
+      { slug: 'e-discovery-vendor-evaluation-matrix' },
+      { slug: 'document-automation-architect-pack' },
+    ],
+  },
+  {
+    heading: 'Archive',
+    intro: 'Earlier reports, kept for reference.',
+    items: [
+      { slug: 'state-of-legal-tech-2025', note: '2025 · Archive' },
+      { slug: 'roi-of-legal-tech-investments-2026', note: '2026 · Archive' },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Resources · Juliet Edjere A."
+  description="Playbooks, checklists and frameworks for operations, data and legal technology. Use them to review your tools, assess a vendor or design a better workflow."
+  current="resources"
+>
+    <header class="wrap page-head">
+      <h1>Resources</h1>
+      <p><strong>Operational systems playbook</strong></p>
+      <p>A library of playbooks, checklists and frameworks I’ve built for operations, data and legal technology. Use them to review your tools, assess a vendor or design a better workflow.</p>
+    </header>
+
+    <div class="wrap">
+      <section aria-labelledby="one-workflow-audit">
+        <h2 class="group-head" id="one-workflow-audit">The One-Workflow Audit</h2>
+        <div class="prose">
+          <p>Pick one recurring process that takes too long. Use this one-page worksheet to map the handoffs, find where work gets stuck and choose one fix you can test.</p>
+          <p><a class="read-link" href="/downloads/one-workflow-audit.docx" download>Download the editable worksheet (Word)</a></p>
+          <p>If you’ve mapped a workflow and want a second pair of eyes, <a href="mailto:juliet&#64;julietedjere&#46;com?subject=Workflow%20audit">email me about your workflow</a>.</p>
+        </div>
+      </section>
+
+      <article class="spread">
+        <div>
+          <h2>{resources['the-silent-realization-gap'].title}</h2>
+          <p>AI is changing how long legal work takes, and that rewrites matter economics. This framework examines where margin went and what that means for a pricing position you can defend to partners, clients and management.</p>
+          <a class="read-link" href={resourcePath('the-silent-realization-gap')}>Get the report (PDF)</a>
+        </div>
+        <figure class="spread-media">
+          <img src="/images/matter-economics.webp" width="774" height="1095" alt="First page of the report, headed Executive Summary" loading="lazy">
+        </figure>
+      </article>
+
+      <h2 class="group-head" id="more-resources">More resources</h2>
+      <div class="shelf">
+        <article class="shelf-item">
+          <div>
+            <h3>{resources['generative-ai-due-diligence-framework'].title}</h3>
+            <p>Vendor assessment questions on input data, indemnity, accuracy and security, with room to record the answer and its status.</p>
+            <a class="read-link" href={resourcePath('generative-ai-due-diligence-framework')}>Get the framework (PDF)</a>
+          </div>
+          <figure><img src="/images/due-diligence.webp" width="774" height="1095" alt="First page of the framework, showing an audit checklist" loading="lazy"></figure>
+        </article>
+
+        <article class="shelf-item">
+          <div>
+            <h3>{resources['contract-intake-and-metadata-pipeline'].title}</h3>
+            <p>A blueprint for replacing unstructured email requests with a data-rich intake process: audit, schema, then the interface.</p>
+            <a class="read-link" href={resourcePath('contract-intake-and-metadata-pipeline')}>Get the blueprint (PDF)</a>
+          </div>
+          <figure><img src="/images/contract-intake.webp" width="774" height="1095" alt="First page of the blueprint, headed The Front Door Imperative" loading="lazy"></figure>
+        </article>
+      </div>
+
+      <h2 class="group-head" id="library">The reference shelf</h2>
+      <div class="prose">
+        <p>Start with the worksheet or guides above, or use the frameworks and checklists below for a specific question.</p>
+      </div>
+
+      {library.map(({ heading, intro, items }) => (
+        <>
+          <h3 class="library-group">{heading}</h3>
+          {intro && <div class="prose"><p>{intro}</p></div>}
+          <ul class="published">
+            {items.map(({ slug, note }) => (
+              <li>
+                <a href={resourcePath(slug)}>{resources[slug].title}</a>
+                <span>{resourceDetails[slug].kind}{note ? ` · ${note}` : ''} · PDF</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+
+      <div class="shelf-more">
+        <a class="read-link" href="/blog/">Field notes <span aria-hidden="true">↗</span></a>
+        <a class="read-link" href="/#contact">Ask about a resource <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  
+</SiteLayout>

@@ -1,0 +1,102 @@
+---
+title: "How to automatically generate dynamic images for Ghost with Placid"
+description: "This tutorial will guide you on how to create share images for your Ghost publication’s posts and pages. Let's automate your images!"
+publishedAt: "2022-01-16"
+updatedAt: "2026-12-22"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+coverImage: "/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/how-to-automatically-generate-dynamic-images-for-your-ghost-publication-cover.webp"
+coverAlt: "How to automatically generate dynamic images for Ghost with Placid"
+draft: false
+featured: false
+---
+
+*This guide reflects the tools and interfaces at the time of writing. Check current menus and settings before following the steps.*
+
+Let's automate your images\!
+
+## Create a template for your images
+
+For this tutorial we’re using [Placid.app](https://placid.app). ***Placid*** lets you generate your social media images from custom templates via API or no\-code solutions.
+
+First, create a Placid account if you do not have one or sign in if you do. Add the Project Title, Select the Ghost card and click the ***Create Project*** button:
+
+![Unknown1](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-01.webp)
+
+Next, add a new template to your project from the template library or design your own:
+
+![Unknown2](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-02.webp)
+
+Select the ‘Open Graph Template’, used for link previews on Facebook, LinkedIn & most other social networks
+
+> Why are *Open Graph* tags important? Open Graph \(OG\) is a technology that social networks like Facebook, Twitter, Pinterest, etc., use to pull data from your site when you add a URL of your site in any of your posts on these services.
+
+![Unknown3](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-03.webp)
+
+Select one of the templates then proceed to customize the layers:
+
+![Unknown4](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-04.webp)
+
+Click on the ***Test*** button in the top\-right corner to try out dynamic images and texts. Next, click ***Save*** and `x` to exit.
+
+## Connect your Ghost publication
+
+Next click on ***Connect*** your Ghost publication:
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-05.webp)
+
+To connect your Ghost publication, you will need to create a custom integration. Go to **Settings \> Integrations** in your Ghost admin and **add a new integration**.
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-06.webp)
+
+Copy the Ghost **Admin API Key** and **API URL** from your integration details into the fields below.
+
+#### Add Webhook to your Integration
+
+Setting up the Placid webhook in your Ghost integration settings activates image generation.
+
+Next, we need to add **two webhooks** to your integration. Copy the **Webhook URL** below into the **Target URL** field of both webhooks, and set the **Event** to **Post updated** on one, and **Page updated** on the other.
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-07.webp)
+
+## Create an action to set up your image automation
+
+Click the ***Create an action*** button to add an action:
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-08.webp)
+
+Configure the template & content you want to use for your image automation.
+
+#### Create an action for **Posts updated** 
+
+This action will generate images for your posts:
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-09.webp)
+
+Next, Set up template & input fields:
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-10.webp)
+
+Finally, Set up output field. This fills the field\(s\) you set up here with your generated image *if they are empty*. Turn on output for Facebook Card and Twitter card.
+
+> Open Graph Meta Tags are snippets of text that are used to communicate a page's content with social media \(such as Facebook and Twitter\). It allows integration of your site and Facebook and tells what content shows up when you share a page on Facebook.
+
+## **Run your automation**
+
+After creating your action, you can run it manually to generate images for all your existing content.
+
+![](/images/blog/how-to-automatically-generate-dynamic-images-for-your-ghost-publication/image-11.webp)
+
+*Note that Placid **won’t overwrite any custom social card images you have previously set**. It will only send images to empty fields or update Placid images if you edited your content. In case you want to replace all your old images, or edited your template and want to regenerate your images choose the option **run & overwrite**.*
+
+Voila\! That’s it done. Now you’re ready to preview how your posts and pages look when they are shared.
+
+You can preview using Ghost Twitter and Facebook card settings. Placid.app also offers a **[browser extension](https://socialsharepreview.com/browser-extensions)** that quickly shows you the card previews while you browse.
+
+## Related notes
+
+- [Automate a Tweet Image Every time you Publish a Blog Post](/blog/automate-a-tweet-image-every-time-you-publish-a-blog-post/)
+- [Find your RSS feed URL scheme for Medium Blog](/blog/find-your-rss-feed-url-scheme-for-medium-blog/)
+- [Formatter by Zapier: line items and split text](/blog/formatter-by-zapier-line-items-and-split-text/)

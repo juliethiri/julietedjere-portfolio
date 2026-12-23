@@ -1,0 +1,86 @@
+---
+title: "Integrate Baserow with Windsurf IDE via Model Context Protocol (MCP)"
+description: "Baserow’s Model Context Protocol (MCP) Server lets you connect Large Language Models like Claude, Cursor, or Windsurf directly to your workspace."
+publishedAt: "2026-06-01"
+tags:
+  - "ai"
+  - "data and apis"
+coverImage: "/images/blog/integrate-baserow-with-windsurf-ide-via-model-context-protocol-mcp/integrate-baserow-with-windsurf-ide-via-model-context-protocol-mcp-cover.webp"
+coverAlt: "Integrate Baserow with Windsurf IDE via Model Context Protocol (MCP)"
+canonicalUrl: "https://baserow.io/user-docs/windsurf-mcp"
+draft: false
+featured: false
+---
+
+You can create, read, update, and delete data using natural language prompts without writing code or API calls.
+
+This guide explains how to connect your Baserow workspace directly to Windsurf using the Model Context Protocol \(MCP\). By configuring Baserow as an MCP server, you allow Windsurf’s AI engine, Cascade, to securely interface with your live databases.
+
+This native architecture eliminates the need to write boilerplate REST API calls, configure webhooks, or manually copy\-paste JSON responses into your editor. Instead, Cascade interacts with your Baserow data using natural language and dynamic schema discovery.
+
+## **Step 1: Generate the Baserow Access Endpoint**
+
+The foundation of the integration is a secure MCP endpoint generated from your Baserow workspace. This unique URL routes the operations and serves as the authentication token.
+
+1. Log into your Baserow account and click your workspace name in the top navigation bar.
+2. Select **My Settings** from the dropdown menu and navigate to the **MCP Server** tab.
+3. Click **Create Endpoint**.
+4. Provide a descriptive name for this connection \(e.g., `Windsurf_Cascade_Access`\) and select the target workspace.
+5. Copy the generated **MCP URL**.
+
+> **⚠️ Critical Security Protocol:** The MCP URL grants deep programmatic access to modify data within the specified workspace. Treat it as a high\-privilege API secret. Never store it in version control, and regenerate it immediately if you suspect it has been exposed.
+
+## **Step 2: Configure Windsurf \(Cascade\)**
+
+You must now provide Windsurf’s Cascade engine with your Baserow endpoint using the local configuration file.
+
+1. Open Windsurf Settings and navigate to **Advanced Settings** \(alternatively, open the Command Palette and type “Open Windsurf settings page”\).
+2. Scroll down to the **Cascade** section.
+3. Click to add a new server, or directly open the raw JSON configuration file named `mcp_config.json`.
+4. Add the following JSON block, ensuring you replace `"YOUR_MCP_URL_HERE"` with the secure endpoint copied from Baserow:
+    ```jsx
+    `{
+      "mcpServers": {
+        "Baserow MCP": {
+          "serverUrl": "YOUR_MCP_URL_HERE"
+        }
+      }
+    }`
+    ```
+5. Save the configuration file. Cascade is now ready to interact with your Baserow workspace.
+
+## **Agentic Workflow Architecture**
+
+Windsurf is designed around autonomous, agent\-like coding assistance. Connecting it to Baserow via MCP turbocharges this capability.
+
+The integration relies on real\-time introspection rather than hardcoded configurations. The workflow operates as follows:
+
+1. **Schema Discovery:** Upon connecting, the MCP server broadcasts your live Baserow table structures \(columns, relationships, data types\) to Windsurf.
+2. **Contextual Awareness:** Cascade instantly understands your database layout. If your primary keys are labeled `User_UUID` instead of `ID`, Cascade automatically adapts its logic.
+3. **Agentic Execution:** You can ask Cascade to write a feature, and it can autonomously query Baserow to understand the necessary data models, or even push mock data to the database to test the code it just wrote.
+
+## **Localization and Feature Flags**
+
+With Cascade natively connected to Baserow, you can utilize templates like **Content Management** or **App Configuration** to drive your codebase directly from the database.
+
+* **Automated Localization Syncing:***“Cascade, look at the Baserow ‘App Translations’ table. Extract all the English and Spanish strings and automatically generate the*`en.json` and `es.json` localization files in my current project directory.”
+* **Feature Flag Implementation:***“Query the active feature flags in the Baserow ‘App Config’ table. I need you to write a React wrapper component for the new checkout flow that only renders if the ‘Beta\_Checkout’ flag is set to true in the database.”*
+* **Bulk Database Seeding:***“I have a local*`products.csv` file in my workspace. Read the file, format the data to match the schema of my Baserow ‘Inventory’ table, and push all 500 records to the database.”
+
+## **FAQs**
+
+### **I pasted the JSON from a different AI editor into Windsurf, but the connection is failing. Why?**
+
+Different MCP clients use slightly different JSON key structures. Windsurf explicitly requires the `"serverUrl"` key. If you pasted a configuration that uses `"url"` or `"command"`, Windsurf will not recognize it. Ensure your `mcp_config.json` strictly uses `"serverUrl": "https://..."`.
+
+### **Can Cascade accidentally delete production data if I give it a vague prompt?**
+
+Yes. Because MCP translates natural language into direct CRUD operations, instructing Cascade to “clean up the database” might result in unintended deletions. Always apply the principle of least privilege: connect Windsurf to a staging workspace, or prompt Cascade defensively: *“List the records you plan to delete from Baserow and wait for my confirmation before executing.”*
+
+### **How should our engineering team share MCP configuration?**
+
+You should never share a single MCP URL across a team. Each developer must generate their own unique endpoint in the Baserow MCP settings. This ensures that every database read, write, or delete operation is accurately tied to an individual user in your workspace audit logs, and allows administrators to revoke access on a per\-developer basis.
+
+### **Cascade keeps generating code using the wrong column names for my database. How do I fix this?**
+
+If Cascade is hallucinating table structures, it simply needs a context refresh. You do not need to rewrite your JSON config. Send a prompt saying: *“Please inspect the Baserow MCP server and list all columns in the ‘Customers’ table.”* This forces Cascade to dynamically read the live schema, realigning its context for your subsequent requests.

@@ -1,0 +1,76 @@
+---
+title: "How to connect a Google account to n8n with OAuth2"
+description: "Connect Google Calendar, Gmail, Sheets and Drive to n8n using managed OAuth2 on n8n Cloud or your own Google Cloud OAuth client on self-hosted n8n."
+publishedAt: "2023-03-26"
+updatedAt: "2026-12-22"
+tags:
+  - "tutorial"
+  - "no-code"
+coverImage: "/images/blog/how-to-connect-your-google-account-to-n8n/how-to-connect-your-google-account-to-n8n-cover.webp"
+coverAlt: "How to connect a Google account to n8n with OAuth2"
+draft: false
+featured: false
+---
+
+To connect Google services to n8n, you normally use **OAuth2**. If you use n8n Cloud, start with managed OAuth2 for the supported Google nodes. If you are self-hosting or need a service that managed OAuth2 does not cover, create your own Google Cloud project and OAuth client, then paste the client ID and secret into an n8n credential.
+
+This guide covers both routes and the service account option. Check the current [n8n Google credentials documentation](https://docs.n8n.io/integrations/builtin/credentials/google/) if a menu name differs from the steps below.
+
+## Option 1: Managed OAuth2 on n8n Cloud
+
+Managed OAuth2 is available on n8n Cloud for supported nodes including Google Calendar, Google Contacts, Google Docs, Google Drive, Gmail, Google Sheets, Google Slides, Google Tasks and YouTube.
+
+1. Open the node in your workflow and create a new credential.
+2. Choose **Sign in with Google**.
+3. Select the Google account and grant the permissions the node needs.
+4. Save the credential.
+
+No setup in Google Cloud Console is required on this route. It is not available for self-hosted n8n.
+
+## Option 2: Custom OAuth2 for self-hosted n8n
+
+For self-hosted n8n, create a Google Cloud project and an OAuth client.
+
+1. Sign in to the [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. Open **APIs & Services > Library** and enable the API for the service you want to use, such as the [Gmail API](https://developers.google.com/gmail/api) or [Google Sheets API](https://developers.google.com/sheets/api).
+3. Configure the [OAuth consent screen](https://console.cloud.google.com/apis/credentials/consent). For an internal app used only by one Google Workspace organisation, **Internal** keeps access inside that organisation. For other setups, choose **External** and add the Google accounts that need access as test users while the app is in testing.
+4. Open **APIs & Services > Credentials** and choose **Create credentials > OAuth client ID**.
+5. Set **Application type** to **Web application**.
+6. Copy the **OAuth Redirect URL** shown in n8n's Google credential modal and add it under **Authorised redirect URIs** in Google Cloud.
+7. Create the client and copy its **Client ID** and **Client secret**.
+
+![Google Cloud API library page](/images/blog/how-to-connect-your-google-account-to-n8n/image-01.webp)
+
+Then finish the credential in n8n:
+
+1. Create a Google credential for the node and choose OAuth2.
+2. Paste the **Client ID** and **Client secret**.
+3. Select **Sign in with Google**, choose the account and approve access.
+4. Save the credential and test the node with a simple read operation.
+
+![n8n credential fields for a Google OAuth client](/images/blog/how-to-connect-your-google-account-to-n8n/image-02.webp)
+
+![Google account sign-in confirmation](/images/blog/how-to-connect-your-google-account-to-n8n/image-03.webp)
+
+## OAuth2 or a service account?
+
+n8n supports OAuth2 for most Google service nodes and a service account for some others. OAuth2 is usually easier to set up and acts as the user who signed in. A service account is useful for server-to-server access with Google Workspace, depending on the API. Google discourages service account access for Gmail because it requires domain-wide delegation, so use OAuth2 with the Gmail node.
+
+Check the compatibility table in the [n8n Google credentials documentation](https://docs.n8n.io/integrations/builtin/credentials/google/) before choosing a service account.
+
+## What the Google nodes can do
+
+Once connected, the Google nodes cover common operations across Gmail, Drive, Calendar, Docs, Sheets, Slides and Tasks. For example, the Google Sheets node can create, update and read rows; append or update data; and manage sheets and documents. The [Google Sheets API documentation](https://developers.google.com/sheets/api) lists the underlying methods if a node option is unclear.
+
+## Troubleshooting
+
+- **Redirect URI mismatch:** copy the exact OAuth redirect URL from n8n and paste it into the authorised redirect URIs in Google Cloud. Check for trailing slashes and the correct http or https scheme.
+- **Access blocked for external app:** add the Google account as a test user while the OAuth consent screen is in testing, or publish the app if it is ready.
+- **Missing data or permission errors:** check that the relevant API is enabled for the project and that the account has access to the file, calendar or mailbox.
+- **Credential works in one node but not another:** each Google service needs its API enabled, and some nodes have their own scopes. Re-authenticate after changing scopes.
+
+## Related notes
+
+- [How to use n8n for scheduled batch API syncs (with Baserow)](/blog/how-to-use-n8n-for-scheduled-batch-api-syncs-without-external-storage/)
+- [How to access local data in n8n by reading files from server](/blog/access-local-data-in-n8n-by-reading-files-from-server/)
+- [When to use n8n's HTTP batch request vs Loop Over Items nodes](/blog/when-to-use-n8ns-http-batch-request-vs-loop-over-items-nodes/)

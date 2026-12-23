@@ -1,0 +1,214 @@
+---
+title: "How to sync and automate data entry using Zapier and Baserow"
+description: "Learn how to integrate Zapier with Baserow to automate data entry tasks and streamline your workflow. Save time, reduce manual input, and improve efficiency."
+publishedAt: "2023-11-02"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+  - "productivity"
+coverImage: "/images/blog/how-to-sync-automate-data-entry-baserow-zapier/how-to-sync-automate-data-entry-baserow-zapier-cover.webp"
+coverAlt: "How to sync and automate data entry using Zapier and Baserow"
+canonicalUrl: "https://baserow.io/blog/how-to-sync-automate-data-entry-Baserow-Zapier"
+draft: false
+featured: false
+---
+
+In a world where time is money and productivity is king, imagine having a system that handles your repetitive tasks with lightning speed. That’s where automation comes in.
+
+Automation is all about making your life easier. It tackles mundane, repetitive tasks that eat away at your precious hours. Think about the countless hours spent copying data from one software to another, or manually updating records. Automation takes over those repetitive tasks, leaving you with more time to focus on what truly matters.
+
+Automating data entry in Baserow using Zapier is a great way to save time and reduce manual data input. The result? Improved efficiency, synchronized information, and an effective workflow that drives your company forward.
+
+You can easily [connect Baserow to 5000\+ apps and services](https://zapier.com/apps/baserow/integrations), and automate repetitive tasks without writing code. Connecting Baserow to external tools using Zapier ensures that your data syncs effortlessly between platforms.
+
+## **What we’ll do**
+
+In this tutorial, we’ll walk you through the process of syncing your Baserow data. We’ll sync data across the tables so that when a new row is created in a table, Zapier can update cells in another table.
+
+We’ll cover the following steps:
+
+* Set up your Baserow database.
+* Build your workflow.
+* Choose app & trigger event.
+* Authenticate Baserow on Zapier.
+* Set up trigger.
+* Choose an action.
+* Set up action.
+* Test the action.
+
+## **Prerequisites**
+
+To follow this article, you’ll need the following:
+
+* A [Baserow](https://baserow.io/) hosted or self\-hosted account.
+* Access to a Baserow [workspace](https://baserow.io/user-docs/setting-up-a-workspace) and [table](https://baserow.io/user-docs/create-a-table).
+* A [Zapier](https://zapier.com/) account.
+
+Let’s dive in\!
+
+## **Sync Baserow tables with Zapier**
+
+### **1. Set up your Baserow database**
+
+[Log into](https://baserow.io/login) your existing Baserow account or [create a new account](https://baserow.io/signup/) if you don’t have one already.
+
+Once you log in, you can access the dashboard to add workspaces and databases. You can choose to work with an existing workspace, database, or table, or [set up a new workspace from scratch](https://baserow.io/user-docs/setting-up-a-workspace).
+
+In this tutorial, we will set up a new workspace and add a database to the workspace.
+
+1. To create a new workspace, simply click on the **\+ Create workspace** button. Then, click on **Add workspace**.
+    > If you’re just starting with Baserow, we recommend you read our support article on how to [create a workspace](https://baserow.io/user-docs/setting-up-a-workspace) and how to [add collaborators to a workspace](https://baserow.io/user-docs/working-with-collaborators).
+2. Now that the workspace is set up, you can either [create a database from scratch](https://baserow.io/user-docs/create-a-database) or [choose a template](https://baserow.io/templates/) from our template library. In this tutorial, we’ll use a template from the library.
+3. Click on the **\+ Create new** button to start creating a new database.
+4. Select the “From template” option to add a database from a template.
+5. In our daily work lives, we often find ourselves juggling tasks and data in our CRM databases. Input “Lightweight CRM” in the template search box.
+6. Click the **Use this template** button to add the template to the workspace.
+
+![A CRM template built on Baserow](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-01.webp)
+
+That’s it\! we’ve successfully created a new database where you can populate, manage, and organize data in Baserow.
+
+### **2. Build your workflow**
+
+We’ll automate tasks based on the data we have in the CRM database. To do this, you’ll need a Zapier account. If you already have one, log in to your existing account. If not, you can easily [create a new account](https://zapier.com/).
+
+To automate our workflow, we need to decide what happens when and where. We need to create a workflow, which Zapier calls a "Zap.” A Zap is a workflow that connects your apps and services together. Zaps help save time, prevent mistakes, and make sure things run smoothly. A Zap has two primary components: a trigger and an action.
+
+Triggers are like the starting point of your automation. They’re the “if this happens” part of the equation. Actions, on the other hand, are what follows, the “then do this” part. These are fundamental in workflow automation.
+
+Now that we understand what a Zap is, it’s time to put it into action. We will create a Zap and build custom workflows that can execute actions in response to a trigger.
+
+### **3. Choose app & trigger event**
+
+Triggers are like the “go” buttons for automated tasks. They are the starting points of automation workflows that kick off an action in response to a specific event or condition.
+
+Click the **Create Zap** button.
+
+We will create a trigger to monitor when data changes in a table in the CRM database, for example when a new row is added via form submission.
+
+1. Search for Baserow in the list of available apps then select ”Baserow” as the app.
+2. Choose an event to occur from the list of possible [Zapier triggers](https://zapier.com/apps/baserow/integrations):
+    * **Row Created \-** Trigger when a new row is created.
+    * **Row Created or Updated \-** Trigger when a new row is created or an existing one is updated.
+    * **Row Updated \-** Trigger when an existing row is updated.
+    In this case, we will select the “Row Created” event. This is what starts the Zap.
+3. Click **Continue**:
+
+![Creating a trigger in Zapier for connecting it to Baserow](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-02.webp)
+
+Next, you will use your Baserow credentials to connect your account to Zapier.
+
+### **4. Authenticate Baserow on Zapier**
+
+If you already have your Baserow account connected to Zapier, select it from the account menu. If not, click **Create a new account** and follow the instructions to connect your app to Zapier.
+
+You’ll need a Baserow [Database token](https://baserow.io/user-docs/personal-api-tokens) and [API URL](https://baserow.io/api-docs) to allow Zapier to access your Baserow account. A Database token is similar to a password and allows Zapier to authenticate to Baserow to perform specific actions.
+
+> For more information about connecting Baserow with other software with Database tokens, refer to our article on [Database tokens](https://baserow.io/user-docs/personal-api-tokens).
+
+To authenticate the Baserow API:
+
+1. Click on the **Database Tokens** tab within your user **Settings** page.
+2. Click on the **Create token \+** button.
+3. You’ll be prompted to give your token a name. Choose something memorable then select an existing workspace.
+4. Click the **Create token** button to create a new Database token for the selected workspace:
+    ![Creating the Baserow database tokens for authentication with Zapier and other third-party tools](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-03.webp)
+5. Input your Database token in the required field on Zapier.
+6. Click **Continue** to grant Zapier access to your Baserow database:
+    ![The screen that allows Zapier to access your Baserow account.](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-04.webp)
+
+Zapier will confirm that the test is successful and that your authentication is working correctly.
+
+Then, click **Continue** and proceed to set up the trigger.
+
+### **5. Set up trigger**
+
+Now that the account is connected, we can set up the trigger. To do this, we need to input the [Baserow table ID](https://baserow.io/user-docs/database-and-table-id) to identify the table to connect to Zapier.
+
+1. Let’s use the *Companies* table as an example. Find the [table ID](https://baserow.io/user-docs/database-and-table-id) by clicking on the three dots next to the table. It’s the number between brackets:
+    ![Finding the table ID on Baserow](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-05.webp)
+2. Input the *Companies* table ID in the required field on Zapier, then click **Continue**.
+3. Test your trigger. Zapier will find a recent row in your Baserow API authentication account to confirm your trigger is set up correctly.
+    > If your Zap’s trigger doesn’t find a matching row in your Baserow account, create a new row in the table. Fill in the details for this new row then test your Zap again.
+4. Your test form data will look like this:
+    ![Testing the Baserow trigger on Zapier](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-06.webp)
+
+We will use this data to configure the action steps.
+
+The Baserow trigger will start the Zap. When the event occurs, the trigger will activate the automation.
+
+### **6. Choose an action**
+
+An action is an event a Zap performs after it’s triggered. When a trigger is activated, it can pass data or information to one or more actions.
+
+Actions perform specific tasks based on the data received from the trigger. They can create, update, or perform various actions in other apps or services. For example, adding a new row to a Baserow database, notifying your team in Slack, or sending a follow\-up email.
+
+To sync data across the tables,
+
+1. Search for Baserow in the list of available apps, then select ”Baserow” as the action app.
+2. Choose an event to occur from the list of possible [Zapier actions](https://zapier.com/apps/baserow/integrations):
+    * **Create Row \-** Creates a new row.
+    * **Delete Row \-** Deletes an existing row.
+    * **Update Row \-** Updates an existing row.
+    * **Get Single Row \-** Find a single row in a given table.
+    * **List Rows \-** Finds a page of rows in a given table.
+    In this case, we will select the “Update Row” event. This is performed when the Zap runs.
+3. Click **Continue**:
+
+![Updating a row in Baserow with Zapier](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-07.webp)
+
+We already have our Baserow account connected to Zapier, so select this from the account menu. Alternatively, to access tables in a different workspace, click **Create a new account** and follow the on\-screen steps to link your account to Zapier.
+
+### **7. Set up action**
+
+Next, we want to customize the data to send over to the action app.
+
+You’ll see dropdown menus and/or form fields to fill out in this step. You can use default values, dynamic data from the trigger, or customize it however you like.
+
+We will sync the *Contacts* table. Within the *Contacts* table, we have the *Companies* [Link to table field](https://baserow.io/user-docs/link-to-table-field). We want to assign the new company created earlier to a contact.
+
+1. Find the [table ID](https://baserow.io/user-docs/database-and-table-id) by clicking on the three dots next to the table. It’s the number between brackets.
+2. Input the *Contacts* table ID in the field provided.
+3. Input the [row ID](https://baserow.io/user-docs/overview-of-rows) to be updated. For more information on how to get your row ID, read our user documentation on [row identifiers](https://baserow.io/user-docs/overview-of-rows).
+    > To dynamically input the row, add a prior step and use the “Get Single Row” or ‘List Rows” event to get the row ID.
+4. Map the data that will be synced across database tables. In the *Company* field, provide the row ID of the company from the trigger step.
+    > Because we don’t want to modify all the values attributed to the contact, we can leave the other fields blank. Otherwise, map the other fields as well.
+5. Review the data input for your action—the information sent to your action app. Then, click **Continue:**
+
+![Set up Baserow action with Zapier](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-08.webp)
+
+### **8. Test the action**
+
+The last step is to test whether your action works as expected. Click **Test & Continue** to start the action step.
+
+The next screen will show you whether Zapier was successful in performing the action step:
+
+![Test Baserow action in Zapier](/images/blog/how-to-sync-automate-data-entry-baserow-zapier/image-09.webp)
+
+This action will pass the values to the Baserow table.
+
+That’s it\! Your Baserow instance is now connected via Zapier, allowing you to automate workflows and data transfers between them.
+
+When the Zap runs, it will execute all actions simultaneously. You can always add extra steps to any Zap to complete the process in a single Zap.
+
+Finally, click on the **Publish Zap** button. Once you turn on a Zap, Zapier will monitor for that trigger event.
+
+## **Summary**
+
+It’s easy to see how automation can free you from manual tasks. Zapier connects Baserow to all the software you rely on, allowing you to create workflows by combining triggers and actions from different sources. With Zapier, you can set up both the trigger and the actions. Triggers watch an app or service for something specific to happen.
+
+You can also integrate Baserow with external tools and services through Zapier. For example, when you create a new row in your Baserow table \(trigger\), Zapier can automatically send a message to a designated Slack channel \(action\). The row serves as the trigger, and the Slack message is the action that occurs in response to the trigger.
+
+Get started today with [Baserow workflows](https://zapier.com/apps/baserow/integrations) to save time\!
+
+### **Other useful resources**
+
+The following articles may also be helpful:
+
+* [How to transform any spreadsheet into a database](https://baserow.io/blog/how-to-transform-any-spreadsheet-into-a-database)
+* [Databases vs. spreadsheets: Which is better for your business?](https://baserow.io/blog/spreadsheet-vs-no-code-database)
+* [Building your own database without technical experience](https://baserow.io/blog/building-a-database)
+* [How to model your Baserow data](https://baserow.io/blog/how-to-model-your-baserow-data)
+
+> This article was originally published on the Baserow’s blog.

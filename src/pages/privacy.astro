@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const contact = 'mailto:juliet@julietedjere.com';
+---
+
+<SiteLayout
+  title="Privacy · Juliet Edjere A."
+  description="How JEA Operations Ltd handles PDF download requests and optional email updates on this site."
+>
+  <header class="wrap page-head">
+    <h1>Privacy</h1>
+  </header>
+  <section class="wrap prose" aria-labelledby="downloads">
+    <h2 id="downloads">PDF downloads</h2>
+    <p>
+      JEA Operations Ltd stores your email address, the PDF you requested and the time of your
+      request in Baserow as a record of the download. There’s no set deletion date.
+      <a href={contact}>Email Juliet</a> to ask about or request deletion of your record.
+    </p>
+    <h2>Email updates</h2>
+    <p>
+      If you tick the box for Field notes and resources, we record your choice with your request.
+      You can download the PDF without opting in. To withdraw your opt-in, <a href={contact}>email Juliet</a>.
+    </p>
+  </section>
+</SiteLayout>

@@ -1,0 +1,213 @@
+---
+title: "How to streamline review processes automatically"
+description: "Streamline your team's workflow with Baserow's tips on automating collaboration and review processes for efficiency and productivity."
+publishedAt: "2023-06-27"
+tags:
+  - "no-code"
+  - "automation"
+  - "tutorial"
+  - "productivity"
+coverImage: "/images/blog/automate-collaboration-and-review-process/automate-collaboration-and-review-process-cover.webp"
+coverAlt: "How to streamline review processes automatically"
+canonicalUrl: "https://baserow.io/blog/automate-collaboration-and-review-process"
+draft: false
+featured: false
+---
+
+Effective collaboration and streamlined communication are essential for successful project management. It doesn’t matter whether you are working for a large company or a small startup, project management is key for businesses to streamline their operations, save time, and increase productivity.
+
+Storing data in a Baserow, a flexible and collaborative no\-code database, makes it easier for everyone on the team to access and work with data. Baserow simplifies data management with its key features: an intuitive spreadsheet\-like interface, powerful database capabilities, and effortless creation of custom web applications.
+
+With [Zapier](https://zapier.com/), [Make](http://make.com/), or [IFTTT](https://ifttt.com/), you can integrate Baserow with team collaboration tools like Slack or project management platforms to facilitate real\-time communication and feedback on elements. By leveraging the power of automation tools and a no\-code database platform, you can centralize project information, streamline communication, and simplify review processes.
+
+## **What we’ll do**
+
+In this tutorial, we will explore how to leverage Zapier, Slack, and Baserow to facilitate real\-time communication and feedback in database management. We will walk you through the steps required to set up this workflow and provide you with some tips and tricks to help you get started.
+
+Here’s how the integration can be set up:
+
+1. Define the structure and key components of your process
+2. Set up a Baserow database.
+3. Add a Baserow trigger to Zapier.
+4. Build conditional workflows with multiple path rules.
+5. Path \#1: Add branching logic to notify a collaborator.
+6. Path \#1: Add an action to send a direct message.
+7. Path \#2: Add a rule to notify the team of a due date.
+8. Path \#2: Add an action to post to Slack channel.
+9. Implement user roles and access controls.
+
+## **What we’ll need**
+
+We’ll integrate no\-code tools. These are the tools we need:
+
+* A free [Baserow](https://baserow.io/) account to act as the source of data
+* [Zapier](https://www.zapier.com/) to connect Baserow with different apps and automate workflows between them.
+* [Slack](https://slack.com/) to facilitate real\-time communication and feedback from your database.
+
+By integrating these platforms, you can ensure that team members are promptly notified of assigned tasks, facilitate real\-time communication and feedback, and keep all stakeholders aligned throughout the creative and review process.
+
+## **Automate collaboration and review processes from a database**
+
+### **1. Define the structure and key components of your process**
+
+Before we begin automating collaboration and review processes, we will take time to define the structure and key components of the process.
+
+We will consider the tasks, stakeholders and workflow to:
+
+* identify the specific tasks and activities involved in the collaboration and review process,
+* determine the individuals or teams involved in the collaboration and review process,
+* monitor task progress and approval status, and
+* map out the sequence of tasks, dependencies, and approval steps in the process.
+
+### **2. Set up a Baserow database to define the collaboration**
+
+First, [login to Baserow](https://baserow.io/login).
+
+Select an existing workspace or [add a new workspace](https://baserow.io/user-docs/setting-up-a-workspace) by clicking the **\+ Create workspace** button in the dashboard. Name the workspace, then click the **Add workspace** button to save the newly\-created workspace.
+
+After you have created a workspace, [create a new database](https://baserow.io/user-docs/create-a-database) from scratch, add a database from the [template library](https://baserow.io/templates/), or open an existing database where you want to manage your project data.
+
+For this tutorial, we will create a database from a template to automate collaboration and review workflows. In order to use the Project Tracker template, you need to have a Baserow account.
+
+![](/images/blog/automate-collaboration-and-review-process/image-01.webp)
+
+The template is set up with the necessary tables, views and fields to successfully manage a project and get it finished on time and on budget. You can customize views and filters to easily identify tasks that require attention or are pending approval depending on your specific use case.
+
+> Create a [Kanban board](https://baserow.io/user-docs/guide-to-kanban-view) visualization to provide a clear overview of the project status.
+
+Next, we will proceed to integrate the database with automation tools.
+
+### **3. Add a Baserow trigger to Zapier**
+
+[Zapier](https://baserow.io/user-docs/zapier) is a platform that allows you to connect different apps and automate workflows between them. With Zapier, Baserow users can use their data in other apps.
+
+Sign in to your Zapier account or create a new one if you don’t have an account already. From your Zapier dashboard, click on **\+ Create Zap** to get started with integrating Baserow with Zapier.
+
+> A Zap is an automated workflow that connects your apps and services together. A Zap tells your apps to follow this simple command: “When this happens, do that.”
+
+Each Zap consists of a trigger and one or more actions. A trigger is an event that starts a Zap. An action is an event a Zap performs after it is triggered.
+
+We want to trigger notifications when a new row is created or an existing one is updated in Baserow. To do this,
+
+* Search and select ”Baserow” as the trigger app that will initiate the automation.
+* Set up the trigger event. Choose the trigger event that will start the workflow. Click the Event dropdown menu and select “Row Updated or Created” as the trigger event.
+* Connect your Baserow account. Click **Continue**.
+* Enter the [table ID](https://baserow.io/user-docs/database-and-table-id) where the row must be created in. You can find the table ID by clicking on the three dots next to the table. It’s the number between brackets.
+* Click **Test trigger**. Zapier will attempt to find a recent spreadsheet row in Baserow to use in the Zap. The information can then be used as test data in an action step later in the Zap.
+
+> If Zapier is having trouble finding data for your trigger, try adding or updating a new row for the event in Baserow.
+
+![Add a Baserow trigger to Zapier](/images/blog/automate-collaboration-and-review-process/image-02.webp)
+
+This will trigger the workflow when a new row is created or an existing one is updated in the selected table.
+
+Now that we have set up the trigger, we can set up the rest of the Zap by adding actions.
+
+### **4. Build conditional workflows with multiple path rules**
+
+To create a coherent, scalable, and measurable project tracker, we want to set different actions depending on the status of a project. We will use Paths by Zapier to take different actions based on the conditions defined.
+
+> You can only set up paths after adding a trigger to your Zap, and paths must be the final step of your Zap.
+
+Data collected will be routed from Baserow to multiple scenarios using paths. For example, if a project needs revision, then we can notify a channel on Slack, but if the project is approved, we can send an email to the client —and so on.
+
+To add a Path step,
+
+* Click the **plus \+ icon** in the Zap editor to add an action step.
+* Select ”Paths”, then click **Continue**.
+
+![Build conditional workflows with multiple path rules](/images/blog/automate-collaboration-and-review-process/image-03.webp)
+
+Next, we will add paths to automatically notify team members when they are assigned tasks or when tasks are completed in the brief. For each path, you can set as many rules as you want for what‘s allowed to pass through.
+
+### **5. Path \#1: Add branching logic to notify a collaborator**
+
+With Paths by Zapier, we will set up rules and decide which actions should occur when those rules are met. Each path can lead to a different outcome. Paths group is only available on the last step of Zap or path.
+
+For the first path, we want to notify a team member via Slack when they are added as a collaborator.
+
+For Path A, set up the path rules as:
+
+* In the first dropdown menu, choose the *field* that the filter should check as “Project Lead Value”.
+* In the second dropdown menu, select the *condition* to use as “Contains”.
+* In the third dropdown menu, define the *value* to compare the field against as “Kimberly Wagner” or any other collaborator name.
+
+Next, click **Continue** to test out the path rules. Zapier will test these conditions against the example data received from the trigger step.
+
+The filter indicated that it should only continue if “Kimberly Wagner” is a project lead. Because the test row contains this string, it passes the filter and the Zap continues.
+
+![Add branching logic to notify a collaborator](/images/blog/automate-collaboration-and-review-process/image-04.webp)
+
+If the test data does not pass the filter, you’ll see a message indicating that your Zap would not have continued. You can also test your filter with different test data by changing the test data in your Zap trigger.
+
+Next, we want to add an action to this path.
+
+### **6. Path \#1: Add action to send a direct message**
+
+We want to send a direct message via Slack to the user\(s\) when they are added to a project. To do this,
+
+* Search and select ”Slack” as the action app.
+* Click the Event dropdown menu and select “Send Direct Message” as the action event the Zap will perform after it starts.
+* Connect your Slack account. Click **Continue**.
+* Set up the action by mapping the fields from the Baserow trigger and specify the user\(s\) to send this message to.
+* Click **Test trigger**.
+
+![Add action to send a direct message](/images/blog/automate-collaboration-and-review-process/image-05.webp)
+
+Now that Path A is set up to automatically notify team members when they are assigned tasks, we will add another path to alert the team via the general channel when a project due date is close.
+
+### **7. Path \#2: Add a rule to notify the team of a due date**
+
+We want to send out notifications when tasks are due to be completed in the brief. This will trigger notifications for stakeholders to review and provide feedback on drafts, ensuring everyone is on the same page throughout the project journey.
+
+> [Add a formula field](https://baserow.io/user-docs/understanding-formulas) `today()` to the Baserow table to return the current date in UTC. This field will be needed to compare the due date with today’s date.
+
+For Path B, we want this path to only continue if the project due date is after today’s date and is not completed. Set up the path rules as:
+
+* In the first dropdown menu, choose the *field* that the filter should check as “Due Date”.
+* In the second dropdown menu, select the *condition* to use as “\(Date/time\) Before”.
+* In the third dropdown menu, define the *value* to compare the field against as *Today* field from the Baserow trigger.
+
+Similar to [Baserow filters](https://baserow.io/user-docs/view-customization#customizing-your-filters-with-multiple-conditions), you can use multiple filters in the same Zap using either `AND` or `OR` logic.
+
+Click `AND` to continue if
+
+* the *field* that the filter should check as “Completed”.
+* In the second dropdown menu, select the *condition* to use as “\(Text\) Exactly matches”.
+* In the third dropdown menu, define the *value* to compare the field against as “false”.
+
+Next, click **Continue** to test out the path rules. Zapier will test these conditions against the example data received from the trigger step.
+
+The filter indicated that it should only continue if the project’s due date is before today’s date and is not completed. Because the test row due date is 2021\-11\-13 and is not completed, it passes the filter and the path would have continued.
+
+![Add a rule to notify the team of a due date](/images/blog/automate-collaboration-and-review-process/image-06.webp)
+
+Next, we will add an action to tell Zapier what to do when the condition is satisfied.
+
+### **8. Path \#2: Add action to post to Slack channel**
+
+We want to send a direct message via Slack to the channel when a project is due. To do this,
+
+* Search and select ”Slack” as the action app.
+* Click the Event dropdown menu and select “Send Channel Message” as the action event the Zap will perform after it starts.
+* Connect your Slack account. Click **Continue**.
+* Set up the action by mapping the fields from the Baserow trigger and specify the channel to send this message to.
+* Click **Test trigger**.
+
+This will post a new message to a specific \#channel you choose or schedule a message for later. Add more paths as needed to the Zap.
+
+### **9. Implement user roles and access controls**
+
+It’s crucial to promote communication and coordination among team members to everyone involved in project management stays connected and works together seamlessly and to have a system in place to manage permissions and keep your data secure. One way to do this is by implementing [user roles and access controls](https://baserow.io/user-docs/working-with-collaborators) in Baserow. This ensures that only authorized individuals have access to sensitive information.
+
+## **Summary**
+
+Project management is a crucial part of any business. By integrating Zapier and Baserow, teams can save time and effort by automating processes. Teams can focus on high\-value activities and drive successful project outcomes. Overall, this tutorial will help improve efficiency, scalability, and efficacy, allowing businesses to meet their objectives more effectively.
+
+* [How to generate content with OpenAI’s GPT\-3 and Baserow](https://baserow.io/blog/generate-idea-openai-baserow).
+* [How to build a custom CMS with Baserow and Webflow](https://baserow.io/blog/build-custom-cms-baserow-webflow).
+* [How to automatically save email attachments to a database](https://baserow.io/blog/save-email-attachments-to-a-database).
+
+In case you’ve run into an issue while following the tutorial, feel free to reach out to ask for help in the [Baserow community](https://community.baserow.io/).
+
+> This article was originally published on the Baserow’s blog.
